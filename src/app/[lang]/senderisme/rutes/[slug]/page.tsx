@@ -3,14 +3,17 @@ import Link from '@/components/Link';
 import { notFound } from 'next/navigation';
 import {
   axisBySlug, axisOfRoute, axisSlug, hoursText, networkLabel, refApart, routeBySlug, routeGeometry,
-  routesOfComarca, variantsOf, walkingHours,
+  routeHours, routesOfComarca, variantsOf,
   NAISMITH_KMH, NAISMITH_ASCENT_M_PER_H,
 } from '@/lib/routes';
 import { allComarques, locationById } from '@/lib/territory';
 import { mapOutline } from '@/lib/map';
 import { RouteMap } from '@/components/RouteMap';
 import { ElevationProfile } from '@/components/ElevationProfile';
-import { currentFor, forecastFor, localNowHour, localToday, tempAtAltitude } from '@/lib/weather';
+import { RoutePlan } from '@/components/RoutePlan';
+import { routePlan } from '@/lib/route-weather';
+import { liftTemp } from '@/lib/lift-temp';
+import { currentFor, forecastFor, localNowHour, localToday } from '@/lib/weather';
 import { msToKmh, windCardinal } from '@/lib/variables';
 import { NextHours } from '@/components/NextHours';
 import { WeatherIcon } from '@/components/WeatherIcon';
@@ -41,7 +44,7 @@ import { alternatesFor } from '@/lib/site';
  *
  * ## I què s'hi corregeix i què no
  *
- * **La temperatura sí**, amb el gradient estàndard, i la pàgina ho diu: és una
+ * **La temperatura sí**, amb la isozero, i la pàgina ho diu: és una
  * correcció d'altura, no una mesura d'allà.
  *
  * **El vent no.** La ratxa d'un model a la cota de la vall no es pot pujar a
@@ -107,7 +110,10 @@ function capital(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-export default async function RutaPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function RutaPage({ params, searchParams }: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { slug } = await params;
   const route = routeBySlug(slug);
   if (!route) notFound();
@@ -153,7 +159,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
   /*
    * La sèrie horària, amb la temperatura pujada a la cota de l'itinerari.
    *
-   * Es corregeix **només la temperatura**, amb el gradient estàndard. La pluja,
+   * Es corregeix **només la temperatura**, amb la isozero (`lift-temp.ts`). La pluja,
    * la ratxa i el cel es queden els del punt de predicció: una tempesta no
    * canvia d'hora perquè es pugin vuit-cents metres, però el vent en una carena
    * s'accelera per la forma del terreny i no hi ha cap número honest per
@@ -164,12 +170,12 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
    * la d'aquí ni la de dalt.
    */
   const hourlyUp = up != null && base
-    ? (forecast?.hourly ?? []).map((h) => ({
+    ? (forecast?.hourly ?? []).map((h, i) => ({
       ...h,
-      temperature: tempAtAltitude(h.temperature, base.altitud, up),
+      temperature: liftTemp(h.temperature, base.altitud, up, h.freezingLevel, forecast!.rawTemps?.[i]),
       apparent: null,
     }))
-    : (forecast?.hourly ?? []);
+    : [...(forecast?.hourly ?? [])];
 
   /*
    * La temperatura d'ara, a dalt — i «ara» amb rellotge.
@@ -196,8 +202,30 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
   const aheadHours = hourlyUp.filter((h) => h.time.slice(0, 13) >= nowHour).length;
 
   const nowUp = fresh && current && up != null && base
-    ? tempAtAltitude(current.temperatureAdjusted ?? current.temperature, base.altitud, up)
+    ? liftTemp(
+      current.temperatureAdjusted ?? current.temperature, base.altitud, up,
+      forecast?.hourly.find((h) => h.time.slice(0, 13) === nowHour)?.freezingLevel ?? null,
+    )
     : null;
+  // L'hora en curs és la mateixa xifra que la d'ara: sense això, l'una deia 4 °C i l'altra 2.
+  if (isNow && nowUp != null) {
+    const k = hourlyUp.findIndex((h) => h.time.slice(0, 13) === nowHour);
+    if (k >= 0) hourlyUp[k] = { ...hourlyUp[k], temperature: nowUp };
+  }
+  /*
+   * La màxima i la mínima a dalt, de les mateixes hores. Els dies que ja no en
+   * tenen prou —de cinc dies enllà— porten el resum de la vall, pujat amb el
+   * gradient.
+   */
+  const spanUp = (d: (typeof days)[number]) => {
+    const ts = hourlyUp.filter((h) => h.time.startsWith(d.date)).map((h) => h.temperature).filter((v): v is number => v != null);
+    return ts.length >= 22
+      ? { hi: Math.max(...ts), lo: Math.min(...ts) }
+      : {
+        hi: up != null && base ? liftTemp(d.tMax, base.altitud, up, null) : null,
+        lo: up != null && base ? liftTemp(d.tMin, base.altitud, up, null) : null,
+      };
+  };
   const others = route.comarques.length
     ? routesOfComarca(route.comarques[0]).filter((r) => r.slug !== route.slug).slice(0, 6)
     : [];
@@ -209,6 +237,16 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
    * per als 683, i cada fitxa n'ensenya un.
    */
   const geo = routeGeometry(route.slug);
+  const sp = await searchParams;
+  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+  const dia = one(sp.dia);
+  const hora = one(sp.hora);
+  // El botó de cada dia porta `sortida` i el formulari, el dia i l'hora a part.
+  const plan = geo && await routePlan(route, geo, {
+    sortida: one(sp.sortida) ?? (dia && hora ? `${dia}T${hora.padStart(2, '0')}` : undefined),
+    dia,
+    sentit: one(sp.sentit),
+  });
   const mapBase = mapOutline();
 
   /*
@@ -219,7 +257,8 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
    * en diu 6 h per als seus 24 km i 280 m: la regla en dona 5 h 48 min, que és
    * a un 3 % — no és una casualitat, és la regla que fan servir les entitats.
    */
-  const hours = walkingHours(route.km, route.ascentM);
+  const hours = routeHours(route);
+  const flatOnly = route.ascentM == null && route.upM == null;
 
   const trail = [
     { nom: t('Catalunya', 'Cataluña'), path: '/' },
@@ -284,7 +323,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
     },
     {
       label: t('A peu', 'A pie'), value: walk.value, unit: walk.unit,
-      sub: route.ascentM == null
+      sub: flatOnly
         ? t('com a mínim: sense les pujades', 'como mínimo: sin las subidas')
         : t('per la regla de Naismith', 'por la regla de Naismith'),
     },
@@ -306,7 +345,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
             El tiempo a pie sale de la regla de Naismith —{num(NAISMITH_KMH, 1)} km/h en llano y
             una hora más por cada {int(NAISMITH_ASCENT_M_PER_H)} m de subida—, la que usan
             las entidades excursionistas. Es una referencia, no una predicción.
-            {route.ascentM == null && (
+            {flatOnly && (
               <> Esta ruta no tiene el desnivel publicado: el tiempo solo cuenta los
               kilómetros y se queda corto si hay subidas.</>
             )}
@@ -320,7 +359,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
             El temps a peu surt de la regla de Naismith —{num(NAISMITH_KMH, 1)} km/h en pla i
             una hora més per cada {int(NAISMITH_ASCENT_M_PER_H)} m de pujada—, la que fan
             servir les entitats excursionistes. És una referència, no una predicció.
-            {route.ascentM == null && (
+            {flatOnly && (
               <> Aquest itinerari no porta el desnivell publicat: el temps només compta els
               quilòmetres i es queda curt si hi ha pujades.</>
             )}
@@ -369,6 +408,9 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
         )}
       </PageHero>
 
+      {/* ── Caminant-hi: cada punt a l'hora de passar-hi ──────────────── */}
+      {plan && <RoutePlan plan={plan} route={route} today={today} lang={lang} />}
+
       {/* ── El temps, que és a què es ve ─────────────────────────────── */}
       {route.maxM != null && base && (nowUp != null || days.length > 0 || aheadHours >= 2) && (
         <Section id="temps" title={t(`El temps a ${int(route.maxM)} m`, `El tiempo a ${int(route.maxM)} m`)}>
@@ -410,7 +452,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
                       : <>Medido en la estación {deName(current.station.nom, lang)}, a{' '}</>}
                     {num(current.station.distKm, 1)} km{isNow ? `, ${ago(current.ageMin, lang)}` : ''}.
                     {current.provisional && ' Dato provisional.'} La temperatura de arriba está
-                    corregida con el gradiente estándar hasta el punto más alto de la ruta:
+                    llevada, con la cota de isocero de la predicción, hasta el punto más alto de la ruta:
                     es una corrección de altura, no una medida de allí.
                   </p>
                 ) : (
@@ -420,7 +462,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
                       : <>Mesurat a l&apos;estació {deName(current.station.nom)}, a{' '}</>}
                     {num(current.station.distKm, 1)} km{isNow ? `, ${ago(current.ageMin)}` : ''}.
                     {current.provisional && ' Dada provisional.'} La temperatura de dalt està
-                    corregida amb el gradient estàndard fins al punt més alt de l&apos;itinerari:
+                    portada, amb la isozero de la predicció, fins al punt més alt de l&apos;itinerari:
                     és una correcció d&apos;altura, no una mesura d&apos;allà.
                   </p>
                 )}
@@ -471,8 +513,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
                     </thead>
                     <tbody>
                       {days.map((d) => {
-                        const hi = tempAtAltitude(d.tMax, base.altitud, route.maxM);
-                        const lo = tempAtAltitude(d.tMin, base.altitud, route.maxM);
+                        const { hi, lo } = spanUp(d);
                         const snowLevel = snowLevelOf(d);
                         const share = shareAboveSnowLine(snowLevel, route);
                         return (
@@ -567,7 +608,7 @@ export default async function RutaPage({ params }: { params: Promise<{ slug: str
       )}
 
       {/* ── El perfil ─────────────────────────────────────────────────── */}
-      {geo && (
+      {geo && !plan?.walk && (
         <Section id="perfil" title={t('Com puja i com baixa', 'Cómo sube y cómo baja')}>
           <div className="card">
             {geo.profile ? (

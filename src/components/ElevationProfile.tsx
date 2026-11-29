@@ -26,8 +26,14 @@ import { tr, type Lang } from '@/lib/lang';
  * diu el mateix per a qui no hi passi el ratolí per sobre.
  */
 export function ElevationProfile({
-  profile, km, lang,
+  profile, km, lang, marks = [], wet, snowLine = null,
 }: {
+  /** Els punts que es marquen damunt del perfil. */
+  marks?: Array<{ m: number; color: string; label: string }>;
+  /** Si hi plou a l'hora de passar-hi, punt per punt. */
+  wet?: boolean[];
+  /** La cota de neu, quan en cau. */
+  snowLine?: number | null;
   /** `[metres recorreguts, cota]`. */
   profile: Array<[number, number]>;
   km: number;
@@ -35,10 +41,10 @@ export function ElevationProfile({
 }) {
   const W = 1000;
   const H = 260;
-  const PAD_L = 52;
-  const PAD_B = 26;
+  const PAD_L = 84;
+  const PAD_B = 38;
   // Prou aire a dalt perquè la «m» de la unitat no trepitgi la cota més alta.
-  const PAD_T = 30;
+  const PAD_T = 46;
 
   const dist = profile.map((p) => p[0]);
   const alts = profile.map((p) => p[1]);
@@ -74,7 +80,8 @@ export function ElevationProfile({
         aria-label={tr(lang,
           `Perfil d'alçades: de ${int(lo)} a ${int(hi)} metres al llarg de ${num(km, 1)} quilòmetres`,
           `Perfil de altitudes: de ${int(lo)} a ${int(hi)} metros a lo largo de ${num(km, 1)} kilómetros`)}
-        className="block h-auto w-full"
+        /* Al telèfon el dibuix fa un terç de la seva mida: la lletra, el doble. */
+        className="block h-auto w-full [&_text]:text-[28px] sm:[&_text]:text-[16px]"
       >
         <defs>
           <linearGradient id="epfill" x1="0" y1="0" x2="0" y2="1">
@@ -99,6 +106,11 @@ export function ElevationProfile({
           </g>
         ))}
 
+        {/* On s'hi passa amb pluja. */}
+        {wet && profile.slice(1).map(([m], i) => wet[i + 1] && (
+          <rect key={m} x={X(profile[i][0])} y={PAD_T} width={X(m) - X(profile[i][0]) + 0.5} height={H - PAD_T - PAD_B} fill="#4f9dff" fillOpacity="0.28" />
+        ))}
+
         <path d={area} fill="url(#epfill)" />
         <path
           d={line}
@@ -113,6 +125,28 @@ export function ElevationProfile({
             `De ${int(lo)} a ${int(hi)} m a lo largo de ${num(km, 1)} km`)}</title>
         </path>
 
+        {snowLine != null && snowLine > y0 && snowLine < y1 && (
+          <g>
+            <line x1={PAD_L} x2={W - 8} y1={Y(snowLine)} y2={Y(snowLine)} stroke="#fff" strokeWidth="1.5" strokeDasharray="8 6" />
+            <text x={W - 12} y={Y(snowLine) - 6} textAnchor="end" fontSize="16" fill="#fff">
+              {tr(lang, `neu des de ${int(snowLine)} m`, `nieve desde ${int(snowLine)} m`)}
+            </text>
+          </g>
+        )}
+
+        {marks.map(({ m, color, label }) => {
+          const a = profile.reduce((b, p) => (Math.abs(p[0] - m) < Math.abs(b[0] - m) ? p : b))[1];
+          return (
+            <g key={`${m}-${label}`}>
+              <circle cx={X(m)} cy={Y(a)} r={8} fill={color} stroke="#10233f" strokeWidth={2.5} />
+              <text
+                x={Math.min(W - 24, Math.max(PAD_L + 18, X(m)))} y={Y(a) - 15} textAnchor="middle" fontSize="22" fontWeight={650}
+                fill="#fff" stroke="#10233f" strokeWidth={5} paintOrder="stroke"
+              >{label}</text>
+            </g>
+          );
+        })}
+
         {kmTicks.map((m) => (
           <text
             key={m}
@@ -125,7 +159,7 @@ export function ElevationProfile({
           </text>
         ))}
 
-        <text x={PAD_L - 8} y={14} textAnchor="end" fontSize="13" fill="var(--muted)">m</text>
+        <text x={PAD_L - 8} y={22} textAnchor="end" fontSize="13" fill="var(--muted)">m</text>
       </svg>
 
       {lang === 'es' ? (

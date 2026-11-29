@@ -36,6 +36,8 @@ export interface Route {
   maxM: number | null;
   /** Desnivell acumulat, i **només** quan OSM el porta. Mai calculat per nosaltres. */
   ascentM: number | null;
+  /** La pujada que suma el perfil. Només per al temps a peu: no es publica mai com a desnivell. */
+  upM: number | null;
   roundtrip: boolean | null;
   from: string | null;
   to: string | null;
@@ -330,6 +332,10 @@ export interface RouteGeometry {
   /** `[metres recorreguts, cota]`, o nul quan les vies no cusen. */
   profile: Array<[number, number]> | null;
   /** Quina part de la longitud va entrar a la cadena, de 0 a 1. */
+  /** On cau cada punt del perfil: `[lat, lon]`. */
+  points: Array<[number, number]> | null;
+  /** Quin lloc fa la predicció de cada tros: `[primer punt del perfil, id]`. */
+  zones: Array<[number, string]> | null;
   profileCovered: number;
 }
 
@@ -363,6 +369,11 @@ export const NAISMITH_ASCENT_M_PER_H = 600;
 
 export function walkingHours(km: number, ascentM: number | null): number {
   return km / NAISMITH_KMH + (ascentM ?? 0) / NAISMITH_ASCENT_M_PER_H;
+}
+
+/** El temps a peu: amb el desnivell d'OSM o, si no en porta, amb la pujada del perfil. */
+export function routeHours(r: Pick<Route, 'km' | 'ascentM' | 'upM'>): number {
+  return walkingHours(r.km, r.ascentM ?? r.upM);
 }
 
 /** «6 h 15 min», «45 min». Mai «6,25 h», que ningú no llegeix així. */
