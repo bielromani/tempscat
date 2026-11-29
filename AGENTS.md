@@ -1934,3 +1934,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   una secció (`ReservoirTank.tsx`) on la part blava és el percentatge **en àrea** —és de volum, no
   d'alçada— amb la ratlla de fa trenta dies, i una fila de dipòsits tan amples com la seva
   capacitat. A `/ranquings`, `ExtremesMap.tsx` posa cada extrem al seu lloc.
+- **Les seccions, dibuixades.** (29 de novembre de 2026.) `/neu` i `/senderisme` porten la silueta
+  real de cada estació i el perfil del Pirineu (`data:muntanya`, `scripts/20-muntanya.ts`). A
+  `/neu` els dies que vénen diuen quina part de les pistes seria de neu: isozero i pluja de la
+  predicció del poble de l'estació, que són sis trossos de comarca com a molt. A `/mar` i
+  `/nautica`, l'onada dels tres dies (`SeaSpark`) amb la **mateixa escala a tots els trams**. A
+  `/aire`, cada valor contra la guia de l'OMS per a 24 hores, que és l'únic llindar comparable amb
+  una mitjana diària; l'ozó no en porta. A `/avisos`, un mapa per dia.

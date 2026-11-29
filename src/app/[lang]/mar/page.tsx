@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
 import { windCardinal } from '@/lib/variables';
-import { articleFirst, dateShort, dayTiny, deWord, fromDirection, num, placeName } from '@/lib/format';
+import { articleFirst, dateShort, deWord, fromDirection, num, placeName } from '@/lib/format';
 import { fold, match, matchWithContext } from '@/lib/search-match';
 import { temperatureColor, temperatureInk } from '@/lib/scales';
 import { douglas, flagStyle, parseJellyfish, sourceText, FLAG_SHOW_HOURS } from '@/lib/sea';
@@ -12,6 +12,7 @@ import { buildTrams, slug, tramName, tramPhrase, type Tram } from '@/lib/coast';
 import { activeWarnings } from '@/lib/weather';
 import { allComarques, municipisOfComarca } from '@/lib/territory';
 import { FlagMark, JellyfishMark } from '@/components/SeaMarks';
+import { SeaSpark } from '@/components/SeaSpark';
 import { CoastMap, type CoastPoint } from '@/components/CoastMap';
 import { mapOutline } from '@/lib/map';
 import { PageHero } from '@/components/PageHero';
@@ -139,6 +140,7 @@ export default async function MarPage({ searchParams }: { searchParams: Params }
         : `${deWord(douglas(calmest.waveHeight!))} a ${douglas(roughest.waveHeight!)}`)
     : null;
 
+  const waveTop = Math.max(1, ...stretches.flatMap((s) => s.hours.map((h) => h.wave ?? 0)));
   const geo = mapOutline();
   // Un punt per punt del model, encara que en surtin dues targetes.
   const coastPoints: CoastPoint[] = trams.filter((x, i) => trams.findIndex((o) => o.stretch === x.stretch) === i).map((tm) => {
@@ -151,7 +153,7 @@ export default async function MarPage({ searchParams }: { searchParams: Params }
       sst: tm.stretch.sst,
       wave: tm.stretch.waveHeight,
       flag: flagged?.flag ?? null,
-      beachCode: flagged?.code ?? tm.beaches[0]?.code ?? null,
+      href: `#${tm.id}`,
     };
   });
 
@@ -344,7 +346,7 @@ export default async function MarPage({ searchParams }: { searchParams: Params }
               </p>
             </div>
             <ul className="card-grid">
-              {list.map((x) => <TramCard key={x.id} tram={x} townPath={townPath} pill={pill} lang={lang} />)}
+              {list.map((x) => <TramCard key={x.id} tram={x} waveTop={waveTop} townPath={townPath} pill={pill} lang={lang} />)}
             </ul>
           </section>
         );
@@ -429,9 +431,10 @@ export default async function MarPage({ searchParams }: { searchParams: Params }
  * platges, que porten la bandera al costat quan n'hi ha una de recent.
  */
 function TramCard({
-  tram, townPath, pill, lang,
+  tram, waveTop, townPath, pill, lang,
 }: {
   tram: Tram;
+  waveTop: number;
   townPath: Map<string, string>;
   pill: (t: number) => React.CSSProperties;
   lang: Lang;
@@ -470,20 +473,7 @@ function TramCard({
         </div>
       </dl>
 
-      {s.days.length > 1 && (
-        <div>
-        <p className="tram-days-label">{t('Els pròxims dies · onada més alta i aigua', 'Los próximos días · ola más alta y agua')}</p>
-        <ol className="tram-days" aria-label={t('Els pròxims dies', 'Los próximos días')}>
-          {s.days.map((d, i) => (
-            <li key={d.date}>
-              <span>{i === 0 ? t('avui', 'hoy') : dayTiny(`${d.date}T12:00`, lang)}</span>
-              <span className="tnum">{d.waveMax != null ? `${num(d.waveMax, 1)} m` : '—'}</span>
-              <span className="tnum text-[var(--muted)]">{d.sst != null ? `${num(d.sst, 0)}°` : ''}</span>
-            </li>
-          ))}
-        </ol>
-        </div>
-      )}
+      <SeaSpark s={s} top={waveTop} lang={lang} />
 
       {/*
         Les platges, poble a poble: el nom del tram diu d'on a on va, i aquí hi
@@ -491,6 +481,11 @@ function TramCard({
         web hi porta.
       */}
       {tram.beaches.length > 0 && (
+        <details suppressHydrationWarning className="tram-fold" open={tram.beaches.some((b) => b.ageHours <= FLAG_SHOW_HOURS)}>
+          <summary>
+            {tram.beaches.length === 1 ? t('1 platja', '1 playa') : t(`${tram.beaches.length} platges`, `${tram.beaches.length} playas`)}
+            <span> · {tram.towns.map((x) => placeName(x, lang)).join(', ')}</span>
+          </summary>
         <ul className="tram-towns" aria-label={t('Platges', 'Playas')}>
           {tram.towns.map((town) => {
             const list = tram.beaches.filter((b) => articleFirst(b.municipality) === town);
@@ -524,6 +519,7 @@ function TramCard({
             );
           })}
         </ul>
+        </details>
       )}
 
       {w?.kmh != null && (

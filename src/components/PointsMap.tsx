@@ -55,7 +55,7 @@ const APART = 95;
 
 export function PointsMap({
   outline, projection, points, width, height,
-  labels = false, values = labels, ariaLabel, footer, maxHeight = 460, scale = 1,
+  labels = false, values = labels, ariaLabel, footer, maxHeight = 460, scale = 1, view,
 }: {
   outline: MapFeature[];
   projection: MapProjection;
@@ -75,6 +75,8 @@ export function PointsMap({
    * `labels`, que és el que volen els mapes de pocs punts.
    */
   values?: boolean;
+  /** Un retall del mapa, en unitats del `viewBox`. */
+  view?: [number, number, number, number];
   ariaLabel: string;
   footer?: React.ReactNode;
   /**
@@ -126,9 +128,9 @@ export function PointsMap({
   });
 
   return (
-    <figure className="m-0" style={{ maxWidth: (maxHeight * width) / height, marginInline: 'auto' }}>
+    <figure className="m-0" style={{ maxWidth: view ? (maxHeight * view[2]) / view[3] : (maxHeight * width) / height, marginInline: 'auto' }}>
       <svg
-        viewBox={`0 0 ${width} ${height}`}
+        viewBox={view ? view.map(Math.round).join(' ') : `0 0 ${width} ${height}`}
         role="img"
         aria-label={ariaLabel}
         className="block h-auto w-full"

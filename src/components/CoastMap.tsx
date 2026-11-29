@@ -1,5 +1,5 @@
-import { num } from '@/lib/format';
-import { temperatureColor, temperatureInk } from '@/lib/scales';
+import { int, num } from '@/lib/format';
+import { gustColor, temperatureColor, waveColor } from '@/lib/scales';
 import { projectToMap, type MapProjection } from '@/lib/mercator';
 import type { MapFeature } from '@/lib/map';
 import { flagStyle } from '@/lib/sea';
@@ -43,8 +43,8 @@ import { tr, type Lang } from '@/lib/lang';
  *
  * ## Cap línia de JavaScript
  *
- * SVG del servidor. Cada punt és un `<a>` d'SVG que porta a la seva fila de la
- * taula de sota —l'àncora `#p-<codi>`— i el `<title>` de dins fa de globus amb
+ * SVG del servidor. Cada punt és un `<a>` d'SVG que porta a la targeta del seu
+ * tram, i el `<title>` de dins fa de globus amb
  * el ratolí. Un mapa que no es pot clicar és una il·lustració.
  */
 
@@ -58,13 +58,18 @@ export interface CoastPoint {
   wave: number | null;
   /** Bandera vigent de la platja d'aquell tram, quan n'hi ha. */
   flag: string | null;
-  /** Codi de la platja, per portar a la seva fila. */
-  beachCode: string | null;
+  /** On porta: la targeta del tram. */
+  href: string;
+  /** D'on ve l'onada, en graus, i el vent mesurat. Per al mapa de navegar. */
+  waveDir?: number | null;
+  wind?: { direction: number; gust: number } | null;
 }
 
 export function CoastMap({
-  outline, projection, width, height, points, lang,
+  outline, projection, width, height, points, lang, mode = 'sst',
 }: {
+  /** Què es dibuixa: la temperatura de l'aigua, o l'onada i el vent amb fletxes. */
+  mode?: 'sst' | 'wave';
   outline: MapFeature[];
   projection: MapProjection;
   width: number;
@@ -82,6 +87,8 @@ export function CoastMap({
    * 982 de 1.000: amb un cercle de 18 i un anell de 24, la meitat en sortia.
    */
   const PAD = 30;
+  // Les xifres van mar endins, i a la dreta i a baix els cal lloc.
+  const SEAWARD = 62;
 
   const placed = points.map((p) => {
     const [x, y] = projectToMap(p.lon, p.lat, projection);
@@ -141,6 +148,15 @@ export function CoastMap({
    * S'allarga molt més enllà de la caixa: el `viewBox` ja retalla, i així no
    * cal calcular per quin caire surt.
    */
+  // Les xifres que hi caben grosses; les altres són a la targeta, a un toc.
+  const shown = new Set<string>();
+  let lastLabel: { x: number; y: number } | null = null;
+  for (const p of placed) {
+    if (lastLabel && Math.hypot(p.x - lastLabel.x, p.y - lastLabel.y) < 92) continue;
+    shown.add(p.id);
+    lastLabel = p;
+  }
+
   const FAR = 3000;
   const t0 = tangentAt(0);
   const tN = tangentAt(placed.length - 1);
@@ -159,7 +175,7 @@ export function CoastMap({
   return (
     <figure className="m-0">
       <svg
-        viewBox={`${-PAD} ${-PAD} ${width + PAD * 2} ${height + PAD * 2}`}
+        viewBox={`${-PAD} ${-PAD} ${width + PAD + 90} ${height + PAD + 90}`}
         role="img"
         aria-label={
           temps.length
@@ -186,71 +202,66 @@ export function CoastMap({
           />
         ))}
 
-        {placed.map((p) => {
-          const t = p.sst;
+        {placed.map((p, i) => {
           const style = p.flag ? flagStyle(p.flag, lang) : null;
+          // Cap a mar: al contrari de la perpendicular que fa la vora del blau.
+          const [nx, ny] = [(p.x - edge[i][0]) / INLAND, (p.y - edge[i][1]) / INLAND];
           const tip = [
             p.near,
-            t != null && `${num(t, 1)} °C`,
-            p.wave != null && (lang === 'es' ? `ola de ${num(p.wave, 2)} m` : `onada de ${num(p.wave, 2)} m`),
+            p.sst != null && `${num(p.sst, 1)} °C`,
+            p.wave != null && (lang === 'es' ? `ola de ${num(p.wave, 1)} m` : `onada de ${num(p.wave, 1)} m`),
+            p.wind && `${t('ratxa', 'racha')} ${int(p.wind.gust)} km/h`,
             style && `bandera ${style.label.toLowerCase()}`,
           ].filter(Boolean).join(' · ');
-
-          const dot = (
-            <g>
-              {/* L'anell de la bandera, quan n'hi ha una vigent. */}
-              {style && (
-                <circle cx={p.x} cy={p.y} r={24} fill="none" stroke={style.color} strokeWidth={5} />
+          const v = mode === 'sst' ? p.sst : p.wave;
+          const fill = v == null ? 'var(--surface-2)' : mode === 'sst' ? temperatureColor(v) : waveColor(v);
+          return (
+            <a key={p.id} href={p.href}>
+              <circle cx={p.x + nx * 30} cy={p.y + ny * 30} r="46" fill="transparent" />
+              {style && <circle cx={p.x} cy={p.y} r={22} fill="none" stroke={style.color} strokeWidth={6} />}
+              {mode === 'wave' && p.waveDir != null ? (
+                // La fletxa va cap on va l'onada; la direcció del model és d'on ve.
+                <path
+                  d="M0 -25L14 14L0 6L-14 14z"
+                  transform={`translate(${p.x.toFixed(0)} ${p.y.toFixed(0)}) rotate(${Math.round(p.waveDir + 180)})`}
+                  fill={fill}
+                />
+              ) : (
+                <circle cx={p.x} cy={p.y} r={15} fill={fill} stroke="oklch(100% 0 0 / 0.8)" strokeWidth={2} />
               )}
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r={18}
-                fill={t != null ? temperatureColor(t) : 'var(--surface-2)'}
-                stroke="var(--surface)"
-                strokeWidth={2}
-              />
-              {t != null && (
+              {mode === 'wave' && p.wind && (
+                <path
+                  d="M0 -30V24M0 -30L-10 -14M0 -30L10 -14"
+                  transform={`translate(${(p.x - nx * 74).toFixed(0)} ${(p.y - ny * 74).toFixed(0)}) rotate(${Math.round(p.wind.direction + 180)})`}
+                  fill="none" stroke={gustColor(p.wind.gust)} strokeWidth={5} strokeLinecap="round"
+                />
+              )}
+              {v != null && shown.has(p.id) && (
                 <text
-                  x={p.x}
-                  y={p.y}
+                  x={p.x + nx * SEAWARD}
+                  y={p.y + ny * SEAWARD}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize={20}
-                  fontWeight={600}
-                  fill={temperatureInk(t)}
-                  style={{ pointerEvents: 'none' }}
+                  fontSize={42}
+                  fontWeight={650}
+                  fill="#fff"
                 >
-                  {num(t, 0)}
+                  {num(v, mode === 'sst' ? 0 : 1)}
                 </text>
               )}
               <title>{tip}</title>
-            </g>
+            </a>
           );
-
-          return p.beachCode
-            ? <a key={p.id} href={`#p-${p.beachCode}`}>{dot}</a>
-            : <g key={p.id}>{dot}</g>;
         })}
       </svg>
 
       <figcaption className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
-        {lang === 'es' ? (
-          <>
-            Cada círculo es un <strong className="font-medium text-[var(--ink-2)]">punto del
-            modelo</strong> a unos cinco kilómetros de la costa, con la temperatura del
-            agua en grados. Están todos los días y a todas las horas. El anillo de
-            color, cuando aparece, es la bandera vigente de la playa de ese tramo —y
-            esa la pone un socorrista, así que fuera de horario no hay ninguna.
-          </>
-        ) : (
-          <>
-            Cada cercle és un <strong className="font-medium text-[var(--ink-2)]">punt del
-            model</strong> a uns cinc quilòmetres de la costa, amb la temperatura de
-            l&apos;aigua en graus. Hi són tots els dies i totes les hores. L&apos;anell de
-            color, quan hi és, és la bandera vigent de la platja d&apos;aquell tram —i
-            aquesta la posa un socorrista, així que fora d&apos;horari no n&apos;hi ha cap.
-          </>
+        {mode === 'wave' ? t(
+          "Al mar, l'onada: cap on va i quants metres fa, del model de mar obert. A terra, la fletxa és el vent mesurat a l'estació més propera. Premeu un tram per veure'l.",
+          'En el mar, la ola: hacia dónde va y cuántos metros tiene, del modelo de mar abierto. En tierra, la flecha es el viento medido en la estación más cercana. Pulse un tramo para verlo.',
+        ) : t(
+          "La temperatura de l'aigua en graus, del model, a uns cinc quilòmetres de la costa. L'anell de color, quan hi és, és la bandera vigent de la platja d'aquell tram. Premeu-ne un per veure'l.",
+          'La temperatura del agua en grados, del modelo, a unos cinco kilómetros de la costa. El anillo de color, cuando aparece, es la bandera vigente de la playa de ese tramo. Pulse uno para verlo.',
         )}
       </figcaption>
     </figure>
