@@ -20,10 +20,10 @@ import { alternatesFor } from '@/lib/site';
  *
  * ## Què hi ha i què no
  *
- * Els de xarxa nacional i regional: els GR i els PR-C, que són els que porten
- * marques de pintura, codi oficial i, gairebé tots, fitxa a la FEEC. Els de
- * xarxa local es queden fora — són itineraris municipals de pocs quilòmetres
- * que ningú no busca pel nom.
+ * Els de xarxa nacional i regional —els GR i els PR-C, amb marques de pintura i
+ * codi oficial— i, dels de xarxa local, una tria: els SL-C de cinc quilòmetres o
+ * més, els TC de la Cerdanya i un centenar d'excursions conegudes. La resta són
+ * itineraris municipals que ningú no busca pel nom. Vegeu `12-routes.ts`.
  *
  * ## La distància és la nostra i la cota també
  *
@@ -58,9 +58,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr(lang, 'Itineraris de senderisme senyalitzats de Catalunya', 'Rutas de senderismo señalizadas de Cataluña'),
     description: tr(lang,
-      'Els GR i els PR-C de Catalunya amb la distància, les cotes per on passen i '
+      'Els GR, els PR-C i els senders locals de Catalunya amb la distància, les cotes per on passen i '
       + 'les comarques que travessen. Amb la predicció a l\'altura de cada itinerari.',
-      'Los GR y los PR-C de Cataluña con la distancia, las cotas por donde pasan y '
+      'Los GR, los PR-C y los senderos locales de Cataluña con la distancia, las cotas por donde pasan y '
       + 'las comarcas que atraviesan. Con la predicción a la altura de cada ruta.'),
     alternates: alternatesFor('/senderisme/rutes'),
   };
@@ -113,7 +113,8 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
   const comarques = new Map(allComarques().map((c) => [c.codi, c.nom]));
 
   const long = routes.filter((r) => r.network === 'nwn');
-  const short = routes.filter((r) => r.network !== 'nwn');
+  const short = routes.filter((r) => r.network === 'rwn');
+  const local = routes.filter((r) => r.network === 'lwn');
   const stages = axes.reduce((n, a) => n + a.legs.length, 0);
 
   // La zona és la de la comarca on comença, que és la primera de la llista.
@@ -203,12 +204,12 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
         title={t('Itineraris senyalitzats', 'Rutas señalizadas')}
         lead={lang === 'es' ? (
           <>
-            Los GR y los PR-C de Cataluña, cada uno con la <strong>predicción a su
+            Los GR, los PR-C y los senderos locales más conocidos de Cataluña, cada uno con la <strong>predicción a su
             altura</strong>: es la que decide si arriba habrá nieve o lluvia.
           </>
         ) : (
           <>
-            Els GR i els PR-C de Catalunya, cadascun amb la <strong>predicció a la seva
+            Els GR, els PR-C i els senders locals més coneguts de Catalunya, cadascun amb la <strong>predicció a la seva
             altura</strong>: és la que decideix si a dalt hi haurà neu o pluja.
           </>
         )}
@@ -216,6 +217,7 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
           { label: t('Itineraris', 'Rutas'), value: int(routes.length) },
           { label: t('Gran recorregut', 'Gran recorrido'), value: int(long.length) },
           { label: t('Petit recorregut', 'Pequeño recorrido'), value: int(short.length) },
+          { label: t('Senders locals', 'Senderos locales'), value: int(local.length) },
           axes.length > 0 && {
             label: t('Eixos', 'Ejes'), value: int(axes.length),
             sub: t(`${int(stages)} etapes, en ordre`, `${int(stages)} etapas, en orden`),

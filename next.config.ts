@@ -68,6 +68,7 @@ const LIVE_PAGES = [
   '/senderisme',
   '/senderisme/rutes', // no és d'ara, però el cercador (`?q=`) la fa dinàmica
   '/senderisme/rutes/:slug',
+  '/cims/:slug',
   '/senderisme/rutes/eix/:ref',
   '/cameres',
   '/cameres/:slug',

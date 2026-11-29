@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { allPublishedPaths, buildSummary, operativeStations } from '@/lib/territory';
 import { cameraSlugs } from '@/lib/cameras';
+import { allCims } from '@/lib/cims';
 import { allAxes, routeSlugs } from '@/lib/routes';
 import { headers } from 'next/headers';
 import { ES_PUBLIC, IS_PRODUCTION, absolute } from '@/lib/site';
@@ -38,7 +39,7 @@ import { langFromHost, type Lang } from '@/lib/lang';
  */
 
 /** Los cuatro ficheros. Los enumera también robots.txt, que es quien los anuncia. */
-export const SITEMAP_KINDS = ['tematiques', 'comarques', 'municipis', 'nuclis', 'rutes'] as const;
+export const SITEMAP_KINDS = ['tematiques', 'comarques', 'municipis', 'nuclis', 'rutes', 'cims'] as const;
 type Kind = typeof SITEMAP_KINDS[number];
 
 /**
@@ -86,6 +87,7 @@ async function thematic(lastModified: Date, at: At): Promise<MetadataRoute.Sitem
     ['/estat', 0.4],
     ['/cameres', 0.7],
     ['/senderisme/rutes', 0.7],
+    ['/cims', 0.7],
     ['/avis-legal', 0.1],
     ['/privacitat', 0.1],
   ];
@@ -162,6 +164,10 @@ export default async function sitemap(
         priority: 0.5,
       })),
     ];
+  }
+
+  if (kind === 'cims') {
+    return allCims().map((c) => ({ ...at(`/cims/${c.slug}`), lastModified, priority: 0.6 }));
   }
 
   const wanted = kind === 'comarques'

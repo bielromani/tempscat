@@ -1,10 +1,108 @@
 {
- "builtAt": "2026-11-29T07:42:47.309Z",
+ "builtAt": "2026-11-29T09:50:03.445Z",
  "source": "OpenStreetMap",
  "license": "ODbL 1.0",
  "demZoom": 11,
  "sampleM": 150,
  "routes": [
+  {
+   "osmId": 1127104,
+   "slug": "1-fageda-d-en-jorda-volca-de-santa-margarida-volca-del-croscat",
+   "name": "1 Fageda d'en Jordà - Volcà de Santa Margarida - Volcà del Croscat",
+   "ref": "1",
+   "network": "lwn",
+   "km": 10.9,
+   "kmTagged": null,
+   "minM": 568,
+   "maxM": 736,
+   "ascentM": null,
+   "upM": 325,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1483432,
+    "lon": 2.5436795
+   },
+   "nearest": {
+    "id": "1718480000000",
+    "nom": "Santa Pau",
+    "path": "/garrotxa/santa-pau",
+    "distKm": 2.3
+   }
+  },
+  {
+   "osmId": 1239473,
+   "slug": "1-del-monestir-a-sant-jeroni",
+   "name": "Del Monestir a Sant Jeroni",
+   "ref": "1",
+   "network": "lwn",
+   "km": 8,
+   "kmTagged": null,
+   "minM": 761,
+   "maxM": 1199,
+   "ascentM": null,
+   "upM": 578,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": "https://muntanyamontserrat.gencat.cat/ca/el_parc/senderisme/itineraris_montserrat/monestir_cim_sant_jeroni/",
+   "operator": null,
+   "comarques": [
+    "07",
+    "11",
+    "06"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.592051,
+    "lon": 1.8357489
+   },
+   "nearest": {
+    "id": "0812710000000",
+    "nom": "Monistrol de Montserrat",
+    "path": "/bages/monistrol-de-montserrat",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 2963503,
+   "slug": "1-volta-a-l-estany",
+   "name": "Volta a l'Estany",
+   "ref": "1",
+   "network": "lwn",
+   "km": 6.3,
+   "kmTagged": null,
+   "minM": 173,
+   "maxM": 190,
+   "ascentM": null,
+   "upM": 59,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://turisme.banyoles.cat/ca-es/Qu%C3%A8-fer/Detall/item/16",
+   "operator": "Ajuntament de Banyoles",
+   "comarques": [
+    "28"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1225433,
+    "lon": 2.758928
+   },
+   "nearest": {
+    "id": "1701570000000",
+    "nom": "Banyoles",
+    "path": "/pla-de-l-estany/banyoles",
+    "distKm": 0.7
+   }
+  },
   {
    "osmId": 16349254,
    "slug": "avv-l-anella-verda-de-vic",
@@ -865,12 +963,12 @@
    "name": "Carros de Foc",
    "ref": "CF",
    "network": "rwn",
-   "km": 59.7,
+   "km": 54.2,
    "kmTagged": 55,
    "minM": 1890,
    "maxM": 2747,
    "ascentM": null,
-   "upM": null,
+   "upM": 3649,
    "roundtrip": null,
    "from": null,
    "to": null,
@@ -1482,6 +1580,70 @@
     "nom": "la Vall de Boí",
     "path": "/alta-ribagorca/la-vall-de-boi",
     "distKm": 7.4
+   }
+  },
+  {
+   "osmId": 9621146,
+   "slug": "espolla-usall-eu-ruta-de-la-platja-d-espolla-i-usall",
+   "name": "Ruta de la platja d’Espolla i Usall",
+   "ref": "Espolla-Usall (EU)",
+   "network": "lwn",
+   "km": 4.4,
+   "kmTagged": null,
+   "minM": 220,
+   "maxM": 233,
+   "ascentM": null,
+   "upM": 30,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://turisme.plaestany.cat/wp-content/uploads/2018/07/http://turisme.plaestany.cat/item-turistic/ruta-de-la-platja-despolla-i-usall/",
+   "operator": "Consell Comarcal del Pla de L'Estany",
+   "comarques": [
+    "28"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1490593,
+    "lon": 2.7659911
+   },
+   "nearest": {
+    "id": "1707150000000",
+    "nom": "Fontcoberta",
+    "path": "/pla-de-l-estany/fontcoberta",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 8600941,
+   "slug": "estany-serinya-es-ruta-de-l-estany-a-les-coves-de-serinya",
+   "name": "Ruta de l’Estany a les coves de Serinyà",
+   "ref": "Estany-Serinyà (ES)",
+   "network": "lwn",
+   "km": 18.5,
+   "kmTagged": null,
+   "minM": 173,
+   "maxM": 297,
+   "ascentM": null,
+   "upM": 305,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://turisme.plaestany.cat/wp-content/uploads/2018/07/ruta-de-l-estany-a-les-coves-de-serinya-turisme-pla-estany.pdf",
+   "operator": "Consell Comarcal del Pla de L'Estany",
+   "comarques": [
+    "28"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1487862,
+    "lon": 2.7557768
+   },
+   "nearest": {
+    "id": "1719030000000",
+    "nom": "Serinyà",
+    "path": "/pla-de-l-estany/serinya",
+    "distKm": 2.4
    }
   },
   {
@@ -6151,7 +6313,7 @@
    "minM": 29,
    "maxM": 425,
    "ascentM": null,
-   "upM": null,
+   "upM": 560,
    "roundtrip": false,
    "from": "Coll de Font de Cera",
    "to": "Montcada",
@@ -6448,7 +6610,7 @@
    "minM": 0,
    "maxM": 40,
    "ascentM": null,
-   "upM": null,
+   "upM": 224,
    "roundtrip": false,
    "from": "Torredembarra",
    "to": "Tarragona",
@@ -9846,7 +10008,7 @@
    "minM": 1971,
    "maxM": 2600,
    "ascentM": 656,
-   "upM": null,
+   "upM": 653,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -10223,6 +10385,103 @@
    "linked": false
   },
   {
+   "osmId": 7641410,
+   "slug": "m1-itinerari-el-collbaix",
+   "name": "M1 - Itinerari El Collbaix",
+   "ref": "M1",
+   "network": "lwn",
+   "km": 12.1,
+   "kmTagged": 11.2,
+   "minM": 206,
+   "maxM": 529,
+   "ascentM": null,
+   "upM": 417,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": "http://www.anellaverdamanresa.cat/web/article/7546-el-collbaix-(m1)",
+   "operator": "Ajuntament de Manresa",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7215217,
+    "lon": 1.8136129
+   },
+   "nearest": {
+    "id": "0811360000000",
+    "nom": "Manresa",
+    "path": "/bages/manresa",
+    "distKm": 1.1
+   }
+  },
+  {
+   "osmId": 7640713,
+   "slug": "m5-itinerari-els-cingles-del-llobregat",
+   "name": "M5 - Itinerari Els cingles del Llobregat",
+   "ref": "M5",
+   "network": "lwn",
+   "km": 8.6,
+   "kmTagged": 8,
+   "minM": 202,
+   "maxM": 323,
+   "ascentM": null,
+   "upM": 258,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://www.anellaverdamanresa.cat/web/article/7550-els-cingles-del-llobregat-(m5)",
+   "operator": "Ajuntament de Manresa",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7205373,
+    "lon": 1.8627159
+   },
+   "nearest": {
+    "id": "0818250000000",
+    "nom": "el Pont de Vilomara i Rocafort",
+    "path": "/bages/el-pont-de-vilomara-i-rocafort",
+    "distKm": 2.4
+   }
+  },
+  {
+   "osmId": 10420138,
+   "slug": "mitja-marato-mare-de-deu-del-mont-mdm",
+   "name": "Mitja Marató Mare de Déu del Mont (MdM)",
+   "ref": "MdM",
+   "network": "lwn",
+   "km": 21.1,
+   "kmTagged": 20.6,
+   "minM": 333,
+   "maxM": 1100,
+   "ascentM": 1605,
+   "upM": 1675,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/itinerari-circular-mitja-marato-mare-de-deu-del-mont-mdm/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19",
+    "02"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2371405,
+    "lon": 2.7096294
+   },
+   "nearest": {
+    "id": "1702160000000",
+    "nom": "Beuda",
+    "path": "/garrotxa/beuda",
+    "distKm": 0
+   }
+  },
+  {
    "osmId": 2351642,
    "slug": "mm-matagalls-montserrat",
    "name": "Matagalls - Montserrat",
@@ -10462,12 +10721,12 @@
    "name": "Sender Valls - Alió",
    "ref": "PR-C 4",
    "network": "rwn",
-   "km": 8.3,
+   "km": 7.2,
    "kmTagged": 7.112,
    "minM": 211,
    "maxM": 271,
    "ascentM": 98,
-   "upM": null,
+   "upM": 70,
    "roundtrip": false,
    "from": "Valls",
    "to": "Alió",
@@ -11828,12 +12087,12 @@
    "name": "Circular de Sentmenat",
    "ref": "PR-C 48",
    "network": "rwn",
-   "km": 34.7,
+   "km": 29.9,
    "kmTagged": 30.5,
-   "minM": 207,
+   "minM": 206,
    "maxM": 719,
    "ascentM": null,
-   "upM": null,
+   "upM": 1115,
    "roundtrip": null,
    "from": null,
    "to": null,
@@ -11845,14 +12104,14 @@
    ],
    "insideShare": 1,
    "start": {
-    "lat": 41.6219777,
-    "lon": 2.1305031
+    "lat": 41.6081369,
+    "lon": 2.1340455
    },
    "nearest": {
     "id": "0826710000000",
     "nom": "Sentmenat",
     "path": "/valles-occidental/sentmenat",
-    "distKm": 1.5
+    "distKm": 0.1
    }
   },
   {
@@ -16533,6 +16792,39 @@
    "linked": true
   },
   {
+   "osmId": 14478096,
+   "slug": "rpm3-ruta-de-l-avenc",
+   "name": "Ruta de l’Avenc",
+   "ref": "RPM3",
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 6.4,
+   "minM": 12,
+   "maxM": 136,
+   "ascentM": 170,
+   "upM": 164,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.turismecunit.cat/listing/ruta-de-avenc/",
+   "operator": null,
+   "comarques": [
+    "12",
+    "17"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.2189371,
+    "lon": 1.6410784
+   },
+   "nearest": {
+    "id": "4305160000000",
+    "nom": "Cunit",
+    "path": "/baix-penedes/cunit",
+    "distKm": 2.3
+   }
+  },
+  {
    "osmId": 19690383,
    "slug": "s1714e01-senders-del-1714-etapa-01",
    "name": "Senders del 1714 - Etapa 01",
@@ -17449,6 +17741,2271 @@
    }
   },
   {
+   "osmId": 6866921,
+   "slug": "sl-coll-de-bauma",
+   "name": "Coll de Bauma",
+   "ref": "SL",
+   "network": "lwn",
+   "km": 5.2,
+   "kmTagged": null,
+   "minM": 1413,
+   "maxM": 1648,
+   "ascentM": null,
+   "upM": 306,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": "https://parcsnaturals.gencat.cat/ca/xarxa-de-parcs/cadi/gaudeix-del-parc/equipaments-i-itineraris/itineraris/senders-de-la-feec/senders-locals/senders-locals-de-gisclareny/",
+   "operator": null,
+   "comarques": [
+    "14"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.260167,
+    "lon": 1.7659555
+   },
+   "nearest": {
+    "id": "0809300000000",
+    "nom": "Gisclareny",
+    "path": "/bergueda/gisclareny",
+    "distKm": 2.1
+   }
+  },
+  {
+   "osmId": 18959986,
+   "slug": "sl-comabona-des-del-coll-de-bauma-per-la-pleta-de-guilla",
+   "name": "Comabona des del Coll de Bauma per la Pleta de Guilla",
+   "ref": "SL",
+   "network": "lwn",
+   "km": 7.7,
+   "kmTagged": 7.4,
+   "minM": 1624,
+   "maxM": 2526,
+   "ascentM": 954,
+   "upM": 909,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.saldes.cat/visitans/rutes/comabona-des-del-coll-de-bauma-per-la-pleta-de-la-guilla.html",
+   "operator": null,
+   "comarques": [
+    "14",
+    "15"
+   ],
+   "insideShare": 0.98,
+   "start": {
+    "lat": 42.2677223,
+    "lon": 1.7441102
+   },
+   "nearest": {
+    "id": "0809300000000",
+    "nom": "Gisclareny",
+    "path": "/bergueda/gisclareny",
+    "distKm": 4
+   }
+  },
+  {
+   "osmId": 13270134,
+   "slug": "sl-c-7-desde-la-clua-fins-a-sant-esteve-de-la-sarga",
+   "name": "Desde la Clua fins a Sant Esteve de la Sarga",
+   "ref": "SL-C 7",
+   "network": "lwn",
+   "km": 10.2,
+   "kmTagged": 10,
+   "minM": 702,
+   "maxM": 1011,
+   "ascentM": null,
+   "upM": 396,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.feec.cat/fem-muntanya/senders/sender/sl-c-7-des-de-la-clua-fins-a-sant-esteve-de-la-sarga/",
+   "operator": "FEEC",
+   "comarques": [
+    "25"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0966955,
+    "lon": 0.7266732
+   },
+   "nearest": {
+    "id": "2519610000000",
+    "nom": "Sant Esteve de la Sarga",
+    "path": "/pallars-jussa/sant-esteve-de-la-sarga",
+    "distKm": 3.6
+   }
+  },
+  {
+   "osmId": 13273386,
+   "slug": "sl-c-8-ager-font-del-grabielo",
+   "name": "Àger - Font del Grabieló",
+   "ref": "SL-C 8",
+   "network": "lwn",
+   "km": 9.1,
+   "kmTagged": 8.9,
+   "minM": 603,
+   "maxM": 1321,
+   "ascentM": null,
+   "upM": 817,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "23"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9995073,
+    "lon": 0.7637092
+   },
+   "nearest": {
+    "id": "2500240000000",
+    "nom": "Àger",
+    "path": "/noguera/ager",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 7080707,
+   "slug": "sl-c-10-ripoll-sant-bartomeu",
+   "name": "Ripoll - Sant Bartomeu",
+   "ref": "SL-C 10",
+   "network": "lwn",
+   "km": 5.5,
+   "kmTagged": 5.6,
+   "minM": 688,
+   "maxM": 900,
+   "ascentM": 370,
+   "upM": 248,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2006398,
+    "lon": 2.1926621
+   },
+   "nearest": {
+    "id": "1714790000000",
+    "nom": "Ripoll",
+    "path": "/ripolles/ripoll",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 7113715,
+   "slug": "sl-c-11-ripoll",
+   "name": "Ripoll",
+   "ref": "SL-C 11",
+   "network": "lwn",
+   "km": 8.5,
+   "kmTagged": 8.5,
+   "minM": 704,
+   "maxM": 914,
+   "ascentM": 358,
+   "upM": 281,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2014633,
+    "lon": 2.1896839
+   },
+   "nearest": {
+    "id": "1714790000000",
+    "nom": "Ripoll",
+    "path": "/ripolles/ripoll",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 7113768,
+   "slug": "sl-c-12-ripoll",
+   "name": "Ripoll",
+   "ref": "SL-C 12",
+   "network": "lwn",
+   "km": 8.3,
+   "kmTagged": 8.3,
+   "minM": 693,
+   "maxM": 1086,
+   "ascentM": 530,
+   "upM": 467,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1999416,
+    "lon": 2.1868564
+   },
+   "nearest": {
+    "id": "1714790000000",
+    "nom": "Ripoll",
+    "path": "/ripolles/ripoll",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 7113769,
+   "slug": "sl-c-12-ripoll-7113769",
+   "name": "Ripoll",
+   "ref": "SL-C 12",
+   "network": "lwn",
+   "km": 5.4,
+   "kmTagged": 8.3,
+   "minM": 693,
+   "maxM": 1086,
+   "ascentM": 530,
+   "upM": 436,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1999416,
+    "lon": 2.1868564
+   },
+   "nearest": {
+    "id": "1714790000000",
+    "nom": "Ripoll",
+    "path": "/ripolles/ripoll",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 7113823,
+   "slug": "sl-c-13-ripoll-sant-antoni",
+   "name": "Ripoll-Sant Antoni",
+   "ref": "SL-C 13",
+   "network": "lwn",
+   "km": 8,
+   "kmTagged": 8,
+   "minM": 695,
+   "maxM": 1054,
+   "ascentM": 561,
+   "upM": 445,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.193643,
+    "lon": 2.19985
+   },
+   "nearest": {
+    "id": "1714790000000",
+    "nom": "Ripoll",
+    "path": "/ripolles/ripoll",
+    "distKm": 1.1
+   }
+  },
+  {
+   "osmId": 7115747,
+   "slug": "sl-c-15-roca-foradada",
+   "name": "Roca Foradada",
+   "ref": "SL-C 15",
+   "network": "lwn",
+   "km": 12.5,
+   "kmTagged": 12.7,
+   "minM": 274,
+   "maxM": 579,
+   "ascentM": 412,
+   "upM": 529,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "11"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4180423,
+    "lon": 1.9230611
+   },
+   "nearest": {
+    "id": "0807280000000",
+    "nom": "Corbera de Llobregat",
+    "path": "/baix-llobregat/corbera-de-llobregat",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 7123015,
+   "slug": "sl-c-20-cala-pedrosa-i-cala-feriol",
+   "name": "Cala Pedrosa i Cala Feriol",
+   "ref": "SL-C 20",
+   "network": "lwn",
+   "km": 9,
+   "kmTagged": 8.97,
+   "minM": 16,
+   "maxM": 167,
+   "ascentM": 470,
+   "upM": 438,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0575389,
+    "lon": 3.1956916
+   },
+   "nearest": {
+    "id": "1719970000000",
+    "nom": "Torroella de Montgrí",
+    "path": "/baix-emporda/torroella-de-montgri",
+    "distKm": 6
+   }
+  },
+  {
+   "osmId": 7107026,
+   "slug": "sl-c-21-el-montgi-illes-medes-i-baix-ter",
+   "name": "El Montgí Illes Medes i Baix Ter",
+   "ref": "SL-C 21",
+   "network": "lwn",
+   "km": 5.7,
+   "kmTagged": 5.98,
+   "minM": 2,
+   "maxM": 35,
+   "ascentM": 43,
+   "upM": 30,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0432584,
+    "lon": 3.1275347
+   },
+   "nearest": {
+    "id": "1719970000000",
+    "nom": "Torroella de Montgrí",
+    "path": "/baix-emporda/torroella-de-montgri",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 7133430,
+   "slug": "sl-c-23-reserva-marina-de-ses-negres",
+   "name": "reserva marina de Ses Negres",
+   "ref": "SL-C 23",
+   "network": "lwn",
+   "km": 10.3,
+   "kmTagged": 9.73,
+   "minM": 5,
+   "maxM": 202,
+   "ascentM": 488,
+   "upM": 416,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 0.97,
+   "start": {
+    "lat": 41.9730147,
+    "lon": 3.2213321
+   },
+   "nearest": {
+    "id": "1701390000000",
+    "nom": "Begur",
+    "path": "/baix-emporda/begur",
+    "distKm": 2.4
+   }
+  },
+  {
+   "osmId": 7133554,
+   "slug": "sl-c-24-mines-de-mont-ras",
+   "name": "Mines de Mont-ras",
+   "ref": "SL-C 24",
+   "network": "lwn",
+   "km": 6.3,
+   "kmTagged": 6.12,
+   "minM": 68,
+   "maxM": 187,
+   "ascentM": 208,
+   "upM": 191,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9035502,
+    "lon": 3.1436118
+   },
+   "nearest": {
+    "id": "1711000000000",
+    "nom": "Mont-ras",
+    "path": "/baix-emporda/mont-ras",
+    "distKm": 0.6
+   }
+  },
+  {
+   "osmId": 7135524,
+   "slug": "sl-c-26-puig-del-cargol",
+   "name": "Puig del Cargol",
+   "ref": "SL-C 26",
+   "network": "lwn",
+   "km": 6.1,
+   "kmTagged": 6.17,
+   "minM": 36,
+   "maxM": 349,
+   "ascentM": 447,
+   "upM": 427,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8637663,
+    "lon": 3.0750082
+   },
+   "nearest": {
+    "id": "1703400000000",
+    "nom": "Calonge i Sant Antoni",
+    "path": "/baix-emporda/calonge-i-sant-antoni",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 7140676,
+   "slug": "sl-c-27-puig-ses-forques",
+   "name": "Puig ses Forques",
+   "ref": "SL-C 27",
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 7.54,
+   "minM": 7,
+   "maxM": 106,
+   "ascentM": 134,
+   "upM": 79,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8395663,
+    "lon": 3.0823961
+   },
+   "nearest": {
+    "id": "1703400000000",
+    "nom": "Calonge i Sant Antoni",
+    "path": "/baix-emporda/calonge-i-sant-antoni",
+    "distKm": 2.7
+   }
+  },
+  {
+   "osmId": 7149084,
+   "slug": "sl-c-28-santa-maria-de-bell-lloc",
+   "name": "Santa Maria de Bell-lloc",
+   "ref": "SL-C 28",
+   "network": "lwn",
+   "km": 6.5,
+   "kmTagged": 6.53,
+   "minM": 34,
+   "maxM": 201,
+   "ascentM": 222,
+   "upM": 203,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8635944,
+    "lon": 3.0745734
+   },
+   "nearest": {
+    "id": "1703400000000",
+    "nom": "Calonge i Sant Antoni",
+    "path": "/baix-emporda/calonge-i-sant-antoni",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 7149093,
+   "slug": "sl-c-29-estanyots-del-castell",
+   "name": "Estanyots del Castell",
+   "ref": "SL-C 29",
+   "network": "lwn",
+   "km": 5.6,
+   "kmTagged": 5.72,
+   "minM": 182,
+   "maxM": 404,
+   "ascentM": 350,
+   "upM": 298,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8645423,
+    "lon": 3.0365774
+   },
+   "nearest": {
+    "id": "1703400000000",
+    "nom": "Calonge i Sant Antoni",
+    "path": "/baix-emporda/calonge-i-sant-antoni",
+    "distKm": 3.1
+   }
+  },
+  {
+   "osmId": 7149682,
+   "slug": "sl-c-31-santa-maria-de-fenals",
+   "name": "Santa Maria de Fenals",
+   "ref": "SL-C 31",
+   "network": "lwn",
+   "km": 5.5,
+   "kmTagged": 5.58,
+   "minM": 54,
+   "maxM": 359,
+   "ascentM": 373,
+   "upM": 37,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8392865,
+    "lon": 3.0065946
+   },
+   "nearest": {
+    "id": "1718120000000",
+    "nom": "Santa Cristina d'Aro",
+    "path": "/baix-emporda/santa-cristina-d-aro",
+    "distKm": 3.1
+   }
+  },
+  {
+   "osmId": 7151139,
+   "slug": "sl-c-33-vall-de-la-mascanada",
+   "name": "Vall de la Mascanada",
+   "ref": "SL-C 33",
+   "network": "lwn",
+   "km": 5.1,
+   "kmTagged": 5.17,
+   "minM": 17,
+   "maxM": 165,
+   "ascentM": 196,
+   "upM": 151,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7817349,
+    "lon": 3.0201242
+   },
+   "nearest": {
+    "id": "1716090000000",
+    "nom": "Sant Feliu de Guíxols",
+    "path": "/baix-emporda/sant-feliu-de-guixols",
+    "distKm": 0.7
+   }
+  },
+  {
+   "osmId": 7151547,
+   "slug": "sl-c-35-casserres",
+   "name": "Casserres",
+   "ref": "SL-C 35",
+   "network": "lwn",
+   "km": 12.3,
+   "kmTagged": 12.92,
+   "minM": 579,
+   "maxM": 660,
+   "ascentM": 658,
+   "upM": 203,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "14"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0216415,
+    "lon": 1.8283583
+   },
+   "nearest": {
+    "id": "0804970000000",
+    "nom": "Casserres",
+    "path": "/bergueda/casserres",
+    "distKm": 1.4
+   }
+  },
+  {
+   "osmId": 7151569,
+   "slug": "sl-c-36-guimera-riu-corb",
+   "name": "Guimerà-Riu Corb",
+   "ref": "SL-C 36",
+   "network": "lwn",
+   "km": 9,
+   "kmTagged": 8.86,
+   "minM": 469,
+   "maxM": 571,
+   "ascentM": 196,
+   "upM": 182,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "38"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.5644924,
+    "lon": 1.1823309
+   },
+   "nearest": {
+    "id": "2510950000000",
+    "nom": "Guimerà",
+    "path": "/urgell/guimera",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 13274241,
+   "slug": "sl-c-46-masriudoms-vandellos",
+   "name": "Masriudoms - Vandellós",
+   "ref": "SL-C 46",
+   "network": "lwn",
+   "km": 5.2,
+   "kmTagged": 5.2,
+   "minM": 189,
+   "maxM": 272,
+   "ascentM": null,
+   "upM": 160,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "08"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.0207651,
+    "lon": 0.8841988
+   },
+   "nearest": {
+    "id": "4311880000000",
+    "nom": "Pratdip",
+    "path": "/baix-camp/pratdip",
+    "distKm": 3.5
+   }
+  },
+  {
+   "osmId": 2900792,
+   "slug": "sl-c-50-a-la-mola-des-de-can-robert",
+   "name": "A la Mola des de Can Robert",
+   "ref": "SL-C 50",
+   "network": "lwn",
+   "km": 10.2,
+   "kmTagged": 10.2,
+   "minM": 576,
+   "maxM": 1075,
+   "ascentM": null,
+   "upM": 583,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-50-a-la-mola-des-de-can-robert",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6273678,
+    "lon": 1.9989379
+   },
+   "nearest": {
+    "id": "0812060000000",
+    "nom": "Matadepera",
+    "path": "/valles-occidental/matadepera",
+    "distKm": 4.1
+   }
+  },
+  {
+   "osmId": 7154641,
+   "slug": "sl-c-52-les-tines-de-la-vall-del-flequer",
+   "name": "Les tines de la vall del Flequer",
+   "ref": "SL-C 52",
+   "network": "lwn",
+   "km": 5.3,
+   "kmTagged": 5.32,
+   "minM": 273,
+   "maxM": 368,
+   "ascentM": 212,
+   "upM": 159,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-52-les-tines-de-la-vall-del-flequer",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7091316,
+    "lon": 1.8947422
+   },
+   "nearest": {
+    "id": "0818250000000",
+    "nom": "el Pont de Vilomara i Rocafort",
+    "path": "/bages/el-pont-de-vilomara-i-rocafort",
+    "distKm": 2.2
+   }
+  },
+  {
+   "osmId": 2906017,
+   "slug": "sl-c-53-de-sant-vicenc-de-castellet-a-sant-pere-de-vallhonesta",
+   "name": "De Sant Vicenç de Castellet a Sant Pere de Vallhonesta",
+   "ref": "SL-C 53",
+   "network": "lwn",
+   "km": 6.9,
+   "kmTagged": 6.8,
+   "minM": 174,
+   "maxM": 364,
+   "ascentM": null,
+   "upM": 272,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-53-de-sant-vicenc-de-castellet-a-sant-pere-de-vallhonesta",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6655262,
+    "lon": 1.8639964
+   },
+   "nearest": {
+    "id": "0826280000000",
+    "nom": "Sant Vicenç de Castellet",
+    "path": "/bages/sant-vicenc-de-castellet",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 2905968,
+   "slug": "sl-c-54-a-la-mola-des-de-el-coll-d-estenalles",
+   "name": "A la Mola des de el coll d'Estenalles",
+   "ref": "SL-C 54",
+   "network": "lwn",
+   "km": 5.7,
+   "kmTagged": 5.8,
+   "minM": 885,
+   "maxM": 1073,
+   "ascentM": 395,
+   "upM": 325,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-54-a-la-mola-des-del-coll-d-estenalles",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "07",
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6699014,
+    "lon": 1.9946935
+   },
+   "nearest": {
+    "id": "0813980000000",
+    "nom": "Mura",
+    "path": "/bages/mura",
+    "distKm": 3.6
+   }
+  },
+  {
+   "osmId": 3312632,
+   "slug": "sl-c-56-sender-del-castell-de-pera",
+   "name": "Sender del Castell de Pera",
+   "ref": "SL-C 56",
+   "network": "lwn",
+   "km": 6.6,
+   "kmTagged": 6,
+   "minM": 510,
+   "maxM": 691,
+   "ascentM": null,
+   "upM": 277,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-56-castell-de-pera",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6765855,
+    "lon": 2.0215007
+   },
+   "nearest": {
+    "id": "0822330000000",
+    "nom": "Sant Llorenç Savall",
+    "path": "/valles-occidental/sant-llorenc-savall",
+    "distKm": 3.1
+   }
+  },
+  {
+   "osmId": 2929163,
+   "slug": "sl-c-57-la-pedra-seca",
+   "name": "La pedra seca",
+   "ref": "SL-C 57",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 5.7,
+   "minM": 319,
+   "maxM": 427,
+   "ascentM": 179,
+   "upM": 167,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-57-la-pedra-seca",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6511679,
+    "lon": 1.9260175
+   },
+   "nearest": {
+    "id": "0817990000000",
+    "nom": "Rellinars",
+    "path": "/valles-occidental/rellinars",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 2906866,
+   "slug": "sl-c-61-a-sant-jaume-de-vallhonesta-pel-cami-dels-maquis",
+   "name": "A Sant Jaume de Vallhonesta pel camí dels Maquis",
+   "ref": "SL-C 61",
+   "network": "lwn",
+   "km": 5.9,
+   "kmTagged": 5.9,
+   "minM": 279,
+   "maxM": 490,
+   "ascentM": 280,
+   "upM": 286,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6789662,
+    "lon": 1.8816679
+   },
+   "nearest": {
+    "id": "0826280000000",
+    "nom": "Sant Vicenç de Castellet",
+    "path": "/bages/sant-vicenc-de-castellet",
+    "distKm": 2.1
+   }
+  },
+  {
+   "osmId": 7165909,
+   "slug": "sl-c-66-ruta-de-les-mil-fonts-de-la-riera-de-nespres",
+   "name": "Ruta de les mil fonts de la Riera de Nespres",
+   "ref": "SL-C 66",
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 1.5,
+   "minM": 445,
+   "maxM": 542,
+   "ascentM": 102,
+   "upM": 253,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7011463,
+    "lon": 1.9767965
+   },
+   "nearest": {
+    "id": "0813980000000",
+    "nom": "Mura",
+    "path": "/bages/mura",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 10465772,
+   "slug": "sl-c-69-cova-de-mura",
+   "name": "Cova de Mura",
+   "ref": "SL-C 69",
+   "network": "lwn",
+   "km": 5.7,
+   "kmTagged": 5.8,
+   "minM": 455,
+   "maxM": 731,
+   "ascentM": null,
+   "upM": 299,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7011463,
+    "lon": 1.9767965
+   },
+   "nearest": {
+    "id": "0813980000000",
+    "nom": "Mura",
+    "path": "/bages/mura",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 10386461,
+   "slug": "sl-c-70-batlloria-serra-de-can-puig",
+   "name": "Batllòria-Serra de Can Puig",
+   "ref": "SL-C 70",
+   "network": "lwn",
+   "km": 8,
+   "kmTagged": 8.1,
+   "minM": 85,
+   "maxM": 178,
+   "ascentM": null,
+   "upM": 127,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-70-de-la-batlloria-a-la-serra-de-can-puig",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7147129,
+    "lon": 2.5480017
+   },
+   "nearest": {
+    "id": "1714630000000",
+    "nom": "Riells i Viabrea",
+    "path": "/selva/riells-i-viabrea",
+    "distKm": 1.4
+   }
+  },
+  {
+   "osmId": 5578552,
+   "slug": "sl-c-71-el-dolmen-de-pedra-gentil",
+   "name": "El dolmen de Pedra Gentil",
+   "ref": "SL-C 71",
+   "network": "lwn",
+   "km": 6.6,
+   "kmTagged": 6.46,
+   "minM": 208,
+   "maxM": 345,
+   "ascentM": 242,
+   "upM": 188,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6456049,
+    "lon": 2.4933359
+   },
+   "nearest": {
+    "id": "0829430000000",
+    "nom": "Vallgorguina",
+    "path": "/valles-oriental/vallgorguina",
+    "distKm": 1.4
+   }
+  },
+  {
+   "osmId": 5579761,
+   "slug": "sl-c-79-la-vall-d-olzinelles",
+   "name": "La vall d'Olzinelles",
+   "ref": "SL-C 79",
+   "network": "lwn",
+   "km": 9.3,
+   "kmTagged": null,
+   "minM": 145,
+   "maxM": 322,
+   "ascentM": null,
+   "upM": 210,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6804766,
+    "lon": 2.4963904
+   },
+   "nearest": {
+    "id": "0820210000000",
+    "nom": "Sant Celoni",
+    "path": "/valles-oriental/sant-celoni",
+    "distKm": 1.1
+   }
+  },
+  {
+   "osmId": 7168883,
+   "slug": "sl-c-80-dolmen-de-ca-l-arenes",
+   "name": "Dolmen de Ca l'Arenes",
+   "ref": "SL-C 80",
+   "network": "lwn",
+   "km": 9.9,
+   "kmTagged": 9.98,
+   "minM": 409,
+   "maxM": 640,
+   "ascentM": 420,
+   "upM": 377,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6199704,
+    "lon": 2.4458064
+   },
+   "nearest": {
+    "id": "0830670000000",
+    "nom": "Vilalba Sasserra",
+    "path": "/valles-oriental/vilalba-sasserra",
+    "distKm": 3.7
+   }
+  },
+  {
+   "osmId": 6390049,
+   "slug": "sl-c-81-sender-del-castanyer-de-les-nou-branques",
+   "name": "Sender del castanyer de les Nou Branques",
+   "ref": "SL-C 81",
+   "network": "lwn",
+   "km": 5.7,
+   "kmTagged": 5.8,
+   "minM": 819,
+   "maxM": 954,
+   "ascentM": 281,
+   "upM": 200,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-81-sender-del-castanyer-de-les-nou-branques",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8476569,
+    "lon": 2.3889912
+   },
+   "nearest": {
+    "id": "1722070000000",
+    "nom": "Viladrau",
+    "path": "/osona/viladrau",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 10431564,
+   "slug": "sl-c-82-coll-de-bordoriol-coll-pregon",
+   "name": "Coll de Bordoriol-Coll Pregon",
+   "ref": "SL-C 82",
+   "network": "lwn",
+   "km": 5.5,
+   "kmTagged": 5.6,
+   "minM": 1088,
+   "maxM": 1675,
+   "ascentM": null,
+   "upM": 660,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-82-de-coll-de-bordoriol-a-coll-pregon",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "34",
+    "24",
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8259432,
+    "lon": 2.4090301
+   },
+   "nearest": {
+    "id": "1722070000000",
+    "nom": "Viladrau",
+    "path": "/osona/viladrau",
+    "distKm": 2.9
+   }
+  },
+  {
+   "osmId": 13554041,
+   "slug": "sl-c-84-riera-d-arbucies-sant-marcal",
+   "name": "Riera d'Arbúcies - Sant Marçal",
+   "ref": "SL-C 84",
+   "network": "lwn",
+   "km": 9.5,
+   "kmTagged": 9.6,
+   "minM": 363,
+   "maxM": 1159,
+   "ascentM": 913,
+   "upM": 884,
+   "roundtrip": false,
+   "from": "Riera d'Arbúcies ( Molí de les Pipes)",
+   "to": "Sant Marçal",
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "34",
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8197282,
+    "lon": 2.4932761
+   },
+   "nearest": {
+    "id": "1700970000000",
+    "nom": "Arbúcies",
+    "path": "/selva/arbucies",
+    "distKm": 1.8
+   }
+  },
+  {
+   "osmId": 6389983,
+   "slug": "sl-c-85-de-brull-a-collformic",
+   "name": "De Brull a Collformic",
+   "ref": "SL-C 85",
+   "network": "lwn",
+   "km": 7,
+   "kmTagged": 7.61,
+   "minM": 844,
+   "maxM": 1146,
+   "ascentM": 475,
+   "upM": 450,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-85-del-brull-a-collformic",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.816859,
+    "lon": 2.3061954
+   },
+   "nearest": {
+    "id": "0802660000000",
+    "nom": "el Brull",
+    "path": "/osona/el-brull",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 7168948,
+   "slug": "sl-c-88-gaserans-coll-de-n-orri",
+   "name": "Gaserans-Coll de n'Orri",
+   "ref": "SL-C 88",
+   "network": "lwn",
+   "km": 5.1,
+   "kmTagged": 5.13,
+   "minM": 138,
+   "maxM": 323,
+   "ascentM": 245,
+   "upM": 226,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-88-de-gaserans-a-coll-de-n-orri",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "34"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7491235,
+    "lon": 2.5906929
+   },
+   "nearest": {
+    "id": "1715950000000",
+    "nom": "Sant Feliu de Buixalleu",
+    "path": "/selva/sant-feliu-de-buixalleu",
+    "distKm": 2.1
+   }
+  },
+  {
+   "osmId": 10371845,
+   "slug": "sl-c-95-tiana-turo-d-en-galzeran",
+   "name": "Tiana-Turó d'en Galzeran",
+   "ref": "SL-C 95",
+   "network": "lwn",
+   "km": 7.2,
+   "kmTagged": 7.6,
+   "minM": 157,
+   "maxM": 468,
+   "ascentM": 397,
+   "upM": 334,
+   "roundtrip": true,
+   "from": "Punt d'informació a l'Observatori Astronòmic de Tiana",
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-95-de-tiana-al-turo-de-galzeran",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "21",
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4913174,
+    "lon": 2.2621948
+   },
+   "nearest": {
+    "id": "0828240000000",
+    "nom": "Tiana",
+    "path": "/maresme/tiana",
+    "distKm": 1.2
+   }
+  },
+  {
+   "osmId": 5554831,
+   "slug": "sl-c-96-sender-del-rocar-descobrint-l-entorn-de-tiana",
+   "name": "Sender del Rocar, descobrint l'entorn de Tiana",
+   "ref": "SL-C 96",
+   "network": "lwn",
+   "km": 7.7,
+   "kmTagged": 7.56,
+   "minM": 70,
+   "maxM": 279,
+   "ascentM": 320,
+   "upM": 297,
+   "roundtrip": null,
+   "from": "Tiana",
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4783842,
+    "lon": 2.2709306
+   },
+   "nearest": {
+    "id": "0828240000000",
+    "nom": "Tiana",
+    "path": "/maresme/tiana",
+    "distKm": 0.4
+   }
+  },
+  {
+   "osmId": 20784534,
+   "slug": "sl-c-99-de-cal-ganxo-a-la-morella",
+   "name": "De Cal Ganxo a la Morella",
+   "ref": "SL-C 99",
+   "network": "lwn",
+   "km": 5.9,
+   "kmTagged": 6,
+   "minM": 110,
+   "maxM": 576,
+   "ascentM": 608,
+   "upM": 542,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "11",
+    "17"
+   ],
+   "insideShare": 0.97,
+   "start": {
+    "lat": 41.2865625,
+    "lon": 1.9644285
+   },
+   "nearest": {
+    "id": "0805690000000",
+    "nom": "Castelldefels",
+    "path": "/baix-llobregat/castelldefels",
+    "distKm": 1.3
+   }
+  },
+  {
+   "osmId": 10328676,
+   "slug": "sl-c-100-castell-vell-d-olivella",
+   "name": "Castell Vell d'Olivella",
+   "ref": "SL-C 100",
+   "network": "lwn",
+   "km": 5.6,
+   "kmTagged": 5.8,
+   "minM": 150,
+   "maxM": 270,
+   "ascentM": 300,
+   "upM": 209,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-100-castell-vell-d-olivella",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "17",
+    "03"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3167763,
+    "lon": 1.8065214
+   },
+   "nearest": {
+    "id": "0814830000000",
+    "nom": "Olivella",
+    "path": "/garraf/olivella",
+    "distKm": 0.8
+   }
+  },
+  {
+   "osmId": 10395454,
+   "slug": "sl-c-101-la-vall-de-la-riera-de-pineda",
+   "name": "La Vall de la Riera de Pineda",
+   "ref": "SL-C 101",
+   "network": "lwn",
+   "km": 8.9,
+   "kmTagged": 9.1,
+   "minM": 17,
+   "maxM": 199,
+   "ascentM": null,
+   "upM": 304,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-101-la-vall-de-la-riera-de-pineda",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6289821,
+    "lon": 2.6895629
+   },
+   "nearest": {
+    "id": "0816350000000",
+    "nom": "Pineda de Mar",
+    "path": "/maresme/pineda-de-mar",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 7073722,
+   "slug": "sl-c-102-sant-cebria-de-vallalta",
+   "name": "Sant Cebrià de Vallalta",
+   "ref": "SL-C 102",
+   "network": "lwn",
+   "km": 11.5,
+   "kmTagged": 11.4,
+   "minM": 50,
+   "maxM": 380,
+   "ascentM": 500,
+   "upM": 453,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6290263,
+    "lon": 2.61774
+   },
+   "nearest": {
+    "id": "0820370000000",
+    "nom": "Sant Cebrià de Vallalta",
+    "path": "/maresme/sant-cebria-de-vallalta",
+    "distKm": 1.8
+   }
+  },
+  {
+   "osmId": 7081662,
+   "slug": "sl-c-103-montnegre-carener",
+   "name": "Montnegre carener",
+   "ref": "SL-C 103",
+   "network": "lwn",
+   "km": 8.2,
+   "kmTagged": 8.3,
+   "minM": 430,
+   "maxM": 743,
+   "ascentM": 360,
+   "upM": 412,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "41",
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6615294,
+    "lon": 2.5803756
+   },
+   "nearest": {
+    "id": "0819390000000",
+    "nom": "Sant Iscle de Vallalta",
+    "path": "/maresme/sant-iscle-de-vallalta",
+    "distKm": 4.2
+   }
+  },
+  {
+   "osmId": 7077133,
+   "slug": "sl-c-105-el-pla-de-forcs",
+   "name": "El Pla de Forcs",
+   "ref": "SL-C 105",
+   "network": "lwn",
+   "km": 7.8,
+   "kmTagged": 8,
+   "minM": 188,
+   "maxM": 435,
+   "ascentM": null,
+   "upM": 331,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "21",
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6458108,
+    "lon": 2.5619148
+   },
+   "nearest": {
+    "id": "0819390000000",
+    "nom": "Sant Iscle de Vallalta",
+    "path": "/maresme/sant-iscle-de-vallalta",
+    "distKm": 2.4
+   }
+  },
+  {
+   "osmId": 10399688,
+   "slug": "sl-c-110-vallgorguna-olzinelles",
+   "name": "Vallgorguna-Olzinelles",
+   "ref": "SL-C 110",
+   "network": "lwn",
+   "km": 9,
+   "kmTagged": 8.9,
+   "minM": 227,
+   "maxM": 385,
+   "ascentM": null,
+   "upM": 317,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/sl-c-110-de-vallgorguina-a-olzinelles",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6477197,
+    "lon": 2.5111644
+   },
+   "nearest": {
+    "id": "0829430000000",
+    "nom": "Vallgorguina",
+    "path": "/valles-oriental/vallgorguina",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 7968322,
+   "slug": "sl-c-115-cabrera-de-mar-castell-de-burriac",
+   "name": "Cabrera de Mar-Castell de Burriac",
+   "ref": "SL-C 115",
+   "network": "lwn",
+   "km": 8.7,
+   "kmTagged": 8.8,
+   "minM": 113,
+   "maxM": 360,
+   "ascentM": 480,
+   "upM": 363,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/sl-c-115-al-castell-de-burriac-des-de-cabrera-de-mar",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.528139,
+    "lon": 2.3923826
+   },
+   "nearest": {
+    "id": "0802910000000",
+    "nom": "Cabrera de Mar",
+    "path": "/maresme/cabrera-de-mar",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 18177432,
+   "slug": "sl-c-117-la-font-de-can-gurgui",
+   "name": "La Font de Can Gurguí",
+   "ref": "SL-C 117",
+   "network": "lwn",
+   "km": 6.9,
+   "kmTagged": 7,
+   "minM": 159,
+   "maxM": 356,
+   "ascentM": null,
+   "upM": 212,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "41",
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.5314889,
+    "lon": 2.2976034
+   },
+   "nearest": {
+    "id": "0829690000000",
+    "nom": "Vallromanes",
+    "path": "/valles-oriental/vallromanes",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 13669355,
+   "slug": "sl-c-120-les-fonts-de-santa-maria-de-martorelles",
+   "name": "Les fonts de Santa Maria de Martorelles",
+   "ref": "SL-C 120",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 6.8,
+   "minM": 158,
+   "maxM": 416,
+   "ascentM": 351,
+   "upM": 293,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.5111227,
+    "lon": 2.2632193
+   },
+   "nearest": {
+    "id": "0825670000000",
+    "nom": "Santa Maria de Martorelles",
+    "path": "/valles-oriental/santa-maria-de-martorelles",
+    "distKm": 1.3
+   }
+  },
+  {
+   "osmId": 7070904,
+   "slug": "sl-c-122-puig-del-far",
+   "name": "Puig del Far",
+   "ref": "SL-C 122",
+   "network": "lwn",
+   "km": 7.7,
+   "kmTagged": 7.87,
+   "minM": 513,
+   "maxM": 806,
+   "ascentM": null,
+   "upM": 358,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9499731,
+    "lon": 2.3873375
+   },
+   "nearest": {
+    "id": "0830360000000",
+    "nom": "Vilanova de Sau",
+    "path": "/osona/vilanova-de-sau",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 6386901,
+   "slug": "sl-c-123-el-casol-de-puigcastellet",
+   "name": "El Casol de Puigcastellet",
+   "ref": "SL-C 123",
+   "network": "lwn",
+   "km": 7.4,
+   "kmTagged": 7.43,
+   "minM": 550,
+   "maxM": 741,
+   "ascentM": null,
+   "upM": 214,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": "https://senders.feec.cat/fem-muntanya/senders/sender/sl-c-123-el-casol-de-puigcastellet/",
+   "operator": "Federació d'entitats excursionistes de Catalunya (FEEC)",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9382718,
+    "lon": 2.3189108
+   },
+   "nearest": {
+    "id": "0808320000000",
+    "nom": "Folgueroles",
+    "path": "/osona/folgueroles",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 18177257,
+   "slug": "sl-c-124-puigsec",
+   "name": "Puigsec",
+   "ref": "SL-C 124",
+   "network": "lwn",
+   "km": 5.5,
+   "kmTagged": 5.5,
+   "minM": 594,
+   "maxM": 658,
+   "ascentM": null,
+   "upM": 119,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9216665,
+    "lon": 2.3218735
+   },
+   "nearest": {
+    "id": "0822050000000",
+    "nom": "Sant Julià de Vilatorta",
+    "path": "/osona/sant-julia-de-vilatorta",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 18177356,
+   "slug": "sl-c-125-sant-feliuet-de-savassona",
+   "name": "Sant Feliuet de Savassona",
+   "ref": "SL-C 125",
+   "network": "lwn",
+   "km": 6,
+   "kmTagged": 6,
+   "minM": 498,
+   "maxM": 641,
+   "ascentM": null,
+   "upM": 255,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9594492,
+    "lon": 2.3405875
+   },
+   "nearest": {
+    "id": "0827500000000",
+    "nom": "Tavèrnoles",
+    "path": "/osona/tavernoles",
+    "distKm": 1.4
+   }
+  },
+  {
+   "osmId": 10376431,
+   "slug": "sl-c-129-del-castell-de-montesqui-al-castell-de-besora",
+   "name": "Del Castell de Montesqui al Castell de Besora",
+   "ref": "SL-C 129",
+   "network": "lwn",
+   "km": 10,
+   "kmTagged": 10.2,
+   "minM": 671,
+   "maxM": 1008,
+   "ascentM": null,
+   "upM": 436,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.118728,
+    "lon": 2.2362601
+   },
+   "nearest": {
+    "id": "0825360000000",
+    "nom": "Santa Maria de Besora",
+    "path": "/osona/santa-maria-de-besora",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 10376453,
+   "slug": "sl-c-130-sant-moi",
+   "name": "Sant Moí",
+   "ref": "SL-C 130",
+   "network": "lwn",
+   "km": 10,
+   "kmTagged": 10.3,
+   "minM": 594,
+   "maxM": 700,
+   "ascentM": null,
+   "upM": 392,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senders.feec.cat/etapa/sl-c-130/",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24",
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1119492,
+    "lon": 2.2120976
+   },
+   "nearest": {
+    "id": "0813110000000",
+    "nom": "Montesquiu",
+    "path": "/osona/montesquiu",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 20774129,
+   "slug": "sl-c-131-ruta-de-les-fonts-i-els-forns",
+   "name": "SL-C 131 Ruta de les Fonts i els Forns",
+   "ref": "SL-C 131",
+   "network": "lwn",
+   "km": 6.6,
+   "kmTagged": 6.56,
+   "minM": 190,
+   "maxM": 330,
+   "ascentM": 284,
+   "upM": 203,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senders.feec.cat/etapa/sl-c-131-ruta-de-les-fonts-i-els-forns/",
+   "operator": "FEEC",
+   "comarques": [
+    "03",
+    "17"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3047721,
+    "lon": 1.7097236
+   },
+   "nearest": {
+    "id": "0814580000000",
+    "nom": "Olèrdola",
+    "path": "/alt-penedes/olerdola",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 7213767,
+   "slug": "sl-c-137-cellecs-sant-bartmeu-de-cabanyes",
+   "name": "Cèllecs-Sant Bartmeu de Cabanyes",
+   "ref": "SL-C 137",
+   "network": "lwn",
+   "km": 5.6,
+   "kmTagged": 5.69,
+   "minM": 135,
+   "maxM": 409,
+   "ascentM": 331,
+   "upM": 316,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/ruta-prehistorica-ii-can-planes-sant-bartomeu-de-cabanyes",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41",
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.5870055,
+    "lon": 2.3265695
+   },
+   "nearest": {
+    "id": "0818100000000",
+    "nom": "la Roca del Vallès",
+    "path": "/valles-oriental/la-roca-del-valles",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 5556104,
+   "slug": "sl-c-141-de-torribera-al-puig-castellar",
+   "name": "De Torribera al Puig Castellar",
+   "ref": "SL-C 141",
+   "network": "lwn",
+   "km": 5.2,
+   "kmTagged": 4.69,
+   "minM": 96,
+   "maxM": 280,
+   "ascentM": 231,
+   "upM": 210,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "13",
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4656007,
+    "lon": 2.2073271
+   },
+   "nearest": {
+    "id": "0824570000000",
+    "nom": "Santa Coloma de Gramenet",
+    "path": "/barcelones/santa-coloma-de-gramenet",
+    "distKm": 1.5
+   }
+  },
+  {
+   "osmId": 5474554,
+   "slug": "sl-c-145-la-vall-de-montealegre",
+   "name": "La vall de Montealegre",
+   "ref": "SL-C 145",
+   "network": "lwn",
+   "km": 6.7,
+   "kmTagged": 6.6,
+   "minM": 141,
+   "maxM": 371,
+   "ascentM": 320,
+   "upM": 269,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "21",
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4913174,
+    "lon": 2.2621948
+   },
+   "nearest": {
+    "id": "0828240000000",
+    "nom": "Tiana",
+    "path": "/maresme/tiana",
+    "distKm": 1.2
+   }
+  },
+  {
+   "osmId": 5556106,
+   "slug": "sl-c-147-de-la-font-de-l-alzina-al-puig-castellar",
+   "name": "De la font de l'Alzina al Puig Castellar",
+   "ref": "SL-C 147",
+   "network": "lwn",
+   "km": 6.6,
+   "kmTagged": null,
+   "minM": 72,
+   "maxM": 252,
+   "ascentM": null,
+   "upM": 311,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "13",
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4611721,
+    "lon": 2.1938914
+   },
+   "nearest": {
+    "id": "0824570000000",
+    "nom": "Santa Coloma de Gramenet",
+    "path": "/barcelones/santa-coloma-de-gramenet",
+    "distKm": 1.6
+   }
+  },
+  {
+   "osmId": 5554595,
+   "slug": "sl-c-149-de-sant-pere-de-reixac-al-turo-de-les-maleses",
+   "name": "De Sant Pere de Reixac al turó de les Maleses",
+   "ref": "SL-C 149",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 5.54,
+   "minM": 129,
+   "maxM": 452,
+   "ascentM": 378,
+   "upM": 429,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "40",
+    "13",
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.494829,
+    "lon": 2.2076413
+   },
+   "nearest": {
+    "id": "0812520000000",
+    "nom": "Montcada i Reixac",
+    "path": "/valles-occidental/montcada-i-reixac",
+    "distKm": 1.9
+   }
+  },
+  {
+   "osmId": 7219978,
+   "slug": "sl-c-151-la-selva-del-camp",
+   "name": "La Selva del Camp",
+   "ref": "SL-C 151",
+   "network": "lwn",
+   "km": 8,
+   "kmTagged": 8.18,
+   "minM": 140,
+   "maxM": 222,
+   "ascentM": 110,
+   "upM": null,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "08"
+   ],
+   "insideShare": 0.95,
+   "start": {
+    "lat": 41.2073474,
+    "lon": 1.1476275
+   },
+   "nearest": {
+    "id": "4314570000000",
+    "nom": "la Selva del Camp",
+    "path": "/baix-camp/la-selva-del-camp",
+    "distKm": 1.3
+   }
+  },
+  {
+   "osmId": 7220022,
+   "slug": "sl-c-152-ermita-de-paretdelgada",
+   "name": "Ermita de Paretdelgada",
+   "ref": "SL-C 152",
+   "network": "lwn",
+   "km": 12,
+   "kmTagged": 9.21,
+   "minM": 145,
+   "maxM": 223,
+   "ascentM": 111,
+   "upM": null,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "08",
+    "01",
+    "36"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.2161241,
+    "lon": 1.1441028
+   },
+   "nearest": {
+    "id": "4314570000000",
+    "nom": "la Selva del Camp",
+    "path": "/baix-camp/la-selva-del-camp",
+    "distKm": 0.6
+   }
+  },
+  {
+   "osmId": 7221002,
+   "slug": "sl-c-153-el-burguet",
+   "name": "El Burguet",
+   "ref": "SL-C 153",
+   "network": "lwn",
+   "km": 9.5,
+   "kmTagged": 7.82,
+   "minM": 155,
+   "maxM": 225,
+   "ascentM": 74,
+   "upM": 61,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "FEEC",
+   "comarques": [
+    "08",
+    "01",
+    "36"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.2129131,
+    "lon": 1.1426738
+   },
+   "nearest": {
+    "id": "4314570000000",
+    "nom": "la Selva del Camp",
+    "path": "/baix-camp/la-selva-del-camp",
+    "distKm": 0.5
+   }
+  },
+  {
+   "osmId": 7221025,
+   "slug": "sl-c-154-masies-catalanes",
+   "name": "Masies catalanes",
+   "ref": "SL-C 154",
+   "network": "lwn",
+   "km": 11.1,
+   "kmTagged": 8.21,
+   "minM": 123,
+   "maxM": 229,
+   "ascentM": 139,
+   "upM": 52,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "08",
+    "01",
+    "36"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.2129131,
+    "lon": 1.1426738
+   },
+   "nearest": {
+    "id": "4314570000000",
+    "nom": "la Selva del Camp",
+    "path": "/baix-camp/la-selva-del-camp",
+    "distKm": 0.5
+   }
+  },
+  {
+   "osmId": 7225218,
+   "slug": "sl-c-156-cami-de-la-coma",
+   "name": "camí de la Coma",
+   "ref": "SL-C 156",
+   "network": "lwn",
+   "km": 6.7,
+   "kmTagged": 4.68,
+   "minM": 258,
+   "maxM": 557,
+   "ascentM": 211,
+   "upM": null,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "08"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.2084167,
+    "lon": 1.1301444
+   },
+   "nearest": {
+    "id": "4314570000000",
+    "nom": "la Selva del Camp",
+    "path": "/baix-camp/la-selva-del-camp",
+    "distKm": 1
+   }
+  },
+  {
    "osmId": 9887562,
    "slug": "t3r-travessa-dels-3-refugis",
    "name": "Travessa dels 3 refugis",
@@ -17578,6 +20135,70 @@
    }
   },
   {
+   "osmId": 14324901,
+   "slug": "tc062-guils-fontanera-refugi-de-la-feixa-llac-de-malniu",
+   "name": "TC062 Guils Fontanera Refugi de la Feixa Llac de Malniu",
+   "ref": "TC062",
+   "network": "lwn",
+   "km": 12.1,
+   "kmTagged": 12.4,
+   "minM": 1910,
+   "maxM": 2260,
+   "ascentM": 399,
+   "upM": 414,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2018/07/29/tc062peu-estaci%C3%B3-guils-fontanera-refugi-de-la-feixa-llac-de-malniu/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4591208,
+    "lon": 1.8445087
+   },
+   "nearest": {
+    "id": "1708280000000",
+    "nom": "Guils de Cerdanya",
+    "path": "/cerdanya/guils-de-cerdanya",
+    "distKm": 3.1
+   }
+  },
+  {
+   "osmId": 14410783,
+   "slug": "tc063-saneja-sant-marti-d-aravo-puigcerda",
+   "name": "TC063 Saneja Sant Martí d'Aravó Puigcerdà",
+   "ref": "TC063",
+   "network": "lwn",
+   "km": 9.2,
+   "kmTagged": 9.2,
+   "minM": 1153,
+   "maxM": 1220,
+   "ascentM": 135,
+   "upM": 137,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2018/07/28/tc063peu-saneja-sant-mart%C3%AD-d-arav%C3%B3-puigcerd%C3%A0-saneja/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 0.98,
+   "start": {
+    "lat": 42.4431253,
+    "lon": 1.9057752
+   },
+   "nearest": {
+    "id": "1714110000000",
+    "nom": "Puigcerdà",
+    "path": "/cerdanya/puigcerda",
+    "distKm": 2.2
+   }
+  },
+  {
    "osmId": 14334664,
    "slug": "tc066-malniu-puigpedros-molleres-d-engorgs",
    "name": "TC066 Malniu Puigpedrós Molleres d'Engorgs",
@@ -17607,6 +20228,38 @@
     "nom": "Meranges",
     "path": "/cerdanya/meranges",
     "distKm": 2
+   }
+  },
+  {
+   "osmId": 14334696,
+   "slug": "tc067-ger-bolvir",
+   "name": "TC067 Ger Bolvir",
+   "ref": "TC067",
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 7.2,
+   "minM": 1090,
+   "maxM": 1203,
+   "ascentM": 115,
+   "upM": 161,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2018/07/28/tc067peu-ger-bolvir-ger/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4087324,
+    "lon": 1.8509614
+   },
+   "nearest": {
+    "id": "1707890000000",
+    "nom": "Ger",
+    "path": "/cerdanya/ger",
+    "distKm": 0.6
    }
   },
   {
@@ -17642,6 +20295,38 @@
    }
   },
   {
+   "osmId": 14419270,
+   "slug": "tc077-cami-de-l-aigua-de-bolvir",
+   "name": "TC077 Camí de l'aigua de Bolvir",
+   "ref": "TC077",
+   "network": "lwn",
+   "km": 5.7,
+   "kmTagged": 5.1,
+   "minM": 1116,
+   "maxM": 1204,
+   "ascentM": 87,
+   "upM": 118,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2018/07/29/tc077peu-cam%C3%AD-de-l-aigua-de-bolvir/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.427879,
+    "lon": 1.8891914
+   },
+   "nearest": {
+    "id": "1702420000000",
+    "nom": "Bolvir",
+    "path": "/cerdanya/bolvir",
+    "distKm": 1.4
+   }
+  },
+  {
    "osmId": 14392211,
    "slug": "tc088-isovol-olopte-greixer-all-isovol",
    "name": "TC088 Isòvol Olopte Gréixer All Isòvol",
@@ -17671,6 +20356,102 @@
     "nom": "Prats i Sansor",
     "path": "/cerdanya/prats-i-sansor",
     "distKm": 2.2
+   }
+  },
+  {
+   "osmId": 14419325,
+   "slug": "tc092-alp-el-cami-de-la-ribera",
+   "name": "TC092 Alp el camí de la Ribera",
+   "ref": "TC092",
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 7.5,
+   "minM": 1146,
+   "maxM": 1497,
+   "ascentM": 325,
+   "upM": 415,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2018/10/04/alp-el-cam%C3%AD-de-la-ribera-sender-732/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3717272,
+    "lon": 1.8960032
+   },
+   "nearest": {
+    "id": "1700620000000",
+    "nom": "Alp",
+    "path": "/cerdanya/alp",
+    "distKm": 0.9
+   }
+  },
+  {
+   "osmId": 14419388,
+   "slug": "tc093-alp-cami-del-carboner-mort",
+   "name": "TC093 Alp camí del Carboner Mort",
+   "ref": "TC093",
+   "network": "lwn",
+   "km": 4.1,
+   "kmTagged": 4.1,
+   "minM": 1202,
+   "maxM": 1634,
+   "ascentM": 450,
+   "upM": 479,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2019/04/11/tc093-alp-cam%C3%AD-del-carboner-mort-sender-734/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3630892,
+    "lon": 1.9083126
+   },
+   "nearest": {
+    "id": "1700620000000",
+    "nom": "Alp",
+    "path": "/cerdanya/alp",
+    "distKm": 2.2
+   }
+  },
+  {
+   "osmId": 14424635,
+   "slug": "tc094-alp-bosc-de-masella-pleta-de-das",
+   "name": "TC094 Alp Bosc de Masella Pleta de Das",
+   "ref": "TC094",
+   "network": "lwn",
+   "km": 8.2,
+   "kmTagged": 8.1,
+   "minM": 1202,
+   "maxM": 1830,
+   "ascentM": 170,
+   "upM": 144,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2019/03/21/tc094-alp-el-bosc-de-masella-i-la-pleta-de-das-sender-738/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3524607,
+    "lon": 1.8900814
+   },
+   "nearest": {
+    "id": "1706170000000",
+    "nom": "Das",
+    "path": "/cerdanya/das",
+    "distKm": 1.9
    }
   },
   {
@@ -17771,6 +20552,38 @@
    }
   },
   {
+   "osmId": 14251165,
+   "slug": "tc119-moli-del-salt-de-la-llosa",
+   "name": "Molí del Salt de la Llosa",
+   "ref": "TC119",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 7,
+   "minM": 1439,
+   "maxM": 1684,
+   "ascentM": 270,
+   "upM": 259,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2019/08/01/tc119-mol%C3%AD-del-salt-de-la-llosa/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.426329,
+    "lon": 1.7011782
+   },
+   "nearest": {
+    "id": "2512720000000",
+    "nom": "Lles de Cerdanya",
+    "path": "/cerdanya/lles-de-cerdanya",
+    "distKm": 4.2
+   }
+  },
+  {
    "osmId": 14251282,
    "slug": "tc121-prullans-ruta-dels-miradors",
    "name": "Prullans ruta dels Miradors",
@@ -17835,6 +20648,519 @@
    }
   },
   {
+   "osmId": 14324979,
+   "slug": "tc129-guils-fontanera-font-negra-els-clots",
+   "name": "TC129 Guils Fontanera Font Negra Els Clots",
+   "ref": "TC129",
+   "network": "lwn",
+   "km": 7.9,
+   "kmTagged": 8.1,
+   "minM": 1834,
+   "maxM": 2138,
+   "ascentM": 300,
+   "upM": 339,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2019/10/17/tc129-estaci%C3%B3-guils-fontanera-font-negra-els-clots/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4591208,
+    "lon": 1.8445087
+   },
+   "nearest": {
+    "id": "1708280000000",
+    "nom": "Guils de Cerdanya",
+    "path": "/cerdanya/guils-de-cerdanya",
+    "distKm": 3.1
+   }
+  },
+  {
+   "osmId": 14252131,
+   "slug": "tc165-bunquers-de-martinet-beixec",
+   "name": "TC165 Búnquers de Martinet Béixec",
+   "ref": "TC165",
+   "network": "lwn",
+   "km": 10.2,
+   "kmTagged": 10.4,
+   "minM": 922,
+   "maxM": 1310,
+   "ascentM": 420,
+   "upM": 488,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/01/28/tc165-b%C3%BAnquers-de-martinet-b%C3%A9ixec/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3567345,
+    "lon": 1.6852606
+   },
+   "nearest": {
+    "id": "2513990000000",
+    "nom": "Montellà i Martinet",
+    "path": "/cerdanya/montella-i-martinet",
+    "distKm": 0.9
+   }
+  },
+  {
+   "osmId": 14255458,
+   "slug": "tc176-urus-prats",
+   "name": "TC176 Urús Prats",
+   "ref": "TC176",
+   "network": "lwn",
+   "km": 7.4,
+   "kmTagged": 7.5,
+   "minM": 1105,
+   "maxM": 1275,
+   "ascentM": 230,
+   "upM": 257,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2019/12/26/tc176-ur%C3%BAs-prats/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3506091,
+    "lon": 1.8513724
+   },
+   "nearest": {
+    "id": "1720600000000",
+    "nom": "Urús",
+    "path": "/cerdanya/urus",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 14255507,
+   "slug": "tc180-prullans-cova-d-anes",
+   "name": "TC180 Prullans Cova d'Anes",
+   "ref": "TC180",
+   "network": "lwn",
+   "km": 8.1,
+   "kmTagged": 8.5,
+   "minM": 1107,
+   "maxM": 1384,
+   "ascentM": 310,
+   "upM": 308,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/senderisme-tc180-prullans-cova-d-anes/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3787453,
+    "lon": 1.7382353
+   },
+   "nearest": {
+    "id": "2517900000000",
+    "nom": "Prullans",
+    "path": "/cerdanya/prullans",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 14255525,
+   "slug": "tc181-olia-ridolaina-nas",
+   "name": "TC181 Olià Ridolaina Nas",
+   "ref": "TC181",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 7.2,
+   "minM": 1055,
+   "maxM": 1251,
+   "ascentM": 240,
+   "upM": 245,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/senderisme-tc181-olia-ridolaina-nas/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3555579,
+    "lon": 1.7433919
+   },
+   "nearest": {
+    "id": "2517900000000",
+    "nom": "Prullans",
+    "path": "/cerdanya/prullans",
+    "distKm": 2.6
+   }
+  },
+  {
+   "osmId": 14255751,
+   "slug": "tc182-prat-de-cadi-collet-de-l-orri",
+   "name": "TC182 Prat de Cadí Collet de l'Orri",
+   "ref": "TC182",
+   "network": "lwn",
+   "km": 8.4,
+   "kmTagged": 8.9,
+   "minM": 1485,
+   "maxM": 1848,
+   "ascentM": 400,
+   "upM": 490,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/senderisme-tc182-cadi/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3153167,
+    "lon": 1.6588167
+   },
+   "nearest": {
+    "id": "2513990000000",
+    "nom": "Montellà i Martinet",
+    "path": "/cerdanya/montella-i-martinet",
+    "distKm": 5.8
+   }
+  },
+  {
+   "osmId": 14255766,
+   "slug": "tc186-bor-pedra-beders",
+   "name": "TC186 Bor Pedra Beders",
+   "ref": "TC186",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 6.9,
+   "minM": 1077,
+   "maxM": 1190,
+   "ascentM": 200,
+   "upM": 200,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2020/10/08/tc186-bor-pedra-beders/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3465785,
+    "lon": 1.8029313
+   },
+   "nearest": {
+    "id": "2591390000000",
+    "nom": "Riu de Cerdanya",
+    "path": "/cerdanya/riu-de-cerdanya",
+    "distKm": 1.9
+   }
+  },
+  {
+   "osmId": 14334711,
+   "slug": "tc199-ger-el-coforn",
+   "name": "TC199 Ger El Coforn",
+   "ref": "TC199",
+   "network": "lwn",
+   "km": 8.3,
+   "kmTagged": 9.6,
+   "minM": 1121,
+   "maxM": 1398,
+   "ascentM": 290,
+   "upM": 298,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/excursi%C3%B3-senderisme-ger-montmalus-tc199/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4103633,
+    "lon": 1.8458378
+   },
+   "nearest": {
+    "id": "1707890000000",
+    "nom": "Ger",
+    "path": "/cerdanya/ger",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 14274625,
+   "slug": "tc200-riu-de-cerdanya-l-avetosa",
+   "name": "TC200 Riu de Cerdanya l'Avetosa",
+   "ref": "TC200",
+   "network": "lwn",
+   "km": 7.3,
+   "kmTagged": 8,
+   "minM": 1452,
+   "maxM": 1742,
+   "ascentM": 400,
+   "upM": 408,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/senderisme-excursi%C3%B3-avetosa-riu-tc200/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.322347,
+    "lon": 1.8244186
+   },
+   "nearest": {
+    "id": "2591390000000",
+    "nom": "Riu de Cerdanya",
+    "path": "/cerdanya/riu-de-cerdanya",
+    "distKm": 2.5
+   }
+  },
+  {
+   "osmId": 9452823,
+   "slug": "tc201-musser-aransa-lles-de-cerdanya",
+   "name": "TC201 Músser Aransa Lles de Cerdanya",
+   "ref": "TC201",
+   "network": "lwn",
+   "km": 13.2,
+   "kmTagged": 14.3,
+   "minM": 1245,
+   "maxM": 1608,
+   "ascentM": 550,
+   "upM": 607,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/lles-aransa-musser-tc201/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3803165,
+    "lon": 1.6664441
+   },
+   "nearest": {
+    "id": "2512720000000",
+    "nom": "Lles de Cerdanya",
+    "path": "/cerdanya/lles-de-cerdanya",
+    "distKm": 2.1
+   }
+  },
+  {
+   "osmId": 14274650,
+   "slug": "tc202-pi-roca-foradada-refugi-gonec",
+   "name": "TC202 Pi Roca Foradada refugi Gonec",
+   "ref": "TC202",
+   "network": "lwn",
+   "km": 9.3,
+   "kmTagged": 9.3,
+   "minM": 1380,
+   "maxM": 1789,
+   "ascentM": 430,
+   "upM": 538,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/a-peu-pi-roca-foradada-tc202/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3187825,
+    "lon": 1.7566776
+   },
+   "nearest": {
+    "id": "2505180000000",
+    "nom": "Bellver de Cerdanya",
+    "path": "/cerdanya/bellver-de-cerdanya",
+    "distKm": 5.9
+   }
+  },
+  {
+   "osmId": 14274665,
+   "slug": "tc205-pollineres-perafita-monturull",
+   "name": "TC205 Pollineres Perafita Monturull",
+   "ref": "TC205",
+   "network": "lwn",
+   "km": 10.2,
+   "kmTagged": 10,
+   "minM": 2142,
+   "maxM": 2747,
+   "ascentM": 820,
+   "upM": 821,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/senderisme-tc205-pollineres-perafita-monturull/",
+   "operator": null,
+   "comarques": [
+    "15",
+    "04"
+   ],
+   "insideShare": 0.96,
+   "start": {
+    "lat": 42.4461407,
+    "lon": 1.6103335
+   },
+   "nearest": {
+    "id": "2503060000000",
+    "nom": "el Pont de Bar",
+    "path": "/alt-urgell/el-pont-de-bar",
+    "distKm": 8.2
+   }
+  },
+  {
+   "osmId": 14277980,
+   "slug": "tc207-bellver-cova-d-anes-orden",
+   "name": "TC207 Bellver Cova d'Anes Ordèn",
+   "ref": "TC207",
+   "network": "lwn",
+   "km": 10.7,
+   "kmTagged": 11.2,
+   "minM": 1023,
+   "maxM": 1519,
+   "ascentM": 580,
+   "upM": 630,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/a-peu-tc207-bellver-anes-orden/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3729365,
+    "lon": 1.774881
+   },
+   "nearest": {
+    "id": "2505180000000",
+    "nom": "Bellver de Cerdanya",
+    "path": "/cerdanya/bellver-de-cerdanya",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 14278049,
+   "slug": "tc211-prats-de-gavarret-roca-foradada",
+   "name": "TC211 Prats de Gavarret Roca Foradada",
+   "ref": "TC211",
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 7.7,
+   "minM": 1565,
+   "maxM": 1838,
+   "ascentM": 400,
+   "upM": 465,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/senderisme-tc211-roca-foradada/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3203114,
+    "lon": 1.766819
+   },
+   "nearest": {
+    "id": "2591390000000",
+    "nom": "Riu de Cerdanya",
+    "path": "/cerdanya/riu-de-cerdanya",
+    "distKm": 5.6
+   }
+  },
+  {
+   "osmId": 14410678,
+   "slug": "tc225-refugi-de-vilallobent",
+   "name": "TC225 Refugi de Vilallobent",
+   "ref": "TC225",
+   "network": "lwn",
+   "km": 9.1,
+   "kmTagged": 10.5,
+   "minM": 1171,
+   "maxM": 1727,
+   "ascentM": 560,
+   "upM": 553,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/refugi-de-vilallobent/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 0.98,
+   "start": {
+    "lat": 42.4080314,
+    "lon": 1.9526647
+   },
+   "nearest": {
+    "id": "1714110000000",
+    "nom": "Puigcerdà",
+    "path": "/cerdanya/puigcerda",
+    "distKm": 3.3
+   }
+  },
+  {
+   "osmId": 14334758,
+   "slug": "tc229-meranges-refugi-de-malniu",
+   "name": "TC229 Meranges Refugi de Malniu",
+   "ref": "TC229",
+   "network": "lwn",
+   "km": 10.3,
+   "kmTagged": 10.5,
+   "minM": 1523,
+   "maxM": 2197,
+   "ascentM": 690,
+   "upM": 714,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/malniu/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4448,
+    "lon": 1.7884833
+   },
+   "nearest": {
+    "id": "1709980000000",
+    "nom": "Meranges",
+    "path": "/cerdanya/meranges",
+    "distKm": 0.2
+   }
+  },
+  {
    "osmId": 14334780,
    "slug": "tc230-refugi-de-la-feixa-puig-farinos-estany-de-malniu",
    "name": "TC230 Refugi de la Feixa Puig Farinós Estany de Malniu",
@@ -17867,6 +21193,230 @@
    }
   },
   {
+   "osmId": 14278125,
+   "slug": "tc231-refugi-del-pradell-tossa-plana-de-lles",
+   "name": "TC231 Refugi del Pradell Tossa Plana de Lles",
+   "ref": "TC231",
+   "network": "lwn",
+   "km": 8.5,
+   "kmTagged": 8.6,
+   "minM": 2133,
+   "maxM": 2876,
+   "ascentM": 780,
+   "upM": 769,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/04/22/tc231-refugi-del-pradell-tossa-plana-de-lles/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4424775,
+    "lon": 1.6469369
+   },
+   "nearest": {
+    "id": "2512720000000",
+    "nom": "Lles de Cerdanya",
+    "path": "/cerdanya/lles-de-cerdanya",
+    "distKm": 6.7
+   }
+  },
+  {
+   "osmId": 14281464,
+   "slug": "tc237-talltendre-sant-mamet-casa-d-oren",
+   "name": "TC237 Talltendre Sant Mamet Casa d'Orèn",
+   "ref": "TC237",
+   "network": "lwn",
+   "km": 9,
+   "kmTagged": 9,
+   "minM": 1354,
+   "maxM": 1666,
+   "ascentM": 340,
+   "upM": 413,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/05/06/tc237-talltendre-sant-mamet-casa-d-or%C3%A8n/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4034087,
+    "lon": 1.7658163
+   },
+   "nearest": {
+    "id": "2517900000000",
+    "nom": "Prullans",
+    "path": "/cerdanya/prullans",
+    "distKm": 3.6
+   }
+  },
+  {
+   "osmId": 14281505,
+   "slug": "tc238-refugi-del-pradell-estanys-de-setut-estany-de-l-orri",
+   "name": "TC238 Refugi del Pradell Estanys de Setut Estany de l'Orri",
+   "ref": "TC238",
+   "network": "lwn",
+   "km": 8.8,
+   "kmTagged": 9.5,
+   "minM": 2065,
+   "maxM": 2575,
+   "ascentM": 540,
+   "upM": 547,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/estanys-de-setut/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4422533,
+    "lon": 1.6465108
+   },
+   "nearest": {
+    "id": "2512720000000",
+    "nom": "Lles de Cerdanya",
+    "path": "/cerdanya/lles-de-cerdanya",
+    "distKm": 6.7
+   }
+  },
+  {
+   "osmId": 14325004,
+   "slug": "tc241-guils-fontanera",
+   "name": "TC241 Guils Fontanera",
+   "ref": "TC241",
+   "network": "lwn",
+   "km": 10,
+   "kmTagged": 10.3,
+   "minM": 1355,
+   "maxM": 1914,
+   "ascentM": 560,
+   "upM": 563,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/09/02/tc241-guils-fontanera-pel-gr11/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4470209,
+    "lon": 1.8811649
+   },
+   "nearest": {
+    "id": "1708280000000",
+    "nom": "Guils de Cerdanya",
+    "path": "/cerdanya/guils-de-cerdanya",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 14209714,
+   "slug": "tc243-pla-de-la-batllia-turo-de-gallisa",
+   "name": "Pla de la Batllia - Turò de Gallisà",
+   "ref": "TC243",
+   "network": "lwn",
+   "km": 10.8,
+   "kmTagged": 10.4,
+   "minM": 1000,
+   "maxM": 1120,
+   "ascentM": 240,
+   "upM": 220,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/pla-de-la-batllia-turo-de-gallissa/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.369622,
+    "lon": 1.771653
+   },
+   "nearest": {
+    "id": "2505180000000",
+    "nom": "Bellver de Cerdanya",
+    "path": "/cerdanya/bellver-de-cerdanya",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 14333656,
+   "slug": "tc245-guils-bolvir",
+   "name": "TC245 Guils Bolvir",
+   "ref": "TC245",
+   "network": "lwn",
+   "km": 8.7,
+   "kmTagged": 10.5,
+   "minM": 1124,
+   "maxM": 1427,
+   "ascentM": 550,
+   "upM": 327,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/07/15/tc245-guils-bolvir-guils/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4469725,
+    "lon": 1.8799085
+   },
+   "nearest": {
+    "id": "1708280000000",
+    "nom": "Guils de Cerdanya",
+    "path": "/cerdanya/guils-de-cerdanya",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 14334803,
+   "slug": "tc246-ger-niula",
+   "name": "TC246 Ger Niula",
+   "ref": "TC246",
+   "network": "lwn",
+   "km": 10.4,
+   "kmTagged": 10.5,
+   "minM": 1122,
+   "maxM": 1485,
+   "ascentM": 400,
+   "upM": 468,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/07/01/tc246-ger-niula/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4103633,
+    "lon": 1.8458378
+   },
+   "nearest": {
+    "id": "1707890000000",
+    "nom": "Ger",
+    "path": "/cerdanya/ger",
+    "distKm": 0.1
+   }
+  },
+  {
    "osmId": 14334848,
    "slug": "tc249-isovol-riu-segre-all",
    "name": "TC249 Isòvol riu Segre All",
@@ -17896,6 +21446,39 @@
     "nom": "Isòvol",
     "path": "/cerdanya/isovol",
     "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 14282309,
+   "slug": "tc251-beixec-estana-pla-de-l-aliga",
+   "name": "Béixec - Estana - Pla de l'Àliga",
+   "ref": "TC251",
+   "network": "lwn",
+   "km": 10.6,
+   "kmTagged": 10.9,
+   "minM": 1293,
+   "maxM": 1578,
+   "ascentM": 320,
+   "upM": 421,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/08/19/tc251-b%C3%A9ixec-estana-pla-de-l-%C3%A0liga/",
+   "operator": null,
+   "comarques": [
+    "15",
+    "04"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3447505,
+    "lon": 1.6618012
+   },
+   "nearest": {
+    "id": "2513990000000",
+    "nom": "Montellà i Martinet",
+    "path": "/cerdanya/montella-i-martinet",
+    "distKm": 3.2
    }
   },
   {
@@ -17963,6 +21546,38 @@
    }
   },
   {
+   "osmId": 14304233,
+   "slug": "tc259-martinet-travesseres",
+   "name": "TC259 Martinet Travesseres",
+   "ref": "TC259",
+   "network": "lwn",
+   "km": 7.6,
+   "kmTagged": 7.9,
+   "minM": 963,
+   "maxM": 1192,
+   "ascentM": 250,
+   "upM": 249,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/09/30/tc259-martinet-travesseres/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3584406,
+    "lon": 1.697143
+   },
+   "nearest": {
+    "id": "2513990000000",
+    "nom": "Montellà i Martinet",
+    "path": "/cerdanya/montella-i-martinet",
+    "distKm": 0.2
+   }
+  },
+  {
    "osmId": 14304380,
    "slug": "tc261-aransa-mirador-del-pla-de-la-llet",
    "name": "TC261 Aransa Mirador del Pla de la Llet",
@@ -17993,6 +21608,199 @@
     "nom": "Lles de Cerdanya",
     "path": "/cerdanya/lles-de-cerdanya",
     "distKm": 2.9
+   }
+  },
+  {
+   "osmId": 14304336,
+   "slug": "tc261-voltants-de-lles-de-cerdanya",
+   "name": "TC261 Voltants de Lles de Cerdanya",
+   "ref": "TC261",
+   "network": "lwn",
+   "km": 6.2,
+   "kmTagged": 6.6,
+   "minM": 1463,
+   "maxM": 1643,
+   "ascentM": 190,
+   "upM": 227,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2021/10/14/tc261-voltants-de-lles-de-cerdanya/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3916108,
+    "lon": 1.6882592
+   },
+   "nearest": {
+    "id": "2512720000000",
+    "nom": "Lles de Cerdanya",
+    "path": "/cerdanya/lles-de-cerdanya",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 14307364,
+   "slug": "tc269-prats-urus",
+   "name": "TC269 Prats Urús",
+   "ref": "TC269",
+   "network": "lwn",
+   "km": 10.6,
+   "kmTagged": 10.5,
+   "minM": 1107,
+   "maxM": 1300,
+   "ascentM": 200,
+   "upM": 237,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2022/03/24/tc269-prats-ur%C3%BAs/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3532012,
+    "lon": 1.8606866
+   },
+   "nearest": {
+    "id": "1720600000000",
+    "nom": "Urús",
+    "path": "/cerdanya/urus",
+    "distKm": 0.6
+   }
+  },
+  {
+   "osmId": 14307463,
+   "slug": "tc273-dolmen-d-en-josepo-olopte",
+   "name": "TC273 Dolmen d'en Josepó Olopte",
+   "ref": "TC273",
+   "network": "lwn",
+   "km": 11,
+   "kmTagged": 11.4,
+   "minM": 1026,
+   "maxM": 1398,
+   "ascentM": 430,
+   "upM": 467,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2022/01/20/tc273-dolmen-de-la-cabana-d-en-josep%C3%B3-olopte/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.377543,
+    "lon": 1.7906091
+   },
+   "nearest": {
+    "id": "2505180000000",
+    "nom": "Bellver de Cerdanya",
+    "path": "/cerdanya/bellver-de-cerdanya",
+    "distKm": 1.5
+   }
+  },
+  {
+   "osmId": 14307493,
+   "slug": "tc277-cortas-orden",
+   "name": "TC277 Cortàs Ordèn",
+   "ref": "TC277",
+   "network": "lwn",
+   "km": 7.8,
+   "kmTagged": 8.1,
+   "minM": 1285,
+   "maxM": 1565,
+   "ascentM": 370,
+   "upM": 384,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2022/05/26/tc277-cort%C3%A0s-ord%C3%A8n/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3968349,
+    "lon": 1.800271
+   },
+   "nearest": {
+    "id": "1708490000000",
+    "nom": "Isòvol",
+    "path": "/cerdanya/isovol",
+    "distKm": 3
+   }
+  },
+  {
+   "osmId": 14307584,
+   "slug": "tc278-baltarga-riu-de-santa-maria",
+   "name": "TC278 Baltarga Riu de Santa Maria",
+   "ref": "TC278",
+   "network": "lwn",
+   "km": 7.7,
+   "kmTagged": 7.7,
+   "minM": 1024,
+   "maxM": 1150,
+   "ascentM": 200,
+   "upM": 185,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2022/05/12/tc278-baltarga-riu-de-santa-maria/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3629467,
+    "lon": 1.8081643
+   },
+   "nearest": {
+    "id": "2517520000000",
+    "nom": "Prats i Sansor",
+    "path": "/cerdanya/prats-i-sansor",
+    "distKm": 2.4
+   }
+  },
+  {
+   "osmId": 14307600,
+   "slug": "tc283-tc286-musser-roc-de-l-aliga-sant-joan-de-sobeig-roca-del-corb",
+   "name": "TC286 Músser Roc de l'Àliga Sant Joan de Sobeig Roca del Corb",
+   "ref": "TC283",
+   "network": "lwn",
+   "km": 7.4,
+   "kmTagged": 8,
+   "minM": 1177,
+   "maxM": 1365,
+   "ascentM": 300,
+   "upM": 353,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/2022/04/21/tc286-m%C3%BAsser-roc-de-l-%C3%A0liga-sant-joan-de-sobeig-roca-del-corb/",
+   "operator": null,
+   "comarques": [
+    "15",
+    "04"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3803165,
+    "lon": 1.6664441
+   },
+   "nearest": {
+    "id": "2512720000000",
+    "nom": "Lles de Cerdanya",
+    "path": "/cerdanya/lles-de-cerdanya",
+    "distKm": 2.1
    }
   },
   {
@@ -18193,6 +22001,38 @@
    }
   },
   {
+   "osmId": 10328706,
+   "slug": "agricultura-al-delta-del-llobregat",
+   "name": "Agricultura al Delta del Llobregat",
+   "ref": null,
+   "network": "lwn",
+   "km": 8,
+   "kmTagged": 7.6,
+   "minM": 4,
+   "maxM": 15,
+   "ascentM": null,
+   "upM": 41,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/pages/filter/itineraris-10",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "11"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.347792,
+    "lon": 2.0696048
+   },
+   "nearest": {
+    "id": "0807340000000",
+    "nom": "Cornellà de Llobregat",
+    "path": "/baix-llobregat/cornella-de-llobregat",
+    "distKm": 0.9
+   }
+  },
+  {
    "osmId": 12824440,
    "slug": "aguda-biosca-tora",
    "name": "Aguda, Biosca, Torà",
@@ -18257,6 +22097,134 @@
    }
   },
   {
+   "osmId": 10488152,
+   "slug": "antics-camins-de-monjos",
+   "name": "Antics camins de monjos",
+   "ref": null,
+   "network": "lwn",
+   "km": 15,
+   "kmTagged": 15.2,
+   "minM": 463,
+   "maxM": 893,
+   "ascentM": 797,
+   "upM": 680,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/per-antics-camins-de-monjos-ruta-2-santa-pau/",
+   "operator": "Itinerannia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1457265,
+    "lon": 2.5702144
+   },
+   "nearest": {
+    "id": "1718480000000",
+    "nom": "Santa Pau",
+    "path": "/garrotxa/santa-pau",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 15053169,
+   "slug": "argentona-castell-de-burriac",
+   "name": "Argentona-Castell de Burriac",
+   "ref": null,
+   "network": "lwn",
+   "km": 3.8,
+   "kmTagged": 4.2,
+   "minM": 57,
+   "maxM": 360,
+   "ascentM": null,
+   "upM": 303,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.5496355,
+    "lon": 2.4100315
+   },
+   "nearest": {
+    "id": "0800950000000",
+    "nom": "Argentona",
+    "path": "/maresme/argentona",
+    "distKm": 1
+   }
+  },
+  {
+   "osmId": 12215747,
+   "slug": "ars-refugi-ras-de-conques",
+   "name": "Ars-Refugi Ras de Conques",
+   "ref": null,
+   "network": "lwn",
+   "km": 4,
+   "kmTagged": 4.4,
+   "minM": 1394,
+   "maxM": 1834,
+   "ascentM": 610,
+   "upM": 519,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.alturgell.cat/senderisme/ars-conques",
+   "operator": "Consel Comarcal Alt Urgell",
+   "comarques": [
+    "04"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4457991,
+    "lon": 1.3878479
+   },
+   "nearest": {
+    "id": "2523980000000",
+    "nom": "les Valls de Valira",
+    "path": "/alt-urgell/les-valls-de-valira",
+    "distKm": 9.3
+   }
+  },
+  {
+   "osmId": 10312947,
+   "slug": "balco-de-la-garrotxa",
+   "name": "Balcó de la Garrotxa",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.1,
+   "kmTagged": 9.2,
+   "minM": 192,
+   "maxM": 330,
+   "ascentM": 154,
+   "upM": 194,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/el-balco-de-la-garrotxa-ruta-1-maia-de-montcal/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2214584,
+    "lon": 2.7448652
+   },
+   "nearest": {
+    "id": "1709850000000",
+    "nom": "Maià de Montcal",
+    "path": "/garrotxa/maia-de-montcal",
+    "distKm": 0.2
+   }
+  },
+  {
    "osmId": 12404006,
    "slug": "balneari-de-cardo-teixeta-de-cosp",
    "name": "Balneari de Cardó - Teixeta de Cosp",
@@ -18287,6 +22255,39 @@
     "nom": "Rasquera",
     "path": "/ribera-d-ebre/rasquera",
     "distKm": 6.8
+   }
+  },
+  {
+   "osmId": 13804667,
+   "slug": "barcelona-als-peus-de-tore-baro-al-tibidabo",
+   "name": "Barcelona als peus - De Tore Baró al Tibidabo",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.2,
+   "kmTagged": 9.5,
+   "minM": 188,
+   "maxM": 457,
+   "ascentM": null,
+   "upM": 428,
+   "roundtrip": null,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": "Parc natural de Collserola",
+   "comarques": [
+    "13",
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.452092,
+    "lon": 2.1789242
+   },
+   "nearest": {
+    "id": "0824570000000",
+    "nom": "Santa Coloma de Gramenet",
+    "path": "/barcelones/santa-coloma-de-gramenet",
+    "distKm": 2.4
    }
   },
   {
@@ -18322,6 +22323,38 @@
    }
   },
   {
+   "osmId": 12823838,
+   "slug": "barranc-del-bosc-i-roca-regina",
+   "name": "Barranc del Bosc i Roca Regina",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.9,
+   "kmTagged": 9,
+   "minM": 349,
+   "maxM": 643,
+   "ascentM": 420,
+   "upM": 542,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.rutespirineus.cat/rutes/cami-del-barranc-del-bosc-montsec",
+   "operator": null,
+   "comarques": [
+    "25"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0544891,
+    "lon": 0.8874044
+   },
+   "nearest": {
+    "id": "2512880000000",
+    "nom": "Llimiana",
+    "path": "/pallars-jussa/llimiana",
+    "distKm": 3.3
+   }
+  },
+  {
    "osmId": 12263758,
    "slug": "basses-de-brics-alzina-miracle",
    "name": "Basses de Brics-Alzina-Miracle",
@@ -18351,6 +22384,38 @@
     "nom": "Solsona",
     "path": "/solsones/solsona",
     "distKm": 0.8
+   }
+  },
+  {
+   "osmId": 10596613,
+   "slug": "beget-i-rocabruna-pels-camins-de-contrabandistes",
+   "name": "Beget i Rocabruna pels camins de contrabandistes",
+   "ref": null,
+   "network": "lwn",
+   "km": 13.3,
+   "kmTagged": 14,
+   "minM": 546,
+   "maxM": 1133,
+   "ascentM": 760,
+   "upM": 750,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/beget-i-rocabruna-pels-camins-de-contrabandistes-ruta-17-ripolles/",
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3206836,
+    "lon": 2.4807646
+   },
+   "nearest": {
+    "id": "1710770000000",
+    "nom": "Molló",
+    "path": "/ripolles/mollo",
+    "distKm": 6.9
    }
   },
   {
@@ -18386,6 +22451,38 @@
    }
   },
   {
+   "osmId": 12246844,
+   "slug": "boren-arreu",
+   "name": "Borén-Àrreu",
+   "ref": null,
+   "network": "lwn",
+   "km": 3.4,
+   "kmTagged": 4.2,
+   "minM": 1107,
+   "maxM": 1348,
+   "ascentM": 221,
+   "upM": 252,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://www.vallsdaneu.org/list/22/senderisme/143/boren-%E2%80%93-mare-de-deu-de-les-neus-%E2%80%93-arreu-%E2%80%93-boren-/",
+   "operator": null,
+   "comarques": [
+    "26"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.665249,
+    "lon": 1.077583
+   },
+   "nearest": {
+    "id": "2502410000000",
+    "nom": "Alt Àneu",
+    "path": "/pallars-sobira/alt-aneu",
+    "distKm": 4.4
+   }
+  },
+  {
    "osmId": 15066601,
    "slug": "caldes-arenys-de-munt-dosrius",
    "name": "Caldes-Arenys de Munt-Dosrius",
@@ -18396,7 +22493,7 @@
    "minM": 12,
    "maxM": 431,
    "ascentM": null,
-   "upM": null,
+   "upM": 856,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -18514,6 +22611,38 @@
    }
   },
   {
+   "osmId": 10482640,
+   "slug": "cami-de-les-veus-del-pamano",
+   "name": "Camí de les Veus del Pamano",
+   "ref": null,
+   "network": "lwn",
+   "km": 5.5,
+   "kmTagged": 5.4,
+   "minM": 1204,
+   "maxM": 1511,
+   "ascentM": 350,
+   "upM": 386,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "26"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4429991,
+    "lon": 1.0636919
+   },
+   "nearest": {
+    "id": "2518320000000",
+    "nom": "Rialp",
+    "path": "/pallars-sobira/rialp",
+    "distKm": 5.8
+   }
+  },
+  {
    "osmId": 1322224,
    "slug": "cami-de-ronda",
    "name": "Camí de Ronda",
@@ -18545,6 +22674,38 @@
     "nom": "Portbou",
     "path": "/alt-emporda/portbou",
     "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 10475161,
+   "slug": "cami-de-rus",
+   "name": "Camí de Rus",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.6,
+   "kmTagged": 8.6,
+   "minM": 1438,
+   "maxM": 2608,
+   "ascentM": 1188,
+   "upM": 1191,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "25"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4740924,
+    "lon": 0.9906995
+   },
+   "nearest": {
+    "id": "2522710000000",
+    "nom": "la Torre de Cabdella",
+    "path": "/pallars-jussa/la-torre-de-cabdella",
+    "distKm": 5.8
    }
   },
   {
@@ -19018,6 +23179,38 @@
    }
   },
   {
+   "osmId": 10363563,
+   "slug": "cami-dels-carlins",
+   "name": "Camí dels Carlins",
+   "ref": null,
+   "network": "lwn",
+   "km": 10,
+   "kmTagged": 9.9,
+   "minM": 443,
+   "maxM": 697,
+   "ascentM": 523,
+   "upM": 370,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/els-camins-dels-carlins-ruta-6-garrotxa/",
+   "operator": "Itinerannia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1887048,
+    "lon": 2.4071149
+   },
+   "nearest": {
+    "id": "1714980000000",
+    "nom": "Riudaura",
+    "path": "/garrotxa/riudaura",
+    "distKm": 0
+   }
+  },
+  {
    "osmId": 7641507,
    "slug": "cami-ignasia-catala-1-soses-lleida",
    "name": "Camí Ignasià Català 1: Soses - Lleida",
@@ -19443,6 +23636,38 @@
    }
   },
   {
+   "osmId": 10054399,
+   "slug": "cami-natural-del-port-de-vielha",
+   "name": "Camí Natural del Port de Vielha",
+   "ref": null,
+   "network": "lwn",
+   "km": 13.7,
+   "kmTagged": 13,
+   "minM": 1015,
+   "maxM": 2441,
+   "ascentM": 810,
+   "upM": 1449,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.mapa.gob.es/es/desarrollo-rural/temas/caminos-naturales/caminos-naturales/sector-noreste/port-vielha/default.aspx",
+   "operator": "Ministerio de Agricultura, Pesca y Alimentación",
+   "comarques": [
+    "39"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.698517,
+    "lon": 0.794154
+   },
+   "nearest": {
+    "id": "2524300000000",
+    "nom": "Vielha e Mijaran",
+    "path": "/val-d-aran/vielha-e-mijaran",
+    "distKm": 0.4
+   }
+  },
+  {
    "osmId": 10124203,
    "slug": "cami-natural-ruta-del-glorieta",
    "name": "Camí natural Ruta del Glorieta",
@@ -19453,7 +23678,7 @@
    "minM": 337,
    "maxM": 838,
    "ascentM": 500,
-   "upM": null,
+   "upM": 639,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -19485,7 +23710,7 @@
    "minM": 320,
    "maxM": 723,
    "ascentM": null,
-   "upM": null,
+   "upM": 552,
    "roundtrip": true,
    "from": null,
    "to": null,
@@ -19569,6 +23794,38 @@
     "nom": "Girona",
     "path": "/girones/girona",
     "distKm": 1.2
+   }
+  },
+  {
+   "osmId": 10319849,
+   "slug": "cami-ral-de-vallfogona-a-ripoll",
+   "name": "Camí Ral de Vallfogona a Ripoll",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.7,
+   "kmTagged": 10.6,
+   "minM": 728,
+   "maxM": 950,
+   "ascentM": 158,
+   "upM": 243,
+   "roundtrip": false,
+   "from": "Vallfogona",
+   "to": "Ripoll",
+   "website": "https://www.itinerannia.net/ca/itineraris/cami-ral-de-vallfogona-a-ripoll/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1960109,
+    "lon": 2.3019891
+   },
+   "nearest": {
+    "id": "1717070000000",
+    "nom": "Vallfogona de Ripollès",
+    "path": "/ripolles/vallfogona-de-ripolles",
+    "distKm": 0.2
    }
   },
   {
@@ -19957,6 +24214,102 @@
    }
   },
   {
+   "osmId": 10580203,
+   "slug": "camins-de-pedra-tosca",
+   "name": "Camins de Pedra Tosca",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.6,
+   "kmTagged": 10.3,
+   "minM": 431,
+   "maxM": 486,
+   "ascentM": 80,
+   "upM": 85,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://ca.wikiloc.com/rutes-senderisme/ruta-camins-de-pedra-tosca-17801569",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1640114,
+    "lon": 2.4608865
+   },
+   "nearest": {
+    "id": "1713900000000",
+    "nom": "les Preses",
+    "path": "/garrotxa/les-preses",
+    "distKm": 2.5
+   }
+  },
+  {
+   "osmId": 10334900,
+   "slug": "camins-de-verdaguer",
+   "name": "Camins de Verdaguer",
+   "ref": null,
+   "network": "lwn",
+   "km": 16.8,
+   "kmTagged": 16.6,
+   "minM": 513,
+   "maxM": 850,
+   "ascentM": null,
+   "upM": 582,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/camins-de-verdaguer",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9387285,
+    "lon": 2.3189205
+   },
+   "nearest": {
+    "id": "0808320000000",
+    "nom": "Folgueroles",
+    "path": "/osona/folgueroles",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 10508409,
+   "slug": "campdevanol-ripoll-pel-cami-ral",
+   "name": "Campdevànol-Ripoll pel camí ral",
+   "ref": null,
+   "network": "lwn",
+   "km": 10,
+   "kmTagged": 10.5,
+   "minM": 691,
+   "maxM": 798,
+   "ascentM": 195,
+   "upM": 220,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/campdevanol-i-ripoll-pels-camins-rals-del-bergueda-i-la-cerdanya-ruta-6-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2214073,
+    "lon": 2.1705765
+   },
+   "nearest": {
+    "id": "1703660000000",
+    "nom": "Campdevànol",
+    "path": "/ripolles/campdevanol",
+    "distKm": 0.4
+   }
+  },
+  {
    "osmId": 10698369,
    "slug": "camprodon-ruta-per-la-carena-de-serra-cavallera",
    "name": "Camprodon ruta per la carena de Serra Cavallera",
@@ -20054,6 +24407,103 @@
    }
   },
   {
+   "osmId": 10673533,
+   "slug": "cantonigros-aiats-santuari-de-cabrera",
+   "name": "Cantonigrós-Aiats-Santuari de Cabrera",
+   "ref": null,
+   "network": "lwn",
+   "km": 16.5,
+   "kmTagged": 16,
+   "minM": 920,
+   "maxM": 1276,
+   "ascentM": 678,
+   "upM": 738,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2017/09/15/ruta-cantonigros-a-puig-sabastida-pla-aiats-i-santuari-de-cabrera/",
+   "operator": null,
+   "comarques": [
+    "24",
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0561552,
+    "lon": 2.4278684
+   },
+   "nearest": {
+    "id": "0890190000000",
+    "nom": "Rupit i Pruit",
+    "path": "/osona/rupit-i-pruit",
+    "distKm": 4.7
+   }
+  },
+  {
+   "osmId": 10308949,
+   "slug": "carrerada-de-sant-pere-de-rodes",
+   "name": "Carrerada de Sant Pere de Rodes",
+   "ref": null,
+   "network": "lwn",
+   "km": 14.3,
+   "kmTagged": 12.8,
+   "minM": 0,
+   "maxM": 351,
+   "ascentM": 283,
+   "upM": 463,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/carrerada-de-sant-pere-de-rodes-ruta-5-llanca/",
+   "operator": "Itineraria",
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 0.93,
+   "start": {
+    "lat": 42.3632468,
+    "lon": 3.1521164
+   },
+   "nearest": {
+    "id": "1709260000000",
+    "nom": "Llançà",
+    "path": "/alt-emporda/llanca",
+    "distKm": 1.1
+   }
+  },
+  {
+   "osmId": 12215662,
+   "slug": "castellbo-sendes-solanell",
+   "name": "Castellbò-Sendes-Solanell",
+   "ref": null,
+   "network": "lwn",
+   "km": 13.9,
+   "kmTagged": 14,
+   "minM": 810,
+   "maxM": 1276,
+   "ascentM": 715,
+   "upM": 726,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.alturgell.cat/senderisme/castellbo-solanell",
+   "operator": "Consel Comarcal Alt Urgell",
+   "comarques": [
+    "04"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3740114,
+    "lon": 1.3583404
+   },
+   "nearest": {
+    "id": "2514030000000",
+    "nom": "Montferrer i Castellbò",
+    "path": "/alt-urgell/montferrer-i-castellbo",
+    "distKm": 6.8
+   }
+  },
+  {
    "osmId": 12246791,
    "slug": "coll-de-serreres-vilaller",
    "name": "Coll de Serreres, Vilaller",
@@ -20083,6 +24533,199 @@
     "nom": "Vilaller",
     "path": "/alta-ribagorca/vilaller",
     "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 12238841,
+   "slug": "colls-de-sant-roc-adons",
+   "name": "Colls de Sant Roc. Adons",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.9,
+   "kmTagged": 12,
+   "minM": 916,
+   "maxM": 1467,
+   "ascentM": 638,
+   "upM": 754,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.turismealtaribagorca.cat/ca/activitat/el-pont-de-suert/ruta-dels-colls-de-sant-roc",
+   "operator": null,
+   "comarques": [
+    "05",
+    "25"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3341654,
+    "lon": 0.8008486
+   },
+   "nearest": {
+    "id": "2520170000000",
+    "nom": "Sarroca de Bellera",
+    "path": "/pallars-jussa/sarroca-de-bellera",
+    "distKm": 7.2
+   }
+  },
+  {
+   "osmId": 12242675,
+   "slug": "congost-de-collegats",
+   "name": "Congost de Collegats",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.6,
+   "kmTagged": 9,
+   "minM": 549,
+   "maxM": 780,
+   "ascentM": 185,
+   "upM": 688,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://www.lapobladesegur.cat/ca/itinerari/congost-de-collegats/",
+   "operator": null,
+   "comarques": [
+    "25"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2706373,
+    "lon": 1.027746
+   },
+   "nearest": {
+    "id": "2517130000000",
+    "nom": "la Pobla de Segur",
+    "path": "/pallars-jussa/la-pobla-de-segur",
+    "distKm": 5.4
+   }
+  },
+  {
+   "osmId": 10475302,
+   "slug": "congost-de-mont-rebei",
+   "name": "Congost de Mont-rebei",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.2,
+   "kmTagged": 7.2,
+   "minM": 498,
+   "maxM": 684,
+   "ascentM": 339,
+   "upM": 292,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "25"
+   ],
+   "insideShare": 0.98,
+   "start": {
+    "lat": 42.0970261,
+    "lon": 0.6973433
+   },
+   "nearest": {
+    "id": "2519610000000",
+    "nom": "Sant Esteve de la Sarga",
+    "path": "/pallars-jussa/sant-esteve-de-la-sarga",
+    "distKm": 5.8
+   }
+  },
+  {
+   "osmId": 10513974,
+   "slug": "congost-del-mu",
+   "name": "Congost del Mu",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.6,
+   "kmTagged": 6.4,
+   "minM": 275,
+   "maxM": 367,
+   "ascentM": 95,
+   "upM": 225,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.aralleida.cat/Portals/2/Publicacions/pdf/cat/05/Pas_a_pas/FLASH/index.html",
+   "operator": null,
+   "comarques": [
+    "23"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9059996,
+    "lon": 0.8925884
+   },
+   "nearest": {
+    "id": "2506210000000",
+    "nom": "Camarasa",
+    "path": "/noguera/camarasa",
+    "distKm": 3.6
+   }
+  },
+  {
+   "osmId": 12230174,
+   "slug": "corb-i-sant-honorat",
+   "name": "Corb i Sant Honorat",
+   "ref": null,
+   "network": "lwn",
+   "km": 10,
+   "kmTagged": 11.8,
+   "minM": 588,
+   "maxM": 1052,
+   "ascentM": 838,
+   "upM": 812,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.alturgell.cat/senderisme/corb-honorat",
+   "operator": "Consell Comarcal Alt Utgell",
+   "comarques": [
+    "04"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0706262,
+    "lon": 1.276095
+   },
+   "nearest": {
+    "id": "2516540000000",
+    "nom": "Peramola",
+    "path": "/alt-urgell/peramola",
+    "distKm": 1.6
+   }
+  },
+  {
+   "osmId": 10646427,
+   "slug": "d-adri-al-santuari-de-rocacorba",
+   "name": "D'Adri al Santuari de Rocacorba",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.8,
+   "kmTagged": 12.7,
+   "minM": 317,
+   "maxM": 898,
+   "ascentM": null,
+   "upM": 640,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.valldellemena.cat/?tool=llemena&tool_section=pagina&action=show_record&pagina_id=127&language=cat",
+   "operator": null,
+   "comarques": [
+    "20"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0612788,
+    "lon": 2.708253
+   },
+   "nearest": {
+    "id": "1704050000000",
+    "nom": "Canet d'Adri",
+    "path": "/girones/canet-d-adri",
+    "distKm": 3.9
    }
   },
   {
@@ -20150,6 +24793,137 @@
    }
   },
   {
+   "osmId": 10582656,
+   "slug": "de-la-torre-de-fontaubella-a-llaberia",
+   "name": "De la Torre de Fontaubella a Llaberia",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.4,
+   "kmTagged": 7,
+   "minM": 348,
+   "maxM": 909,
+   "ascentM": 646,
+   "upM": 664,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.turismepriorat.org/ca/la-torre-de-fontaubella-llaberia",
+   "operator": null,
+   "comarques": [
+    "29",
+    "08",
+    "30"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.1250169,
+    "lon": 0.8637986
+   },
+   "nearest": {
+    "id": "4315150000000",
+    "nom": "la Torre de Fontaubella",
+    "path": "/priorat/la-torre-de-fontaubella",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 12238632,
+   "slug": "de-les-cases-de-posada-a-busa-pel-grau-de-l-areny",
+   "name": "De les Cases de Posada a Busa pel Grau de l'Areny",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.2,
+   "kmTagged": 11.6,
+   "minM": 815,
+   "maxM": 1477,
+   "ascentM": 696,
+   "upM": 872,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://lavalldelord.com/ca/ruta/ruta-de-les-cases-de-posada-a-busa-pel-grau-de-lareny/",
+   "operator": "Vall de Lord",
+   "comarques": [
+    "35"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1093407,
+    "lon": 1.6018838
+   },
+   "nearest": {
+    "id": "2519300000000",
+    "nom": "Sant Llorenç de Morunys",
+    "path": "/solsones/sant-llorenc-de-morunys",
+    "distKm": 3.2
+   }
+  },
+  {
+   "osmId": 10592740,
+   "slug": "de-llaes-al-castell-de-milany",
+   "name": "De Llaés al Castell de Milany",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.5,
+   "kmTagged": 12.5,
+   "minM": 956,
+   "maxM": 1464,
+   "ascentM": 525,
+   "upM": 806,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/de-llaes-al-castell-de-milany-per-camins-entre-cingleres-i-baumes-ruta-14-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31",
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1549888,
+    "lon": 2.2506211
+   },
+   "nearest": {
+    "id": "0825360000000",
+    "nom": "Santa Maria de Besora",
+    "path": "/osona/santa-maria-de-besora",
+    "distKm": 3.2
+   }
+  },
+  {
+   "osmId": 10609287,
+   "slug": "de-setcases-a-vilallonga-de-ter",
+   "name": "De Setcases a Vilallonga de Ter",
+   "ref": null,
+   "network": "lwn",
+   "km": 14.2,
+   "kmTagged": 15.5,
+   "minM": 1064,
+   "maxM": 1606,
+   "ascentM": 730,
+   "upM": 806,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/de-setcases-a-vilallonga-de-ter-per-tregura-i-el-cami-del-port-ruta-19-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.373839,
+    "lon": 2.299382
+   },
+   "nearest": {
+    "id": "1719250000000",
+    "nom": "Setcases",
+    "path": "/ripolles/setcases",
+    "distKm": 0.2
+   }
+  },
+  {
    "osmId": 13834885,
    "slug": "del-baix-llobregat-al-valles-pel-puig-madrona",
    "name": "Del Baix Llobregat al Vallès, pel Puig Madrona",
@@ -20180,6 +24954,71 @@
     "nom": "el Papiol",
     "path": "/baix-llobregat/el-papiol",
     "distKm": 0.8
+   }
+  },
+  {
+   "osmId": 10443858,
+   "slug": "del-coll-d-estenalles-a-mura",
+   "name": "Del Coll d'Estenalles a Mura",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.1,
+   "kmTagged": 8.2,
+   "minM": 459,
+   "maxM": 908,
+   "ascentM": null,
+   "upM": 91,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/del-coll-d-estenalles-a-mura",
+   "operator": "Diputació de Barcelona. Parcs Naturals",
+   "comarques": [
+    "07"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6699014,
+    "lon": 1.9946935
+   },
+   "nearest": {
+    "id": "0813980000000",
+    "nom": "Mura",
+    "path": "/bages/mura",
+    "distKm": 3.6
+   }
+  },
+  {
+   "osmId": 10330656,
+   "slug": "del-solell-a-l-obaga-collserola",
+   "name": "Del solell a l'obaga. Collserola",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.3,
+   "kmTagged": 11.4,
+   "minM": 73,
+   "maxM": 259,
+   "ascentM": null,
+   "upM": 326,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/del-solell-a-l-obaga-contrast-de-paisatges",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "11",
+    "13"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3878385,
+    "lon": 2.0727027
+   },
+   "nearest": {
+    "id": "0822120000000",
+    "nom": "Sant Just Desvern",
+    "path": "/baix-llobregat/sant-just-desvern",
+    "distKm": 0.3
    }
   },
   {
@@ -20244,6 +25083,38 @@
     "nom": "Malgrat de Mar",
     "path": "/maresme/malgrat-de-mar",
     "distKm": 0.8
+   }
+  },
+  {
+   "osmId": 10420040,
+   "slug": "el-balco-de-mieres",
+   "name": "El Balcó de Mieres",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.6,
+   "kmTagged": 12.2,
+   "minM": 278,
+   "maxM": 767,
+   "ascentM": 535,
+   "upM": 534,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/el-balco-de-mieres-ruta-1-mieres/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1224374,
+    "lon": 2.636753
+   },
+   "nearest": {
+    "id": "1710580000000",
+    "nom": "Mieres",
+    "path": "/garrotxa/mieres",
+    "distKm": 0.1
    }
   },
   {
@@ -20383,6 +25254,71 @@
    }
   },
   {
+   "osmId": 10650300,
+   "slug": "el-puig-i-l-ermita-de-sant-roc-de-la-barroca",
+   "name": "El Puig i l'ermita de Sant Roc de la Barroca",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.8,
+   "kmTagged": 11.3,
+   "minM": 250,
+   "maxM": 573,
+   "ascentM": 340,
+   "upM": 423,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.valldellemena.cat/?tool=llemena&tool_section=pagina&action=show_record&pagina_id=298&language=cat",
+   "operator": null,
+   "comarques": [
+    "20",
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0362602,
+    "lon": 2.6480587
+   },
+   "nearest": {
+    "id": "1717290000000",
+    "nom": "Sant Martí de Llémena",
+    "path": "/girones/sant-marti-de-llemena",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 10482888,
+   "slug": "els-7-llacs-de-colomers",
+   "name": "Els 7 llacs de Colomèrs",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.7,
+   "kmTagged": 5.7,
+   "minM": 1967,
+   "maxM": 2233,
+   "ascentM": 360,
+   "upM": 342,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "39"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.6242451,
+    "lon": 0.9207268
+   },
+   "nearest": {
+    "id": "2502540000000",
+    "nom": "Naut Aran",
+    "path": "/val-d-aran/naut-aran",
+    "distKm": 9.3
+   }
+  },
+  {
    "osmId": 12242945,
    "slug": "els-barons-d-erill",
    "name": "Els Barons d'Erill",
@@ -20415,6 +25351,39 @@
    }
   },
   {
+   "osmId": 10330736,
+   "slug": "els-dos-castells-de-sant-feliu-al-papiol-per-molins-de-rei",
+   "name": "Els dos castells. De Sant Feliu al Papiol per Molins de Rei",
+   "ref": null,
+   "network": "lwn",
+   "km": 26.7,
+   "kmTagged": 26.9,
+   "minM": 33,
+   "maxM": 266,
+   "ascentM": null,
+   "upM": 860,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/els-dos-castells-de-sant-feliu-al-papiol-per-molins-de-rei",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "11",
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3833283,
+    "lon": 2.0480021
+   },
+   "nearest": {
+    "id": "0821140000000",
+    "nom": "Sant Feliu de Llobregat",
+    "path": "/baix-llobregat/sant-feliu-de-llobregat",
+    "distKm": 0.3
+   }
+  },
+  {
    "osmId": 10699130,
    "slug": "els-estanys-de-manyanet",
    "name": "Els estanys de Manyanet",
@@ -20444,6 +25413,38 @@
     "nom": "Sarroca de Bellera",
     "path": "/pallars-jussa/sarroca-de-bellera",
     "distKm": 7.2
+   }
+  },
+  {
+   "osmId": 10587756,
+   "slug": "els-miralls-de-la-muntanya-cornudella-de-montsant",
+   "name": "Els Miralls de la Muntanya. Cornudella de Montsant",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.9,
+   "kmTagged": 11,
+   "minM": 450,
+   "maxM": 542,
+   "ascentM": 215,
+   "upM": 367,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.turismepriorat.org/ca/que-fer/ruta/els-miralls-de-la-muntanya",
+   "operator": null,
+   "comarques": [
+    "29"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.262667,
+    "lon": 0.912299
+   },
+   "nearest": {
+    "id": "4304960000000",
+    "nom": "Cornudella de Montsant",
+    "path": "/priorat/cornudella-de-montsant",
+    "distKm": 0.6
    }
   },
   {
@@ -20515,6 +25516,38 @@
    }
   },
   {
+   "osmId": 12819947,
+   "slug": "ermita-de-sant-blai-tivissa",
+   "name": "Ermita de Sant Blai. Tivissa",
+   "ref": null,
+   "network": "lwn",
+   "km": 4.5,
+   "kmTagged": 4.7,
+   "minM": 285,
+   "maxM": 401,
+   "ascentM": 291,
+   "upM": 200,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://turismetivissa.com/ca/senderisme/#",
+   "operator": null,
+   "comarques": [
+    "30"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.0418115,
+    "lon": 0.737783
+   },
+   "nearest": {
+    "id": "4315080000000",
+    "nom": "Tivissa",
+    "path": "/ribera-d-ebre/tivissa",
+    "distKm": 0.5
+   }
+  },
+  {
    "osmId": 10744753,
    "slug": "ermita-del-remei-la-foradada",
    "name": "Ermita del Remei-la Foradada",
@@ -20579,6 +25612,134 @@
    }
   },
   {
+   "osmId": 10673652,
+   "slug": "espinelves-volta-a-l-avetar",
+   "name": "Espinelves, volta a l'avetar",
+   "ref": null,
+   "network": "lwn",
+   "km": 11,
+   "kmTagged": 11,
+   "minM": 737,
+   "maxM": 1095,
+   "ascentM": 425,
+   "upM": 454,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2017/08/30/ruta-a-espinelves-volta-per-lavetar/",
+   "operator": null,
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.8714502,
+    "lon": 2.422012
+   },
+   "nearest": {
+    "id": "1706380000000",
+    "nom": "Espinelves",
+    "path": "/osona/espinelves",
+    "distKm": 0.5
+   }
+  },
+  {
+   "osmId": 10523737,
+   "slug": "estany-d-ivars-i-vila-sana",
+   "name": "Estany d'Ivars i Vila-sana",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.5,
+   "kmTagged": 6,
+   "minM": 230,
+   "maxM": 251,
+   "ascentM": 34,
+   "upM": 57,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "27"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.6816683,
+    "lon": 0.9367986
+   },
+   "nearest": {
+    "id": "2525210000000",
+    "nom": "Vila-sana",
+    "path": "/pla-d-urgell/vila-sana",
+    "distKm": 2.2
+   }
+  },
+  {
+   "osmId": 10475465,
+   "slug": "estany-de-montcortes-i-bosc-encantat",
+   "name": "Estany de Montcortès i Bosc Encantat",
+   "ref": null,
+   "network": "lwn",
+   "km": 18.7,
+   "kmTagged": 17.6,
+   "minM": 813,
+   "maxM": 1114,
+   "ascentM": 450,
+   "upM": 658,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "26"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.341969,
+    "lon": 1.030639
+   },
+   "nearest": {
+    "id": "2503900000000",
+    "nom": "Baix Pallars",
+    "path": "/pallars-sobira/baix-pallars",
+    "distKm": 3.5
+   }
+  },
+  {
+   "osmId": 10474965,
+   "slug": "estanys-de-la-pera",
+   "name": "Estanys de la Pera",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.1,
+   "kmTagged": 6.7,
+   "minM": 2137,
+   "maxM": 2422,
+   "ascentM": 414,
+   "upM": null,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4457993,
+    "lon": 1.6099552
+   },
+   "nearest": {
+    "id": "2503060000000",
+    "nom": "el Pont de Bar",
+    "path": "/alt-urgell/el-pont-de-bar",
+    "distKm": 8.2
+   }
+  },
+  {
    "osmId": 1397496,
    "slug": "estels-del-sud",
    "name": "Estels del Sud",
@@ -20610,6 +25771,102 @@
     "nom": "Arnes",
     "path": "/terra-alta/arnes",
     "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 10482820,
+   "slug": "fageda-de-carlac",
+   "name": "Fageda de Carlac",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.5,
+   "kmTagged": 5,
+   "minM": 901,
+   "maxM": 1243,
+   "ascentM": 275,
+   "upM": 421,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "39"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.8345479,
+    "lon": 0.7158579
+   },
+   "nearest": {
+    "id": "2504500000000",
+    "nom": "Bausen",
+    "path": "/val-d-aran/bausen",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 10339699,
+   "slug": "folgueroles-casol-de-puigcastellet-pla-de-savassona",
+   "name": "Folgueroles - Casol de Puigcastellet - Pla de Savassona",
+   "ref": null,
+   "network": "lwn",
+   "km": 14.7,
+   "kmTagged": 15,
+   "minM": 498,
+   "maxM": 729,
+   "ascentM": null,
+   "upM": 453,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/ruta-07-folgueroles-casol-de-puigcastellet-pla-de-savassona-la-damunt-folgueroles",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9387165,
+    "lon": 2.3205394
+   },
+   "nearest": {
+    "id": "0808320000000",
+    "nom": "Folgueroles",
+    "path": "/osona/folgueroles",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 10343716,
+   "slug": "folgueroles-salt-de-la-minyona-tavernoles",
+   "name": "Folgueroles-Salt de la Minyona-Tavèrnoles",
+   "ref": null,
+   "network": "lwn",
+   "km": 33.5,
+   "kmTagged": 33.6,
+   "minM": 415,
+   "maxM": 850,
+   "ascentM": null,
+   "upM": 1136,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/ruta-11-folgueroles-salt-de-la-minyona-panta-de-sau-savassona-tavernoles-folgueroles",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9467063,
+    "lon": 2.3672889
+   },
+   "nearest": {
+    "id": "0830360000000",
+    "nom": "Vilanova de Sau",
+    "path": "/osona/vilanova-de-sau",
+    "distKm": 1.6
    }
   },
   {
@@ -20806,6 +26063,70 @@
    }
   },
   {
+   "osmId": 10399960,
+   "slug": "itinerari-forestal-de-fontmartina",
+   "name": "Itinerari Forestal de Fontmartina",
+   "ref": null,
+   "network": "lwn",
+   "km": 4.8,
+   "kmTagged": 4.8,
+   "minM": 788,
+   "maxM": 1039,
+   "ascentM": null,
+   "upM": 296,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/itinerari-forestal-de-fontmartina",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7557504,
+    "lon": 2.4217412
+   },
+   "nearest": {
+    "id": "0813790000000",
+    "nom": "Montseny",
+    "path": "/valles-oriental/montseny",
+    "distKm": 2.3
+   }
+  },
+  {
+   "osmId": 10427025,
+   "slug": "itinerari-megalitic-de-campmany",
+   "name": "Itinerari megalític de Campmany",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.9,
+   "kmTagged": 13.5,
+   "minM": 116,
+   "maxM": 199,
+   "ascentM": 269,
+   "upM": 158,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/itinerari-megalitic-de-capmany-ruta-13-alt-emporda/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3748818,
+    "lon": 2.9200586
+   },
+   "nearest": {
+    "id": "1704270000000",
+    "nom": "Capmany",
+    "path": "/alt-emporda/capmany",
+    "distKm": 0.3
+   }
+  },
+  {
    "osmId": 12338914,
    "slug": "itinerari-micologic-de-castellfolit",
    "name": "Itinerari micològic de Castellfolit",
@@ -20834,6 +26155,169 @@
     "id": "4303980000000",
     "nom": "Capafonts",
     "path": "/baix-camp/capafonts",
+    "distKm": 5.3
+   }
+  },
+  {
+   "osmId": 10316647,
+   "slug": "l-alta-garrotxa-de-vayreda",
+   "name": "L'Alta Garrotxa de Vayreda",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.7,
+   "kmTagged": 6.5,
+   "minM": 279,
+   "maxM": 464,
+   "ascentM": 275,
+   "upM": 348,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/l-alta-garrotxa-de-vayreda/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2701296,
+    "lon": 2.5952504
+   },
+   "nearest": {
+    "id": "1710960000000",
+    "nom": "Montagut i Oix",
+    "path": "/garrotxa/montagut-i-oix",
+    "distKm": 4.3
+   }
+  },
+  {
+   "osmId": 10488257,
+   "slug": "l-altipla-de-collsacabra",
+   "name": "L'altiplà de Collsacabra",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.5,
+   "kmTagged": 11.2,
+   "minM": 486,
+   "maxM": 948,
+   "ascentM": 545,
+   "upM": 624,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/per-l-altipla-del-collsacabra-ruta-4-garrotxa/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19",
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1016093,
+    "lon": 2.449752
+   },
+   "nearest": {
+    "id": "1720760000000",
+    "nom": "la Vall d'en Bas",
+    "path": "/garrotxa/la-vall-d-en-bas",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 10612448,
+   "slug": "l-anima-de-montsant",
+   "name": "L'ànima de Montsant",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.3,
+   "kmTagged": 5,
+   "minM": 500,
+   "maxM": 676,
+   "ascentM": 200,
+   "upM": 272,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "29"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3110409,
+    "lon": 0.8578735
+   },
+   "nearest": {
+    "id": "4315730000000",
+    "nom": "Ulldemolins",
+    "path": "/priorat/ulldemolins",
+    "distKm": 2
+   }
+  },
+  {
+   "osmId": 10416927,
+   "slug": "l-empedrat-de-morou",
+   "name": "L'empedrat de Morou",
+   "ref": null,
+   "network": "lwn",
+   "km": 5.8,
+   "kmTagged": 6,
+   "minM": 1091,
+   "maxM": 1261,
+   "ascentM": null,
+   "upM": 202,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/l-empedrat-de-morou-variant",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41",
+    "34"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7734435,
+    "lon": 2.4629811
+   },
+   "nearest": {
+    "id": "0808110000000",
+    "nom": "Fogars de Montclús",
+    "path": "/valles-oriental/fogars-de-montclus",
+    "distKm": 5.3
+   }
+  },
+  {
+   "osmId": 10399971,
+   "slug": "l-empedrat-de-morou-variant",
+   "name": "L'empedrat de Morou (variant)",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.1,
+   "kmTagged": 6.2,
+   "minM": 1091,
+   "maxM": 1296,
+   "ascentM": null,
+   "upM": 257,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/l-empedrat-de-morou-variant",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41",
+    "34"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7734435,
+    "lon": 2.4629811
+   },
+   "nearest": {
+    "id": "0808110000000",
+    "nom": "Fogars de Montclús",
+    "path": "/valles-oriental/fogars-de-montclus",
     "distKm": 5.3
    }
   },
@@ -20867,6 +26351,71 @@
     "nom": "Vimbodí i Poblet",
     "path": "/conca-de-barbera/vimbodi-i-poblet",
     "distKm": 1.1
+   }
+  },
+  {
+   "osmId": 10667341,
+   "slug": "l-esquirol-salts-i-gorgues",
+   "name": "L'Esquirol, Salts i Gorgues",
+   "ref": null,
+   "network": "lwn",
+   "km": 11.2,
+   "kmTagged": 12,
+   "minM": 442,
+   "maxM": 697,
+   "ascentM": 454,
+   "upM": 396,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2019/08/25/ruta-82-lesquirol-cami-ral-i-de-salts-i-gorgues/",
+   "operator": null,
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0358856,
+    "lon": 2.3677942
+   },
+   "nearest": {
+    "id": "0825410000000",
+    "nom": "l'Esquirol",
+    "path": "/osona/l-esquirol",
+    "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 13814911,
+   "slug": "l-obaga-de-collserola",
+   "name": "L'Obaga de Collserola",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.4,
+   "kmTagged": 10,
+   "minM": 109,
+   "maxM": 444,
+   "ascentM": null,
+   "upM": 229,
+   "roundtrip": false,
+   "from": "Centre d'informació del Parc",
+   "to": "Sant Cugat del Vallés. Estació FGC",
+   "website": null,
+   "operator": "Parc de Collserola",
+   "comarques": [
+    "13",
+    "40"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4198125,
+    "lon": 2.1029842
+   },
+   "nearest": {
+    "id": "0822120000000",
+    "nom": "Sant Just Desvern",
+    "path": "/baix-llobregat/sant-just-desvern",
+    "distKm": 4.4
    }
   },
   {
@@ -20931,6 +26480,103 @@
     "nom": "la Galera",
     "path": "/montsia/la-galera",
     "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 10612486,
+   "slug": "la-morera-de-montsant",
+   "name": "la Morera de Montsant",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.7,
+   "kmTagged": 6,
+   "minM": 743,
+   "maxM": 1119,
+   "ascentM": null,
+   "upM": 445,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.turismepriorat.org/ca/itinerari-1-montsant-la-morera-de-montsant",
+   "operator": null,
+   "comarques": [
+    "29"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.2655956,
+    "lon": 0.8420369
+   },
+   "nearest": {
+    "id": "4309600000000",
+    "nom": "la Morera de Montsant",
+    "path": "/priorat/la-morera-de-montsant",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 10514073,
+   "slug": "la-pertusa-congost-de-mont-rebei",
+   "name": "La Pertusa-Congost de Mont-rebei",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.4,
+   "kmTagged": 9.2,
+   "minM": 507,
+   "maxM": 787,
+   "ascentM": 421,
+   "upM": 508,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.aralleida.cat/Portals/2/Publicacions/pdf/cat/05/Pas_a_pas/FLASH/index.html",
+   "operator": null,
+   "comarques": [
+    "23",
+    "25"
+   ],
+   "insideShare": 0.98,
+   "start": {
+    "lat": 42.0435721,
+    "lon": 0.6751283
+   },
+   "nearest": {
+    "id": "2519610000000",
+    "nom": "Sant Esteve de la Sarga",
+    "path": "/pallars-jussa/sant-esteve-de-la-sarga",
+    "distKm": 8.3
+   }
+  },
+  {
+   "osmId": 10702067,
+   "slug": "la-vajol-al-santuari-i-al-puig-de-les-salines",
+   "name": "La Vajol al Santuari i al Puig de les Salines",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.9,
+   "kmTagged": 6.4,
+   "minM": 543,
+   "maxM": 1309,
+   "ascentM": null,
+   "upM": 862,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2015/05/04/ruta-de-la-vajol-al-santuari-i-al-puig-de-les-salines/",
+   "operator": null,
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 0.98,
+   "start": {
+    "lat": 42.4038678,
+    "lon": 2.7998624
+   },
+   "nearest": {
+    "id": "1701440000000",
+    "nom": "la Vajol",
+    "path": "/alt-emporda/la-vajol",
+    "distKm": 0
    }
   },
   {
@@ -21095,6 +26741,38 @@
    }
   },
   {
+   "osmId": 10441347,
+   "slug": "marxa-dels-dolmens-i-ruta-dels-estanys",
+   "name": "Marxa dels dòlmens i ruta dels estanys",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.9,
+   "kmTagged": 11.6,
+   "minM": 116,
+   "maxM": 252,
+   "ascentM": 197,
+   "upM": null,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/marxa-dels-dolmens-i-ruta-dels-estanys-ruta-15-alt-emporda/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4148592,
+    "lon": 2.8763391
+   },
+   "nearest": {
+    "id": "1708650000000",
+    "nom": "la Jonquera",
+    "path": "/alt-emporda/la-jonquera",
+    "distKm": 0.3
+   }
+  },
+  {
    "osmId": 12306372,
    "slug": "mas-de-comu-i-la-torreta",
    "name": "Mas de Comú i la Torreta",
@@ -21220,6 +26898,38 @@
     "nom": "Arres",
     "path": "/val-d-aran/arres",
     "distKm": 1.6
+   }
+  },
+  {
+   "osmId": 10390713,
+   "slug": "mirador-de-la-vall-d-en-bas-i-la-garrotxa",
+   "name": "Mirador de la Vall d'en Bas i la Garrotxa",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.8,
+   "kmTagged": 10.7,
+   "minM": 624,
+   "maxM": 1299,
+   "ascentM": 712,
+   "upM": 874,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/el-mirador-de-la-vall-d-en-bas-i-la-garrotxa-ruta-3-garrotxa/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1453429,
+    "lon": 2.3952151
+   },
+   "nearest": {
+    "id": "1714980000000",
+    "nom": "Riudaura",
+    "path": "/garrotxa/riudaura",
+    "distKm": 4.9
    }
   },
   {
@@ -21384,6 +27094,135 @@
    }
   },
   {
+   "osmId": 12820108,
+   "slug": "morral-de-pena-roja-tivissa",
+   "name": "Morral de Pena-Roja. Tivissa",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.4,
+   "kmTagged": 11.9,
+   "minM": 189,
+   "maxM": 474,
+   "ascentM": 588,
+   "upM": 464,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://turismetivissa.com/ca/senderisme/#",
+   "operator": null,
+   "comarques": [
+    "30"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.0432857,
+    "lon": 0.7315323
+   },
+   "nearest": {
+    "id": "4315080000000",
+    "nom": "Tivissa",
+    "path": "/ribera-d-ebre/tivissa",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 10390660,
+   "slug": "nuria-queralbs-per-pastures-i-camins-miners",
+   "name": "Núria-Queralbs per pastures i camins miners",
+   "ref": null,
+   "network": "lwn",
+   "km": 17.4,
+   "kmTagged": 16,
+   "minM": 1145,
+   "maxM": 2156,
+   "ascentM": 267,
+   "upM": 685,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/de-nuria-a-queralbs-per-pastures-i-camins-miners-ruta-20-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3943524,
+    "lon": 2.1553139
+   },
+   "nearest": {
+    "id": "1704330000000",
+    "nom": "Queralbs",
+    "path": "/ripolles/queralbs",
+    "distKm": 5.1
+   }
+  },
+  {
+   "osmId": 10667245,
+   "slug": "ogassa-sant-marti-surroca",
+   "name": "Ogassa-Sant Martí Surroca",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.9,
+   "kmTagged": 8,
+   "minM": 954,
+   "maxM": 1294,
+   "ascentM": 366,
+   "upM": 385,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2019/09/20/ruta-86-ogassa-a-sant-marti-de-surroca/",
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2660319,
+    "lon": 2.2767399
+   },
+   "nearest": {
+    "id": "1711220000000",
+    "nom": "Ogassa",
+    "path": "/ripolles/ogassa",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 10348916,
+   "slug": "oix-grau-d-escales",
+   "name": "Oix-Grau d'Escales",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.6,
+   "kmTagged": 10.4,
+   "minM": 356,
+   "maxM": 439,
+   "ascentM": 483,
+   "upM": 402,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/ruta-grau-d-escales-ruta-2-montagut-i-oix/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19",
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2709594,
+    "lon": 2.5281033
+   },
+   "nearest": {
+    "id": "1704640000000",
+    "nom": "Castellfollit de la Roca",
+    "path": "/garrotxa/castellfollit-de-la-roca",
+    "distKm": 6
+   }
+  },
+  {
    "osmId": 10698342,
    "slug": "oix-sant-andreu-puig-de-bestraca",
    "name": "Oix-Sant Andreu-Puig de Bestracà",
@@ -21414,6 +27253,38 @@
     "nom": "Castellfollit de la Roca",
     "path": "/garrotxa/castellfollit-de-la-roca",
     "distKm": 6.1
+   }
+  },
+  {
+   "osmId": 10670615,
+   "slug": "oix-santa-barbara-de-pruneres",
+   "name": "Oix-Santa Bàrbara de Pruneres",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.2,
+   "kmTagged": 8.6,
+   "minM": 390,
+   "maxM": 709,
+   "ascentM": 353,
+   "upM": 353,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2018/09/05/ruta-57-oix-a-santa-barbara-de-pruneres/",
+   "operator": null,
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2713241,
+    "lon": 2.5287614
+   },
+   "nearest": {
+    "id": "1704640000000",
+    "nom": "Castellfollit de la Roca",
+    "path": "/garrotxa/castellfollit-de-la-roca",
+    "distKm": 6
    }
   },
   {
@@ -21460,7 +27331,7 @@
    "minM": 32,
    "maxM": 66,
    "ascentM": null,
-   "upM": null,
+   "upM": 59,
    "roundtrip": true,
    "from": null,
    "to": null,
@@ -21511,6 +27382,38 @@
     "nom": "Pals",
     "path": "/baix-emporda/pals",
     "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 10554094,
+   "slug": "panta-d-utxesa",
+   "name": "Pantà d'Utxesa",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.4,
+   "kmTagged": 7.5,
+   "minM": 143,
+   "maxM": 160,
+   "ascentM": 13,
+   "upM": 68,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "33"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.4918704,
+    "lon": 0.5089066
+   },
+   "nearest": {
+    "id": "2503870000000",
+    "nom": "Aitona",
+    "path": "/segria/aitona",
+    "distKm": 4.2
    }
   },
   {
@@ -21578,6 +27481,103 @@
    }
   },
   {
+   "osmId": 10593023,
+   "slug": "pels-veinats-de-l-alt-freser",
+   "name": "Pels veïnats de l'Alt Freser",
+   "ref": null,
+   "network": "lwn",
+   "km": 14.8,
+   "kmTagged": 15,
+   "minM": 922,
+   "maxM": 1352,
+   "ascentM": 590,
+   "upM": 715,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/pels-veinats-de-l-alt-freser-ruta-16-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.308833,
+    "lon": 2.1715153
+   },
+   "nearest": {
+    "id": "1714500000000",
+    "nom": "Ribes de Freser",
+    "path": "/ripolles/ribes-de-freser",
+    "distKm": 0.4
+   }
+  },
+  {
+   "osmId": 10328664,
+   "slug": "penyafort-castellet",
+   "name": "Penyafort-Castellet",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.8,
+   "kmTagged": 7.1,
+   "minM": 129,
+   "maxM": 232,
+   "ascentM": null,
+   "upM": 128,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/de-castell-a-castell-de-penyafort-a-castellet",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "03"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3066426,
+    "lon": 1.6585
+   },
+   "nearest": {
+    "id": "0825150000000",
+    "nom": "Santa Margarida i els Monjos",
+    "path": "/alt-penedes/santa-margarida-i-els-monjos",
+    "distKm": 1.8
+   }
+  },
+  {
+   "osmId": 10475137,
+   "slug": "pic-del-moixero",
+   "name": "Pic del Moixeró",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.7,
+   "kmTagged": 7.7,
+   "minM": 1762,
+   "maxM": 2051,
+   "ascentM": 426,
+   "upM": 352,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "15",
+    "14"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3093508,
+    "lon": 1.7971799
+   },
+   "nearest": {
+    "id": "2591390000000",
+    "nom": "Riu de Cerdanya",
+    "path": "/cerdanya/riu-de-cerdanya",
+    "distKm": 4.6
+   }
+  },
+  {
    "osmId": 15038385,
    "slug": "pineda-vilamanya-malgrat",
    "name": "Pineda-Vilamanya-Malgrat",
@@ -21588,7 +27588,7 @@
    "minM": 5,
    "maxM": 350,
    "ascentM": null,
-   "upM": null,
+   "upM": 586,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -21707,6 +27707,102 @@
    }
   },
   {
+   "osmId": 10705240,
+   "slug": "port-de-la-selva-a-sant-pere-de-rodes-i-selva-de-mar",
+   "name": "Port de la Selva a Sant Pere de Rodes i Selva de Mar",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.3,
+   "kmTagged": 8.1,
+   "minM": 2,
+   "maxM": 511,
+   "ascentM": 566,
+   "upM": 586,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2014/01/08/de-port-de-la-selva-a-sant-pere-de-rodes-i-selva-de-mar/",
+   "operator": null,
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.334329,
+    "lon": 3.1970902
+   },
+   "nearest": {
+    "id": "1714040000000",
+    "nom": "el Port de la Selva",
+    "path": "/alt-emporda/el-port-de-la-selva",
+    "distKm": 0.8
+   }
+  },
+  {
+   "osmId": 12264248,
+   "slug": "port-del-comte-i-pedro-dels-quatre-batlles",
+   "name": "Port del Comte i Pedrò dels Quatre Batlles",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.6,
+   "kmTagged": 9.8,
+   "minM": 1949,
+   "maxM": 2378,
+   "ascentM": 531,
+   "upM": 507,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://turismesolsones.com/ruta/ruta-serra-del-port-del-comte-i-ascensio-al-pedro-dels-quatre-batlles/",
+   "operator": null,
+   "comarques": [
+    "35"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1759381,
+    "lon": 1.518504
+   },
+   "nearest": {
+    "id": "2516360000000",
+    "nom": "la Coma i la Pedra",
+    "path": "/solsones/la-coma-i-la-pedra",
+    "distKm": 5.9
+   }
+  },
+  {
+   "osmId": 10336025,
+   "slug": "portbou-querroig",
+   "name": "Portbou-Querroig",
+   "ref": null,
+   "network": "lwn",
+   "km": 16.1,
+   "kmTagged": 15.9,
+   "minM": 6,
+   "maxM": 618,
+   "ascentM": 689,
+   "upM": 811,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/itinerari-de-portbou-a-querroig-ruta-5-alt-emporda/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 0.93,
+   "start": {
+    "lat": 42.4304166,
+    "lon": 3.1596153
+   },
+   "nearest": {
+    "id": "1713870000000",
+    "nom": "Portbou",
+    "path": "/alt-emporda/portbou",
+    "distKm": 0.5
+   }
+  },
+  {
    "osmId": 12855661,
    "slug": "portilhon",
    "name": "Portilhon",
@@ -21769,6 +27865,70 @@
     "nom": "Montellà i Martinet",
     "path": "/cerdanya/montella-i-martinet",
     "distKm": 7.2
+   }
+  },
+  {
+   "osmId": 14210441,
+   "slug": "prullans-la-clota-cova-d-anes",
+   "name": "Prullans - La Clota - Cova d'Anes",
+   "ref": null,
+   "network": "lwn",
+   "km": 8.3,
+   "kmTagged": 8.1,
+   "minM": 997,
+   "maxM": 1293,
+   "ascentM": 340,
+   "upM": 343,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/millors-rutes-senderisme-prullans/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3803983,
+    "lon": 1.7345117
+   },
+   "nearest": {
+    "id": "2517900000000",
+    "nom": "Prullans",
+    "path": "/cerdanya/prullans",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 14321577,
+   "slug": "puigcerda-cami-del-segre-ermita-de-sant-marc",
+   "name": "Puigcerdà Camí del Segre ermita de Sant Marc",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.2,
+   "kmTagged": 7.4,
+   "minM": 1107,
+   "maxM": 1146,
+   "ascentM": 40,
+   "upM": 43,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.cerdanya.eu/millors-rutes-senderisme-puigcerd%C3%A0/",
+   "operator": null,
+   "comarques": [
+    "15"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4248806,
+    "lon": 1.9300883
+   },
+   "nearest": {
+    "id": "1714110000000",
+    "nom": "Puigcerdà",
+    "path": "/cerdanya/puigcerda",
+    "distKm": 0.7
    }
   },
   {
@@ -21868,6 +28028,70 @@
    }
   },
   {
+   "osmId": 10667202,
+   "slug": "ribes-de-freser-el-baell-campelles",
+   "name": "Ribes de Freser-El Baell-Campelles",
+   "ref": null,
+   "network": "lwn",
+   "km": 14.8,
+   "kmTagged": 14.7,
+   "minM": 852,
+   "maxM": 1314,
+   "ascentM": 716,
+   "upM": 736,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2019/10/25/ruta-88-ribes-de-freser-a-el-baell-i-campelles/",
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3060287,
+    "lon": 2.1673394
+   },
+   "nearest": {
+    "id": "1714500000000",
+    "nom": "Ribes de Freser",
+    "path": "/ripolles/ribes-de-freser",
+    "distKm": 0
+   }
+  },
+  {
+   "osmId": 10591080,
+   "slug": "romanic-i-natura-a-la-vall-del-rigart",
+   "name": "Romànic i natura a la Vall del Rigart",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.4,
+   "kmTagged": 13,
+   "minM": 1130,
+   "maxM": 1523,
+   "ascentM": null,
+   "upM": 569,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/romanic-i-natura-a-la-vall-del-rigart-ruta-13-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3208134,
+    "lon": 2.0143194
+   },
+   "nearest": {
+    "id": "1720180000000",
+    "nom": "Toses",
+    "path": "/ripolles/toses",
+    "distKm": 0.2
+   }
+  },
+  {
    "osmId": 10702039,
    "slug": "roses-cami-de-ronda-i-el-megalitic",
    "name": "Roses, camí de ronda i el megalític",
@@ -21929,6 +28153,39 @@
     "nom": "Rupit i Pruit",
     "path": "/osona/rupit-i-pruit",
     "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 10677547,
+   "slug": "rupit-cinglera-casadevall-salt-sallent-sant-joan-fabregues",
+   "name": "Rupit-Cinglera Casadevall-Salt Sallent-Sant Joan Fàbregues",
+   "ref": null,
+   "network": "lwn",
+   "km": 16.4,
+   "kmTagged": 16.5,
+   "minM": 693,
+   "maxM": 1093,
+   "ascentM": 460,
+   "upM": 639,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2017/04/16/ruta-rupit-a-la-cinglera-casadevall-salt-de-sallent-i-sant-joan-de-fabregues/",
+   "operator": null,
+   "comarques": [
+    "24",
+    "34"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.030461,
+    "lon": 2.4938562
+   },
+   "nearest": {
+    "id": "0890190000000",
+    "nom": "Rupit i Pruit",
+    "path": "/osona/rupit-i-pruit",
+    "distKm": 2.5
    }
   },
   {
@@ -21994,6 +28251,39 @@
     "nom": "els Plans de Sió",
     "path": "/segarra/els-plans-de-sio",
     "distKm": 0
+   }
+  },
+  {
+   "osmId": 10513943,
+   "slug": "ruta-de-la-transllena",
+   "name": "Ruta de la Transllena",
+   "ref": null,
+   "network": "lwn",
+   "km": 13,
+   "kmTagged": 13.7,
+   "minM": 617,
+   "maxM": 994,
+   "ascentM": 550,
+   "upM": 542,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.aralleida.cat/Portals/2/Publicacions/pdf/cat/05/Pas_a_pas/FLASH/index.html",
+   "operator": null,
+   "comarques": [
+    "18",
+    "16"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.3680183,
+    "lon": 0.9150095
+   },
+   "nearest": {
+    "id": "2516920000000",
+    "nom": "la Pobla de Cérvoles",
+    "path": "/garrigues/la-pobla-de-cervoles",
+    "distKm": 0.1
    }
   },
   {
@@ -22452,6 +28742,102 @@
    }
   },
   {
+   "osmId": 10677616,
+   "slug": "sant-feliu-de-guixols-pedralta-sant-benet",
+   "name": "Sant Feliu de Guixols-Pedralta-Sant Benet",
+   "ref": null,
+   "network": "lwn",
+   "km": 16.9,
+   "kmTagged": 17,
+   "minM": 10,
+   "maxM": 374,
+   "ascentM": 496,
+   "upM": 558,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2017/04/01/ruta-sant-feliu-de-guixols-a-st-amanc-pedralta-i-st-elm/",
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7895078,
+    "lon": 3.0101912
+   },
+   "nearest": {
+    "id": "1716090000000",
+    "nom": "Sant Feliu de Guíxols",
+    "path": "/baix-emporda/sant-feliu-de-guixols",
+    "distKm": 1.8
+   }
+  },
+  {
+   "osmId": 10670492,
+   "slug": "sant-feliu-de-pallerols-sant-pere-sacosta-la-salut",
+   "name": "Sant Feliu de Pallerols-Sant Pere Sacosta-La Salut",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.2,
+   "kmTagged": 12.3,
+   "minM": 476,
+   "maxM": 1128,
+   "ascentM": 653,
+   "upM": 736,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2019/02/12/ruta-69-sant-feliu-de-pallerols-a-st-pere-sacosta-roques-encantades-i-la-salut/",
+   "operator": null,
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 0.95,
+   "start": {
+    "lat": 42.0780682,
+    "lon": 2.5058723
+   },
+   "nearest": {
+    "id": "1716160000000",
+    "nom": "Sant Feliu de Pallerols",
+    "path": "/garrotxa/sant-feliu-de-pallerols",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 10343842,
+   "slug": "sant-julia-de-vilatorta-puig-l-agulla",
+   "name": "Sant Julià de Vilatorta-Puig l'Agulla",
+   "ref": null,
+   "network": "lwn",
+   "km": 5.6,
+   "kmTagged": 11.7,
+   "minM": 585,
+   "maxM": 781,
+   "ascentM": null,
+   "upM": 209,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/ruta-16-sant-julia-de-vilatorta-set-fonts-puig-l-agulla-sant-julia-de-vilatorta",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9216665,
+    "lon": 2.3218735
+   },
+   "nearest": {
+    "id": "0822050000000",
+    "nom": "Sant Julià de Vilatorta",
+    "path": "/osona/sant-julia-de-vilatorta",
+    "distKm": 0.3
+   }
+  },
+  {
    "osmId": 12278892,
    "slug": "sant-pere-de-les-maleses-collegats",
    "name": "Sant Pere de les Maleses-Collegats",
@@ -22482,6 +28868,134 @@
     "nom": "Baix Pallars",
     "path": "/pallars-sobira/baix-pallars",
     "distKm": 4.7
+   }
+  },
+  {
+   "osmId": 10705179,
+   "slug": "sant-quirze-de-colera-per-la-cresta-i-les-carenes",
+   "name": "Sant Quirze de Colera, per la cresta i les carenes",
+   "ref": null,
+   "network": "lwn",
+   "km": 6.4,
+   "kmTagged": 5.9,
+   "minM": 178,
+   "maxM": 538,
+   "ascentM": 429,
+   "upM": 409,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2015/01/18/sant-quirze-de-colera-ruta-per-la-carena-i-les-crestes/",
+   "operator": null,
+   "comarques": [
+    "02"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4163019,
+    "lon": 3.0595573
+   },
+   "nearest": {
+    "id": "1722720000000",
+    "nom": "Vilamaniscle",
+    "path": "/alt-emporda/vilamaniscle",
+    "distKm": 4.6
+   }
+  },
+  {
+   "osmId": 10482735,
+   "slug": "sant-serni-del-grau-santuari-del-lord",
+   "name": "Sant Serni del Grau-Santuari del Lord",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.4,
+   "kmTagged": 7,
+   "minM": 973,
+   "maxM": 1147,
+   "ascentM": 272,
+   "upM": 373,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "35"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1338138,
+    "lon": 1.5723241
+   },
+   "nearest": {
+    "id": "2519300000000",
+    "nom": "Sant Llorenç de Morunys",
+    "path": "/solsones/sant-llorenc-de-morunys",
+    "distKm": 1.7
+   }
+  },
+  {
+   "osmId": 10616997,
+   "slug": "santa-pau-ruta-dels-gorgs",
+   "name": "Santa Pau, ruta dels gorgs",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.6,
+   "kmTagged": 8.1,
+   "minM": 411,
+   "maxM": 491,
+   "ascentM": 159,
+   "upM": 106,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/ruta-dels-gorgs-ruta-3-santa-pau/",
+   "operator": null,
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1438905,
+    "lon": 2.5700996
+   },
+   "nearest": {
+    "id": "1718480000000",
+    "nom": "Santa Pau",
+    "path": "/garrotxa/santa-pau",
+    "distKm": 0.1
+   }
+  },
+  {
+   "osmId": 12795399,
+   "slug": "santuari-de-lord-pel-tossal-de-vallonga",
+   "name": "Santuari de Lord pel Tossal de Vallonga",
+   "ref": null,
+   "network": "lwn",
+   "km": 12,
+   "kmTagged": 11.8,
+   "minM": 898,
+   "maxM": 1229,
+   "ascentM": 744,
+   "upM": 656,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://lavalldelord.com/ca/ruta/ruta-santuari-de-lord-tossal-de-vall-llonga/",
+   "operator": "Turisme Vall de Lord",
+   "comarques": [
+    "35"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1360114,
+    "lon": 1.5921521
+   },
+   "nearest": {
+    "id": "2519300000000",
+    "nom": "Sant Llorenç de Morunys",
+    "path": "/solsones/sant-llorenc-de-morunys",
+    "distKm": 0.1
    }
   },
   {
@@ -22528,7 +29042,7 @@
    "minM": 134,
    "maxM": 381,
    "ascentM": null,
-   "upM": null,
+   "upM": 841,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -22647,6 +29161,38 @@
    }
   },
   {
+   "osmId": 10701976,
+   "slug": "setcases-volta-al-riu-carboner",
+   "name": "Setcases, volta al riu Carboner",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 7.7,
+   "minM": 1378,
+   "maxM": 1709,
+   "ascentM": 354,
+   "upM": 401,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2015/09/07/setcases-volta-al-riu-carboner/",
+   "operator": null,
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.3882779,
+    "lon": 2.3003971
+   },
+   "nearest": {
+    "id": "1719250000000",
+    "nom": "Setcases",
+    "path": "/ripolles/setcases",
+    "distKm": 1.4
+   }
+  },
+  {
    "osmId": 12256508,
    "slug": "solsona-sant-esteve-d-olius",
    "name": "Solsona-Sant Esteve d'Olius",
@@ -22755,7 +29301,7 @@
    "minM": 77,
    "maxM": 357,
    "ascentM": null,
-   "upM": null,
+   "upM": 496,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -22787,7 +29333,7 @@
    "minM": 579,
    "maxM": 666,
    "ascentM": null,
-   "upM": null,
+   "upM": 152,
    "roundtrip": false,
    "from": null,
    "to": null,
@@ -22876,6 +29422,38 @@
    }
   },
   {
+   "osmId": 10592818,
+   "slug": "trescant-per-la-serra-de-puig-d-estela",
+   "name": "Trescant per la Serra de Puig d'Estela",
+   "ref": null,
+   "network": "lwn",
+   "km": 12.1,
+   "kmTagged": 13.8,
+   "minM": 950,
+   "maxM": 1294,
+   "ascentM": 430,
+   "upM": 431,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/trescant-per-la-serra-de-puig-d-estela-de-vallfogona-ruta-15-ripolles/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1972905,
+    "lon": 2.304686
+   },
+   "nearest": {
+    "id": "1717070000000",
+    "nom": "Vallfogona de Ripollès",
+    "path": "/ripolles/vallfogona-de-ripolles",
+    "distKm": 0.2
+   }
+  },
+  {
    "osmId": 12867178,
    "slug": "tuc-de-tujasto",
    "name": "Tuc de Tujastó",
@@ -22941,6 +29519,38 @@
    }
   },
   {
+   "osmId": 12268486,
+   "slug": "vall-d-ora-pla-de-busa-capolatell",
+   "name": "Vall d'Ora-Pla de Busa-Capolatell",
+   "ref": null,
+   "network": "lwn",
+   "km": 18.6,
+   "kmTagged": 18.8,
+   "minM": 750,
+   "maxM": 1494,
+   "ascentM": null,
+   "upM": 1050,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://turismesolsones.com/ruta/ruta-de-la-vall-dora-al-pla-de-busa-i-el-capolatell/",
+   "operator": null,
+   "comarques": [
+    "35"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0855957,
+    "lon": 1.674826
+   },
+   "nearest": {
+    "id": "2511160000000",
+    "nom": "Guixers",
+    "path": "/solsones/guixers",
+    "distKm": 5.3
+   }
+  },
+  {
    "osmId": 10620939,
    "slug": "vallter-nuria",
    "name": "Vallter-Núria",
@@ -22970,6 +29580,38 @@
     "nom": "Setcases",
     "path": "/ripolles/setcases",
     "distKm": 6
+   }
+  },
+  {
+   "osmId": 10621151,
+   "slug": "vells-camins-de-batet",
+   "name": "Vells camins de Batet",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.1,
+   "kmTagged": 8,
+   "minM": 434,
+   "maxM": 717,
+   "ascentM": 346,
+   "upM": 366,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/pels-vells-camins-de-batet-ruta-1-olot/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1821248,
+    "lon": 2.4927879
+   },
+   "nearest": {
+    "id": "1711430000000",
+    "nom": "Olot",
+    "path": "/garrotxa/olot",
+    "distKm": 0.3
    }
   },
   {
@@ -23003,6 +29645,39 @@
     "nom": "Bellvei",
     "path": "/baix-penedes/bellvei",
     "distKm": 0.2
+   }
+  },
+  {
+   "osmId": 10580092,
+   "slug": "via-romana-del-capsacosta-des-del-pas-dels-traginets",
+   "name": "Via Romana del Capsacosta des del Pas dels Traginets",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.4,
+   "kmTagged": 8,
+   "minM": 422,
+   "maxM": 984,
+   "ascentM": 574,
+   "upM": 571,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/via-romana-del-capsacosta-des-de-sant-salvador-de-bianya-o-el-pas-dels-traginers-ruta-1-vall-dels-s/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19",
+    "31"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.2361285,
+    "lon": 2.4292075
+   },
+   "nearest": {
+    "id": "1720820000000",
+    "nom": "la Vall de Bianya",
+    "path": "/garrotxa/la-vall-de-bianya",
+    "distKm": 3.4
    }
   },
   {
@@ -23102,6 +29777,230 @@
    }
   },
   {
+   "osmId": 10673605,
+   "slug": "vidra-puig-de-les-aligues",
+   "name": "Vidrà-Puig de les Àligues",
+   "ref": null,
+   "network": "lwn",
+   "km": 12,
+   "kmTagged": 12.5,
+   "minM": 851,
+   "maxM": 1302,
+   "ascentM": 633,
+   "upM": 674,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": null,
+   "operator": null,
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1044535,
+    "lon": 2.337302
+   },
+   "nearest": {
+    "id": "1721210000000",
+    "nom": "Vidrà",
+    "path": "/osona/vidra",
+    "distKm": 3
+   }
+  },
+  {
+   "osmId": 10343763,
+   "slug": "vilanova-de-sau-rupit",
+   "name": "Vilanova de Sau-Rupit",
+   "ref": null,
+   "network": "lwn",
+   "km": 21.1,
+   "kmTagged": 21.4,
+   "minM": 412,
+   "maxM": 885,
+   "ascentM": null,
+   "upM": 824,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/ruta-13-vilanova-de-sau-rupit",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9470106,
+    "lon": 2.3830503
+   },
+   "nearest": {
+    "id": "0830360000000",
+    "nom": "Vilanova de Sau",
+    "path": "/osona/vilanova-de-sau",
+    "distKm": 0.4
+   }
+  },
+  {
+   "osmId": 10343798,
+   "slug": "vilanova-de-sau-sant-roma-de-sau",
+   "name": "Vilanova de Sau-Sant Romà de Sau",
+   "ref": null,
+   "network": "lwn",
+   "km": 9.9,
+   "kmTagged": 10,
+   "minM": 465,
+   "maxM": 609,
+   "ascentM": null,
+   "upM": 207,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/ruta-14-vilanova-de-sau-sant-roma-de-sau-vilanova-de-sau",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "24"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9470106,
+    "lon": 2.3830503
+   },
+   "nearest": {
+    "id": "0830360000000",
+    "nom": "Vilanova de Sau",
+    "path": "/osona/vilanova-de-sau",
+    "distKm": 0.4
+   }
+  },
+  {
+   "osmId": 10366678,
+   "slug": "vilasar-de-dalt-roca-d-en-toni",
+   "name": "Vilasar de Dalt-Roca d'en Toni",
+   "ref": null,
+   "network": "lwn",
+   "km": 4.4,
+   "kmTagged": 4.5,
+   "minM": 145,
+   "maxM": 422,
+   "ascentM": null,
+   "upM": 295,
+   "roundtrip": false,
+   "from": null,
+   "to": null,
+   "website": "https://itineraris-senyalitzats.diba.cat/dibaparcs/routes/view/a-la-roca-d-en-toni-des-de-vilassar-de-dalt",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "21"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.5193226,
+    "lon": 2.3538368
+   },
+   "nearest": {
+    "id": "0821400000000",
+    "nom": "Vilassar de Dalt",
+    "path": "/maresme/vilassar-de-dalt",
+    "distKm": 0.4
+   }
+  },
+  {
+   "osmId": 10582789,
+   "slug": "vilella-baixa-la-figuera-cabaces-el-vi-i-l-oli-del-bisbe",
+   "name": "Vilella Baixa-La Figuera-Cabacés. El vi i l'oli del Bisbe",
+   "ref": null,
+   "network": "lwn",
+   "km": 15.5,
+   "kmTagged": 16,
+   "minM": 194,
+   "maxM": 555,
+   "ascentM": 990,
+   "upM": 815,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.turismepriorat.org/ca/el-vi-i-l%E2%80%99oli-del-bisbe",
+   "operator": null,
+   "comarques": [
+    "29"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.218554,
+    "lon": 0.7635978
+   },
+   "nearest": {
+    "id": "4317470000000",
+    "nom": "la Vilella Baixa",
+    "path": "/priorat/la-vilella-baixa",
+    "distKm": 0.3
+   }
+  },
+  {
+   "osmId": 10646455,
+   "slug": "volca-de-la-banya-del-boc",
+   "name": "Volcà de la Banya del Boc",
+   "ref": null,
+   "network": "lwn",
+   "km": 7.5,
+   "kmTagged": 8.8,
+   "minM": 175,
+   "maxM": 396,
+   "ascentM": null,
+   "upM": 257,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.valldellemena.cat/?tool=llemena&tool_section=pagina&action=show_record&pagina_id=128&language=cat",
+   "operator": null,
+   "comarques": [
+    "20"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0222611,
+    "lon": 2.6821359
+   },
+   "nearest": {
+    "id": "1717290000000",
+    "nom": "Sant Martí de Llémena",
+    "path": "/girones/sant-marti-de-llemena",
+    "distKm": 3.3
+   }
+  },
+  {
+   "osmId": 10617229,
+   "slug": "volca-raco-i-parc-nou",
+   "name": "Volcà Racó i Parc Nou",
+   "ref": null,
+   "network": "lwn",
+   "km": 13.5,
+   "kmTagged": 13.1,
+   "minM": 430,
+   "maxM": 624,
+   "ascentM": 371,
+   "upM": 360,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.itinerannia.net/ca/itineraris/ruta-del-volca-raco-i-el-parc-nou-ruta-5-olot/",
+   "operator": "Itinerànnia",
+   "comarques": [
+    "19"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.1673591,
+    "lon": 2.4819098
+   },
+   "nearest": {
+    "id": "1711430000000",
+    "nom": "Olot",
+    "path": "/garrotxa/olot",
+    "distKm": 1.8
+   }
+  },
+  {
    "osmId": 10744868,
    "slug": "volta-a-la-cogula",
    "name": "Volta a la Cogula",
@@ -23198,6 +30097,135 @@
     "nom": "Vallfogona de Riucorb",
     "path": "/conca-de-barbera/vallfogona-de-riucorb",
     "distKm": 0.7
+   }
+  },
+  {
+   "osmId": 14572030,
+   "slug": "volta-al-panta-de-sant-ponc",
+   "name": "Volta al Pantà de Sant Ponç",
+   "ref": null,
+   "network": "lwn",
+   "km": 16.8,
+   "kmTagged": 16.4,
+   "minM": 522,
+   "maxM": 556,
+   "ascentM": 85,
+   "upM": 310,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "http://turismesolsones.com/ruta/volta-al-panta-de-sant-ponc-a-peu/",
+   "operator": null,
+   "comarques": [
+    "35"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.0036736,
+    "lon": 1.571791
+   },
+   "nearest": {
+    "id": "2515170000000",
+    "nom": "Olius",
+    "path": "/solsones/olius",
+    "distKm": 3.2
+   }
+  },
+  {
+   "osmId": 10432155,
+   "slug": "volta-al-panta-de-santa-fe",
+   "name": "Volta al Pantà de Santa Fe",
+   "ref": null,
+   "network": "lwn",
+   "km": 2.6,
+   "kmTagged": 2.6,
+   "minM": 1088,
+   "maxM": 1143,
+   "ascentM": null,
+   "upM": 72,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://view.gooltracking.com/dibaparcs/routes/view/volta-al-panta-de-santa-fe",
+   "operator": "Diputació de Barcelona",
+   "comarques": [
+    "41"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.7734435,
+    "lon": 2.4629811
+   },
+   "nearest": {
+    "id": "0808110000000",
+    "nom": "Fogars de Montclús",
+    "path": "/valles-oriental/fogars-de-montclus",
+    "distKm": 5.3
+   }
+  },
+  {
+   "osmId": 12215725,
+   "slug": "volta-pels-boscos-de-sant-joan-de-l-erm",
+   "name": "Volta pels boscos de Sant Joan de l'Erm",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.2,
+   "kmTagged": 10,
+   "minM": 1507,
+   "maxM": 1942,
+   "ascentM": 480,
+   "upM": 491,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://www.alturgell.cat/senderisme/boscos-santjoanerm",
+   "operator": "Consel Comarcal Alt Urgell",
+   "comarques": [
+    "04",
+    "26"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 42.4386174,
+    "lon": 1.2581444
+   },
+   "nearest": {
+    "id": "2508990000000",
+    "nom": "Farrera",
+    "path": "/pallars-sobira/farrera",
+    "distKm": 7.3
+   }
+  },
+  {
+   "osmId": 10677891,
+   "slug": "vulpellac-clots-de-sant-julia-peratallada",
+   "name": "Vulpellac-Clots de Sant Julià-Peratallada",
+   "ref": null,
+   "network": "lwn",
+   "km": 10.3,
+   "kmTagged": 10.5,
+   "minM": 36,
+   "maxM": 90,
+   "ascentM": 97,
+   "upM": 116,
+   "roundtrip": true,
+   "from": null,
+   "to": null,
+   "website": "https://senderismegirona.org/2016/12/15/ruta-vulpellac-a-clots-de-sant-julia-canapost-i-peratallada/",
+   "operator": null,
+   "comarques": [
+    "10"
+   ],
+   "insideShare": 1,
+   "start": {
+    "lat": 41.9584698,
+    "lon": 3.0566493
+   },
+   "nearest": {
+    "id": "1790260000000",
+    "nom": "Forallac",
+    "path": "/baix-emporda/forallac",
+    "distKm": 0.3
    }
   }
  ]

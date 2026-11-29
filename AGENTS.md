@@ -23,9 +23,10 @@ Diseño completo en [`docs/`](docs/); la tesis está en
 | `data/cache/radar/` | Teselas de radar ya descargadas. Las sirve una route handler |
 | `data/cache/cameres/` | Fotogramas de las cámaras de FGC, ya reescalados. Igual: los sirve una route handler |
 | `src/lib/mountain.ts` | Las seis estaciones de esquí: qué hay abierto, cuánta nieve y la temperatura a cota |
-| `src/lib/routes.ts` | Los 683 itinerarios señalizados. **ODbL, no CC-BY: fuera del API** |
+| `src/lib/routes.ts` | Los 901 itinerarios señalizados. **ODbL, no CC-BY: fuera del API** |
 | `data/build/barris.json` | Els barris de les ciutats grans: amb fitxa o sense, i el contorn dels que en tenen. **Se versiona** |
-| `data/build/routes.json` | Índice de los 683: nombre, código, km, cotas, comarcas. **Se versiona** |
+| `data/build/cims.json` | Los 135 cimas, de Wikidata (CC0). **Se versiona** |
+| `data/build/routes.json` | Índice de los 901: nombre, código, km, cotas, comarcas. **Se versiona** |
 | `data/build/routes/<slug>.json` | Trazado y perfil de alturas de uno. Solo lo lee su ficha |
 | `data/cache/base/` | Teselas del mapa base del ICGC, ya en WebP. Las sirve una route handler |
 | `data/cache/wind/` | El viento previsto de las doce horas siguientes, una rejilla u/v por hora en PNG. Lo mueve el mapa de `/radar` |
@@ -183,6 +184,7 @@ Dos cosas que no son evidentes y que cuestan caro descubrir:
 npm run data:all        # construye el territorio desde cero (~35 min)
 npm run data:validate   # criterios de aceptación de la fase 0
 npm run data:base       # teselas del mapa base: el país del zoom 6 al 11, y los itinerarios
+npm run data:cims        # els cims de Wikidata, amb el lloc que en fa la predicció · després de `data:routes`
 npm run data:web-geo    # comarcas y municipios simplificados en grados, para MapLibre
 npm run data:barris     # barrios de las ciudades grandes con su altitud (BCN y OSM); después, `data:build`
 npm run typecheck       # aplicación y scripts
@@ -1901,3 +1903,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   no es publica mai. Els 21 sense perfil no tenen res d'això.
   `data:routes` hi desa `points` i `zones` (quin lloc fa la predicció de cada tros): **si es
   refà el territori, s'han de refer les rutes**, o `zones` apuntarà a llocs que ja no hi són.
+
+- **Els itineraris locals i els cosits.** (29 de novembre de 2026.) Als GR i PR-C s'hi
+  afegeixen 218 de xarxa local: els SL-C de cinc quilòmetres o més, els TC de la Cerdanya i una
+  llista a mà (`LOCAL_PICKED` a `12-routes.ts`). No fan mai eix. Les grimpades no hi són a posta
+  (la cresta del Besiberri): la regla de Naismith hi donaria un temps fals. Dels 21 sense
+  perfil en queden 12: `sewLoose()` cus sense els accessos i saltant talls de fins a 300 m, i
+  Carros de Foc passa de 59,7 a 54,2 km perquè ja no compta les pujades als refugis.
+  **Després de tocar la llista, `npm run data:base`**, o els mapes nous surten amb forats; i
+  `data:cims`. **Un lot de geometria desat pot ser d'una llista anterior** i li falta algú:
+  treure un nom de la llista en feia desaparèixer un altre sense cap error; ara es demana a part.
+- **Els cims.** (29 de novembre de 2026.) 135, a `/cims/<slug>`: de Wikidata (**CC0**), amb set
+  Viquipèdies o més o triats a mà, dins de Catalunya o a la ratlla, a 450 m o més i amb
+  l'altitud comprovada contra el model d'elevació. No creen cap punt de predicció. El bloc
+  del temps és `AltitudeWeather.tsx`, el mateix dels itineraris. L'article surt de
+  `withArticle()` —«al Puigmal»— i en castellà va en minúscula («en el Puigmal»). La llista no
+  ensenya temperatures: serien les 43 comarques de predicció en una pàgina.

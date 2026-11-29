@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
+import { allCims } from '@/lib/cims';
 import { beaufort, hikingConditions, MOUNTAIN_M } from '@/lib/activities';
 import { windCardinal } from '@/lib/variables';
 import { PointsMap } from '@/components/PointsMap';
@@ -294,18 +295,33 @@ export default async function SenderismePage() {
             <span className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">
               {lang === 'es' ? (
                 <>
-                  Los GR y los PR-C, con la distancia del trazado, las cotas por donde pasan y la
+                  Los GR, los PR-C y los senderos locales, con la distancia del trazado, las cotas por donde pasan y la
                   predicción a su altura.
                 </>
               ) : (
                 <>
-                  Els GR i els PR-C, amb la distància del traçat, les cotes per on passen i la
+                  Els GR, els PR-C i els senders locals, amb la distància del traçat, les cotes per on passen i la
                   predicció a la seva altura.
                 </>
               )}
             </span>
             <span className="mt-auto pt-3 text-sm font-medium text-[var(--accent)]">
               {t('Tots els itineraris ›', 'Todas las rutas ›')}
+            </span>
+          </span>
+        </Link>
+        <Link href="/cims" className="card">
+          <span className="flex h-full flex-col">
+            <span className="card-label">
+              {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
+              <img src="/icons/w/snow.svg" width={22} height={22} alt="" />
+              {t('Cims', 'Cimas')}
+            </span>
+            <span className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <span className="tnum">{int(allCims().length)}</span> {t('cims', 'cimas')}
+            </span>
+            <span className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">
+              {t('El temps a dalt de cada cim, hora a hora: la temperatura, la cota de neu i la pluja.', 'El tiempo en lo alto de cada cima, hora a hora: la temperatura, la cota de nieve y la lluvia.')}
             </span>
           </span>
         </Link>

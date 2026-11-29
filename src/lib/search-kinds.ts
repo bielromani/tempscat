@@ -14,7 +14,7 @@ import type { Lang } from './lang.ts';
 
 export type SearchKind =
   | 'poblacio' | 'comarca' | 'estacio' | 'platja' | 'embassament'
-  | 'aforament' | 'esqui' | 'camera' | 'itinerari' | 'pagina';
+  | 'aforament' | 'esqui' | 'camera' | 'itinerari' | 'cim' | 'pagina';
 
 const KIND_LABEL: Record<Lang, Record<SearchKind, string>> = {
   ca: {
@@ -27,6 +27,7 @@ const KIND_LABEL: Record<Lang, Record<SearchKind, string>> = {
     esqui: 'Muntanya',
     camera: 'Càmera',
     itinerari: 'Itinerari',
+    cim: 'Cim',
     pagina: 'Pàgina',
   },
   es: {
@@ -39,6 +40,7 @@ const KIND_LABEL: Record<Lang, Record<SearchKind, string>> = {
     esqui: 'Montaña',
     camera: 'Cámara',
     itinerari: 'Ruta',
+    cim: 'Cima',
     pagina: 'Página',
   },
 };

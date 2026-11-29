@@ -75,7 +75,8 @@ export function sections(lang: Lang): NavGroup[] {
       title: t('Per sortir', 'Para salir'),
       links: [
         { href: '/senderisme', label: t('Muntanya', 'Montaña'), blurb: t('Vent i fred als cims, i la cota de zero graus.', 'Viento y frío en las cimas, y la cota de cero grados.'), icon: 'wind' },
-        { href: '/senderisme/rutes', label: t('Itineraris', 'Rutas'), blurb: t('Els GR i els PR-C, amb el temps a la cota per on passen.', 'Los GR y los PR-C, con el tiempo a la cota por la que pasan.'), icon: 'sunrise' },
+        { href: '/senderisme/rutes', label: t('Itineraris', 'Rutas'), blurb: t('Els GR, els PR-C i senders locals, amb el temps a la cota per on passen.', 'Los GR, los PR-C y senderos locales, con el tiempo a la cota por la que pasan.'), icon: 'sunrise' },
+        { href: '/cims', label: t('Cims', 'Cimas'), blurb: t('El temps a dalt, del Puigmal a la Mola.', 'El tiempo arriba, del Puigmal a la Mola.'), icon: 'snow' },
         { href: '/nautica', label: t('Navegar', 'Navegar'), blurb: t('Vent, onatge i període, tram a tram de costa.', 'Viento, oleaje y periodo, tramo a tramo de costa.'), icon: 'barometer' },
       ],
     },
