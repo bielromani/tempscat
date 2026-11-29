@@ -1930,3 +1930,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   (`data:routes-mini`, que `data:routes` ja crida): **si es toca la geometria, s'ha de refer**.
   Els colors són els de les marques: vermell GR, groc PR-C, verd local. El filtre és un formulari.
   El perfil de la targeta té un eix de 300 m com a mínim perquè un passeig pla es vegi pla.
+- **Els pantans i els extrems, dibuixats.** (29 de novembre de 2026.) A `/aigua`, cada pantà és
+  una secció (`ReservoirTank.tsx`) on la part blava és el percentatge **en àrea** —és de volum, no
+  d'alçada— amb la ratlla de fa trenta dies, i una fila de dipòsits tan amples com la seva
+  capacitat. A `/ranquings`, `ExtremesMap.tsx` posa cada extrem al seu lloc.

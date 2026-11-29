@@ -243,7 +243,7 @@ export function gaugeName(raw: string): string {
 export function reservoirName(raw: string, lang: Lang = 'ca'): string {
   const short = raw
     .trim()
-    .replace(/^Embassament\s+(de\s+l'|de\s+|d')/i, '')
+    .replace(/^(?:.* - .*?)?Embassament\s+(de\s+l'|de\s+|d')/i, '')
     .replace(/\s*\([^)]*\)\s*$/, '')
     .trim();
   // En castellano, con el artículo del nombre en mayúscula: «La Baells».
