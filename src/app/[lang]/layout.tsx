@@ -83,6 +83,7 @@ const SOURCES: Array<[string, string, string]> = [
   ['AEMET', 'avisos oficials en format CAP', 'avisos oficiales en formato CAP'],
   ['Agència Catalana de l’Aigua', 'embassaments, cabals i sequera', 'embalses, caudales y sequía'],
   ['CAMS Europa · XVPCA', 'qualitat de l’aire', 'calidad del aire'],
+  ['EUMETNET OPERA', 'radar europeu', 'radar europeo'],
   ['RainViewer', 'tessel·les de radar', 'teselas de radar'],
   ['Protecció Civil', 'banderes de platja, que posen els socorristes', 'banderas de playa, que ponen los socorristas'],
   ['ICGC', 'límits administratius i topònims', 'límites administrativos y topónimos'],

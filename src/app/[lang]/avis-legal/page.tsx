@@ -131,7 +131,9 @@ export default async function AvisLegal() {
               càmeres</strong>, de Ferrocarrils de la Generalitat (FGC), totes via dades obertes.
             </li>
             <li>
-              <strong>Radar</strong>, de <External href="https://www.rainviewer.com">RainViewer</External>.
+              <strong>Radar</strong>, de <External href="https://www.rainviewer.com">RainViewer</External> i
+              de la xarxa <External href="https://www.eumetnet.eu">OPERA d&apos;EUMETNET</External>, CC BY 4.0,
+              tractada per TempsCat.
             </li>
             <li>
               <strong>Límits, topònims i mapa base</strong>, de l&apos;
@@ -279,7 +281,9 @@ function AvisoLegal() {
               cámaras</strong>, de Ferrocarrils de la Generalitat (FGC), todas a través de datos abiertos.
             </li>
             <li>
-              <strong>Radar</strong>, de <External href="https://www.rainviewer.com">RainViewer</External>.
+              <strong>Radar</strong>, de <External href="https://www.rainviewer.com">RainViewer</External> y
+              de la red <External href="https://www.eumetnet.eu">OPERA de EUMETNET</External>, CC BY 4.0,
+              tratada por TempsCat.
             </li>
             <li>
               <strong>Límites, topónimos y mapa base</strong>, del{' '}

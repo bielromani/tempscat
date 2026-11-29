@@ -222,6 +222,7 @@ export function quotaShard(source: string): string {
 export const FRESHNESS_SOURCES = [
   'xema-observations',
   'radar',
+  'radar-nowcast',
   'aemet-warnings',
   'sea',
   'forecast-refresh',

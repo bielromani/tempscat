@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   MAP_BOX, MAP_MAX_BOUNDS, MAP_MAX_ZOOM, MAP_MIN_ZOOM, MAP_NATIVE_MAX_ZOOM,
   MAPLIBRE_WORKER,
@@ -17,9 +17,11 @@ import {
  * rectangle buit.
  */
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { RainLayer, loadRain } from './rain-layer';
 import { WindLayer, decodeWind, type WindData } from './wind-layer';
 import { tr, type Lang } from '@/lib/lang';
-import { placeName } from '@/lib/format';
+import { hour, placeName } from '@/lib/format';
+import { ATLAS_FRAMES, PAST_STEPS, STEP_S } from '@/lib/radar-grid';
 
 /**
  * El radar: la pluja de les dues últimes hores en un mapa que es mou, i la
@@ -86,6 +88,11 @@ export interface RadarMapFrame {
 
 interface Props {
   frames: RadarMapFrame[];
+  /**
+   * El radar europeu amb la previsió de dues hores: l'instant de l'última
+   * imatge. Sense, el mapa fa servir les tessel·les de reserva (`tiles`).
+   */
+  nowcast?: { time: number } | null;
   /** Les tessel·les de cada marc: totes al mateix zoom i les mateixes per a tots. */
   tiles: { z: number; xy: Array<{ x: number; y: number }> };
   /** On obre: Catalunya sencera, o un lloc (`?lloc=`), que va marcat. */
@@ -169,6 +176,23 @@ const LAST_MS = 1600;
 /** L'opacitat de la pluja: prou per llegir el mapa de sota. */
 const RAIN_OPACITY = 0.82;
 
+/** Els passos que avança la pluja per segon quan es reprodueix: les quatre hores en vuit segons. */
+const STEPS_PER_S = 6;
+/** Es torna a preguntar si hi ha radar nou, només amb la pàgina a la vista. */
+const REFRESH_MS = 5 * 60_000;
+
+function localIso(time: number): string {
+  return new Date(time * 1000).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T');
+}
+
+/** Els quaranta-nou instants d'una volta, amb l'hora local. */
+function nowcastFrames(time: number): RadarMapFrame[] {
+  return Array.from({ length: ATLAS_FRAMES }, (_, k) => {
+    const at = time + (k - PAST_STEPS) * STEP_S;
+    return { time: at, label: hour(localIso(at)), kind: k <= PAST_STEPS ? 'past' as const : 'nowcast' as const };
+  });
+}
+
 type MapLike = {
   getLayer(id: string): unknown;
   getSource(id: string): unknown;
@@ -181,10 +205,17 @@ type MapLike = {
 };
 
 export default function RadarMap({
-  frames, tiles, focus, wind, warnings, warningsOn, colors, degrees, observed, total, range,
+  frames: tileFrames, nowcast = null, tiles, focus, wind, warnings, warningsOn, colors, degrees, observed, total, range,
   radarLegend, temperatureLegend, windLegend, warningsLegend, fallback, lang = 'ca',
 }: Props) {
   const t = (ca: string, es: string) => tr(lang, ca, es);
+  /** L'última volta del radar europeu: la de la pàgina, i després la que arribi. */
+  const [latest, setLatest] = useState(nowcast?.time ?? null);
+  const frames = useMemo(() => (latest != null ? nowcastFrames(latest) : tileFrames), [latest, tileFrames]);
+  const rain = useRef<RainLayer | null>(null);
+  /** On és l'animació, en passos i amb decimals: es dibuixa sense passar per React. */
+  const pos = useRef(PAST_STEPS);
+  const [rainReady, setRainReady] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLike | null>(null);
   /** Els marcs que ja tenen fonts i capes creades. */
@@ -274,7 +305,9 @@ export default function RadarMap({
                 bounds: [MAP_BOX.west, MAP_BOX.south, MAP_BOX.east, MAP_BOX.north],
                 attribution:
                   '<a href="https://www.icgc.cat" target="_blank" rel="nofollow noopener noreferrer">ICGC</a>'
-                  + ' CC BY · <a href="https://www.rainviewer.com" target="_blank" rel="nofollow noopener noreferrer">RainViewer</a>'
+                  + (nowcast
+                    ? ' CC BY · <a href="https://www.eumetnet.eu" target="_blank" rel="nofollow noopener noreferrer">EUMETNET OPERA</a> CC BY 4.0'
+                    : ' CC BY · <a href="https://www.rainviewer.com" target="_blank" rel="nofollow noopener noreferrer">RainViewer</a>')
                   + ' · <a href="https://open-meteo.com" target="_blank" rel="nofollow noopener noreferrer">Open-Meteo</a>'
                   + ' CC BY 4.0 · Meteocat · AEMET',
               },
@@ -349,6 +382,11 @@ export default function RadarMap({
           const layer = new WindLayer(() => m.getZoom(), () => m.triggerRepaint());
           windLayer.current = layer;
           m.addLayer(layer as unknown as Parameters<typeof m.addLayer>[0], 'comarques-linia');
+          if (nowcast) {
+            const r = new RainLayer(() => m.triggerRepaint());
+            rain.current = r;
+            m.addLayer(r as unknown as Parameters<typeof m.addLayer>[0], 'comarques-linia');
+          }
 
           setReady(true);
         });
@@ -409,30 +447,98 @@ export default function RadarMap({
   }, [tiles]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || latest != null) return;
     if (capa !== 'radar') { paintFrames(null); return; }
     build(i);
     // I el següent, que és el que fa que arrossegar no parpellegi.
     if (i + 1 < frames.length) build(i + 1);
     paintFrames(i);
-  }, [ready, capa, i, build, paintFrames, frames.length]);
+  }, [ready, capa, i, build, paintFrames, frames.length, latest]);
 
   // En prémer «Reprodueix», es demanen tots: la primera volta ja no va a salts.
   useEffect(() => {
-    if (!ready || !playing) return;
+    if (!ready || !playing || latest != null) return;
     frames.forEach((_, n) => build(n));
-  }, [ready, playing, frames, build]);
+  }, [ready, playing, frames, build, latest]);
 
   // ── L'animació ───────────────────────────────────────────────────────────
   useEffect(() => {
-    if (!playing || capa !== 'radar' || frames.length < 2) return;
+    if (!playing || capa !== 'radar' || frames.length < 2 || latest != null) return;
     const last = i === frames.length - 1;
     const t = setTimeout(
       () => setI((n) => (n + 1) % frames.length),
       last ? LAST_MS : FRAME_MS,
     );
     return () => clearTimeout(t);
-  }, [playing, capa, i, frames.length]);
+  }, [playing, capa, i, frames.length, latest]);
+
+  // ── El radar europeu i la previsió ───────────────────────────────────────
+  useEffect(() => {
+    if (!ready || latest == null) return;
+    let dead = false;
+    loadRain(abs(`/radar/p/a-${latest}.webp`), abs(`/radar/p/m-${latest}.png`)).then((data) => {
+      if (dead) return;
+      rain.current?.setData(data);
+      setRainReady(true);
+    }).catch((err) => { if (!dead) setError(String(err instanceof Error ? err.message : err).slice(0, 160)); });
+    return () => { dead = true; };
+  }, [ready, latest]);
+
+  useEffect(() => { rain.current?.show(capa === 'radar'); }, [ready, capa]);
+
+  // Arrossegant la barra: on diu la barra, exactament.
+  useEffect(() => {
+    if (latest == null || playing) return;
+    pos.current = i;
+    rain.current?.setTime(i);
+  }, [ready, latest, i, playing]);
+
+  /*
+   * Reproduint, el dibuix avança a cada fotograma i React només s'assabenta
+   * quan canvia de pas: quaranta-nou vegades per volta i no cinc-centes.
+   */
+  useEffect(() => {
+    if (!playing || latest == null || !rainReady || capa !== 'radar') return;
+    let id = 0;
+    let before = 0;
+    let hold = 0;
+    const tick = (now: number) => {
+      const dt = before ? Math.min(0.1, (now - before) / 1000) : 0;
+      before = now;
+      if (pos.current >= ATLAS_FRAMES - 1) {
+        hold += dt * 1000;
+        if (hold >= LAST_MS) { pos.current = 0; hold = 0; }
+      } else {
+        pos.current = Math.min(ATLAS_FRAMES - 1, pos.current + dt * STEPS_PER_S);
+      }
+      rain.current?.setTime(pos.current);
+      setI(Math.floor(pos.current));
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [playing, latest, rainReady, capa]);
+
+  /*
+   * Una pàgina oberta una estona ensenyaria com a futur una pluja que ja ha
+   * passat. Es pregunta cada cinc minuts, i en tornar-hi, si n'hi ha de nova.
+   */
+  useEffect(() => {
+    if (latest == null) return;
+    let asked = Date.now();
+    const check = async () => {
+      if (document.hidden || Date.now() - asked < REFRESH_MS - 5000) return;
+      asked = Date.now();
+      try {
+        const res = await fetch(abs('/radar/p/index'));
+        const next = res.ok ? (await res.json() as { time: number }).time : null;
+        if (next && next > latest) setLatest(next);
+      } catch { /* Sense xarxa, es queda el que hi ha; l'hora hi és escrita. */ }
+    };
+    const id = setInterval(check, REFRESH_MS);
+    document.addEventListener('visibilitychange', check);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', check); };
+  }, [latest]);
 
   // ── El vent, que es baixa quan s'encén ───────────────────────────────────
   const windShown = wind?.hours[0] ?? null;
@@ -671,12 +777,12 @@ export default function RadarMap({
                 aria-label={t('Instant del radar', 'Instante del radar')}
                 aria-valuetext={`${f?.label}, ${f?.kind === 'past' ? t('observació', 'observación') : t('predicció', 'predicción')}`}
                 onChange={(e) => { setPlaying(false); setI(Number(e.target.value)); }}
-                className="rscrub w-full"
+                className={latest != null ? 'rscrub rscrub-two w-full' : 'rscrub w-full'}
               />
               <div className="mt-1 flex justify-between text-[11px] text-[var(--muted)]">
                 <span className="tnum">{frames[0].label}</span>
                 <span className="tnum">{frames[Math.max(0, lastPast)]?.label}{t(' · ara', ' · ahora')}</span>
-                {lastPast < span && <span className="tnum">{frames[frames.length - 1].label}</span>}
+                {lastPast < span && <span className="tnum">{frames[frames.length - 1].label}{t(' · previsió', ' · previsión')}</span>}
               </div>
             </>
           )}
@@ -685,10 +791,20 @@ export default function RadarMap({
               <p className="radar-big tnum" aria-live="off">{f?.label}</p>
               <p className="mt-1 text-[12.5px] text-[var(--muted)]">
                 {f?.kind === 'nowcast'
-                  ? t('predicció immediata', 'predicción inmediata')
+                  ? t(`previsió, ${((i - lastPast) * STEP_S) / 60} min després de l’última imatge`,
+                    `previsión, ${((i - lastPast) * STEP_S) / 60} min después de la última imagen`)
                   : i === lastPast ? t('l’última imatge', 'la última imagen') : t('observació', 'observación')}
               </p>
             </div>
+            {latest != null && i !== lastPast && (
+              <button
+                type="button"
+                className="radar-now-btn ml-auto"
+                onClick={() => { setPlaying(false); setI(lastPast); }}
+              >
+                {t('Ara', 'Ahora')}
+              </button>
+            )}
             {frames.length > 1 && (
               <button
                 type="button"
@@ -696,7 +812,9 @@ export default function RadarMap({
                 aria-pressed={playing}
                 onClick={() => setPlaying((p) => !p)}
               >
-                {playing ? t('Atura', 'Detener') : t('Reprodueix les 2 hores', 'Reproducir las 2 horas')}
+                {playing ? t('Atura', 'Detener')
+                  : latest != null ? t('Reprodueix', 'Reproducir')
+                    : t('Reprodueix les 2 hores', 'Reproducir las 2 horas')}
               </button>
             )}
           </div>

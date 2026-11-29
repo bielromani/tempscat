@@ -169,6 +169,7 @@ const MIME: Record<string, string> = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.json': 'application/json',
+  '.bin': 'application/octet-stream',
 };
 
 function mimeOf(rel: string): string {
