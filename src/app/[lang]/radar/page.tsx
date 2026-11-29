@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
-import { radar, windField } from '@/lib/weather';
+import { operaRadar, radar, windField } from '@/lib/weather';
 import { allComarques, comarcaPathsOn, locationByPath, municipisOfComarca } from '@/lib/territory';
 import { project } from '@/lib/mercator';
 import { municipalTemperatures, warningOverlay } from '@/lib/map';
@@ -10,9 +10,11 @@ import { TemperatureLegend } from '@/components/TemperatureMap';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
+import { VIEW, latOf, lonOf } from '@/lib/radar-grid';
+import { rainColor } from '@/lib/radar-now';
 import { MAP_BOX } from '@/lib/webmap';
 import { getLang } from '@/lib/i18n';
-import { tr } from '@/lib/lang';
+import { tr, type Lang } from '@/lib/lang';
 import { alternatesFor } from '@/lib/site';
 
 /**
@@ -72,7 +74,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-type Params = Promise<{ lloc?: string; avisos?: string }>;
+type Params = Promise<{ lloc?: string; avisos?: string; futur?: string }>;
+
+/**
+ * La previsió de dues hores, en públic o només amb `?futur=1`.
+ *
+ * Es queda amagada fins que s'hagi vist encertar amb pluja d'aquí: els
+ * resultats són a `opera/encert.json` del magatzem (`radar-nowcast.ts`).
+ */
+const NOWCAST_PUBLIC = false;
 
 /**
  * Quant pot distar l'hora del vent de l'última imatge del radar.
@@ -112,11 +122,31 @@ function referenceCities(limit = 9): Array<{ nom: string; lat: number; lon: numb
   return out;
 }
 
+/** L'escala de colors del radar, amb el que vol dir cada color. */
+function RainLegend({ lang }: { lang: Lang }) {
+  const steps = [15, 20, 25, 30, 35, 40, 45, 50, 55];
+  const words = lang === 'es' ? ['débil', 'moderada', 'fuerte', 'muy fuerte'] : ['feble', 'moderada', 'forta', 'molt forta'];
+  return (
+    <div className="max-w-sm">
+      <div className="flex h-2.5 overflow-hidden rounded-full" aria-hidden>
+        {steps.map((d) => {
+          const [r, g, b] = rainColor(d + 2);
+          return <span key={d} className="flex-1" style={{ background: `rgb(${r} ${g} ${b})` }} />;
+        })}
+      </div>
+      <p className="mt-1 flex justify-between text-[11px]">
+        {words.map((w) => <span key={w}>{w}</span>)}
+      </p>
+    </div>
+  );
+}
+
 export default async function RadarPage({ searchParams }: { searchParams: Params }) {
   const lang = await getLang();
   const t = (ca: string, es: string) => tr(lang, ca, es);
-  const [data, air, temps, warnings, params] = await Promise.all([
+  const [data, opera, air, temps, warnings, params] = await Promise.all([
     radar(),
+    operaRadar(),
     windField(),
     municipalTemperatures(),
     warningOverlay(lang),
@@ -144,6 +174,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
   }
 
   const { grid, tiles } = data;
+  const nowcast = opera && (NOWCAST_PUBLIC || params.futur === '1') ? opera : null;
 
   /*
    * Només passat i present.
@@ -158,7 +189,12 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
     time: f.time, label: hour(f.local), kind: f.kind,
   }));
   const lastPast = data.frames.map((f) => f.kind).lastIndexOf('past');
-  const frame = data.frames[Math.max(lastPast, 0)];
+  const frame = nowcast
+    ? {
+      time: nowcast.time,
+      local: new Date(nowcast.time * 1000).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T'),
+    }
+    : data.frames[Math.max(lastPast, 0)];
 
   // ── On obre ───────────────────────────────────────────────────────────────
   const place = params.lloc ? locationByPath(params.lloc) : undefined;
@@ -182,6 +218,8 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
   // ── La imatge sense JavaScript ────────────────────────────────────────────
   const [xa, ya] = project(grid, MAP_BOX.west, MAP_BOX.north);
   const [xb, yb] = project(grid, MAP_BOX.east, MAP_BOX.south);
+  const [ox, oy] = project(grid, lonOf(VIEW.x0), latOf(VIEW.y0));
+  const [ox2, oy2] = project(grid, lonOf(VIEW.x0 + VIEW.w), latOf(VIEW.y0 + VIEW.h));
   const paths = comarcaPathsOn(grid);
   const cities = referenceCities();
 
@@ -201,7 +239,12 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
           `Radar de precipitación sobre Cataluña a las ${hour(frame.local)}`)}
         className="min-h-0 w-full flex-1"
       >
-        {tiles.map((tile) => (
+        {nowcast ? (
+          <image
+            href={`/radar/p/i-${nowcast.time}.png`}
+            x={ox} y={oy} width={ox2 - ox} height={oy2 - oy} preserveAspectRatio="none"
+          />
+        ) : tiles.map((tile) => (
           <image
             key={`${tile.x}_${tile.y}`}
             href={`/radar/t/${frame.time}/${grid.z}_${tile.x}_${tile.y}.png`}
@@ -238,7 +281,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
     </div>
   );
 
-  const { ageMin, lastObserved } = data;
+  const ageMin = nowcast ? nowcast.ageMin : frame.time === data.lastObserved?.time ? data.ageMin : null;
 
   return (
     <article data-wide>
@@ -253,14 +296,14 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
           <>
             Imagen del radar del {dateLong(frame.local, lang)}, a{' '}
             <strong className="tnum">{hourSpoken(frame.local, lang)}</strong>
-            {ageMin != null && frame.time === lastObserved?.time && <>, {ago(ageMin, lang)}</>}.
+            {ageMin != null && <>, {ago(ageMin, lang)}</>}.
             {' '}Puede mover el mapa y ampliarlo para ver dónde cae.
           </>
         ) : (
           <>
             Imatge del radar de {dateLong(frame.local)}, a{' '}
             <strong className="tnum">{hourSpoken(frame.local)}</strong>
-            {ageMin != null && frame.time === lastObserved?.time && <>, {ago(ageMin)}</>}.
+            {ageMin != null && <>, {ago(ageMin)}</>}.
             {' '}Podeu moure el mapa i ampliar-lo per veure on cau.
           </>
         )}
@@ -269,6 +312,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
       <RadarMap
         lang={lang}
         frames={frames}
+        nowcast={nowcast ? { time: nowcast.time } : null}
         tiles={{ z: grid.z, xy: tiles }}
         focus={focus}
         warnings={warnings}
@@ -291,7 +335,15 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
         observed={temps.observed}
         total={temps.total}
         range={temps.min != null && temps.max != null ? { min: temps.min, max: temps.max } : null}
-        radarLegend={lang === 'es' ? (
+        radarLegend={nowcast ? (
+          <div key="radar">
+            <RainLegend lang={lang} />
+            <p className="mt-2">
+              {t('Radar europeu OPERA, una imatge cada cinc minuts. Les dues hores següents són una previsió: l’última pluja, avançada segons com s’ha anat movent. És fiable la primera hora i orientativa després, i no pot veure les tempestes que encara no han nascut.',
+                'Radar europeo OPERA, una imagen cada cinco minutos. Las dos horas siguientes son una previsión: la última lluvia, avanzada según se ha ido moviendo. Es fiable durante la primera hora y orientativa después, y no puede ver las tormentas que todavía no han nacido.')}
+            </p>
+          </div>
+        ) : lang === 'es' ? (
           <p key="radar">
             Radar de {data.source}, una imagen cada diez minutos. Un píxel del radar
             son unos 460 metros: al acercarse, el mapa de debajo gana detalle y la

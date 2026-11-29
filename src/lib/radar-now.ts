@@ -110,6 +110,23 @@ export function pixelDbz(r: number, g: number, b: number, a: number): number {
   return best;
 }
 
+/**
+ * El color d'una intensitat, com a RGBA de 0 a 255: el mateix esquema amb què
+ * es pinten les tessel·les, i opac a partir de `RAIN_DBZ`. Per sota s'esvaeix
+ * en cinc dBZ, perquè la vora d'un ruixat no sigui un tall.
+ */
+export function rainColor(dbz: number): [number, number, number, number] {
+  const fade = RAIN_DBZ - 5;
+  if (dbz <= fade) return [PALETTE[0][1], PALETTE[0][2], PALETTE[0][3], 0];
+  if (dbz <= RAIN_DBZ) {
+    return [PALETTE[0][1], PALETTE[0][2], PALETTE[0][3], Math.round((255 * (dbz - fade)) / (RAIN_DBZ - fade))];
+  }
+  let k = 0;
+  while (k < PALETTE.length - 1 && PALETTE[k + 1][0] <= dbz) k++;
+  const [, r, g, b] = PALETTE[k];
+  return [r, g, b, 255];
+}
+
 /** Marshall-Palmer, `Z = 200·R^1,6`: la intensitat que correspon a un dBZ, en mm/h. */
 export function dbzToMmH(dbz: number): number {
   return (10 ** (dbz / 10) / 200) ** (1 / 1.6);

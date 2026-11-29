@@ -294,6 +294,17 @@ button:focus-visible,
 }
 .rplay-btn[aria-pressed='true']::before { content: '‖'; }
 
+.radar-now-btn {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.radar-now-btn:hover { border-color: var(--accent); color: var(--ink); }
+
 /* L'interruptor dels avisos: una fila sencera, amb el color del més greu. */
 .radar-toggle {
   display: flex;
@@ -433,6 +444,14 @@ button:focus-visible,
 }
 
 .rscrub:focus-visible { outline: none; }
+
+/* Amb previsió, la segona meitat de la barra és futur i es veu diferent. */
+.rscrub-two::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--line) 50%, color-mix(in oklab, var(--accent) 45%, transparent) 50%);
+}
+.rscrub-two::-moz-range-track {
+  background: linear-gradient(90deg, var(--line) 50%, color-mix(in oklab, var(--accent) 45%, transparent) 50%);
+}
 
 .rscrub:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rscrub:focus-visible::-moz-range-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -31,6 +31,7 @@ import type { RainWarning } from './narrative';
 import type { MeasuredRain } from './recent-rain';
 import { WARNING_ZONES_SHARD, type WarningZones } from './warning-zones';
 import { DAILY_BIAS_SHARD, biasCorrectionAt, correctSeries, type DailyBias } from './daily-bias';
+import { OPERA_INDEX, OPERA_MAX_AGE_MIN, type OperaIndex } from './radar-grid';
 import { RADAR_NOW_MAX_AGE_MIN, RADAR_NOW_SHARD, radarVerdict, type RadarNow } from './radar-now';
 import {
   MODEL_ONLY_WEIGHT, NOW_MAX_AGE_MIN, NOW_SHARD, type NowTemperature,
@@ -940,6 +941,17 @@ export async function radar(): Promise<(RadarData & {
     lastObserved,
     ageMin: lastObserved ? Math.round((Date.now() - lastObserved.time * 1000) / 60_000) : null,
   };
+}
+
+/**
+ * El radar europeu amb la previsió de dues hores, o null si no n'hi ha o és
+ * vell: llavors el mapa fa servir el de reserva, que és un altre camí sencer.
+ */
+export async function operaRadar(): Promise<{ time: number; ageMin: number } | null> {
+  const snap = await snapshot<OperaIndex>(OPERA_INDEX).catch(() => null);
+  if (!snap?.data?.time) return null;
+  const ageMin = Math.round((Date.now() - snap.data.time * 1000) / 60_000);
+  return ageMin <= OPERA_MAX_AGE_MIN ? { time: snap.data.time, ageMin } : null;
 }
 
 /**

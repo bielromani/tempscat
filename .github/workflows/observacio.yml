@@ -53,3 +53,7 @@ jobs:
         # El radar no ha de tombar l'observació: són dues fonts independents i
         # la del Meteocat és la que sosté les 4.293 fitxes.
         if: always()
+      # El radar europeu i la previsió de dues hores. També a part: si OPERA no
+      # respon, el mapa es queda amb el radar de reserva.
+      - run: npm run worker:nowcast
+        if: always()

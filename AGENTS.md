@@ -101,6 +101,9 @@ quién hiciera la cuenta. Fuera de ese caso, duplica antes que romper uno de los
 | `src/lib/warning-when.ts` | Quan val un avís, en una línia: la targeta i la notificació ho diuen igual |
 | `src/lib/air-correction.ts` | El NO₂ de CAMS corregit al punt amb les estacions de la XVPCA del voltant |
 | `src/lib/radar-now.ts` | Si el radar d'ara contradiu el cel que el model posa a l'hora en curs |
+| `src/lib/nowcast.ts` | El moviment de la pluja al radar i la previsió de dues hores |
+| `src/lib/radar-grid.ts` | La graella del radar, l'atles i com es codifica cada byte |
+| `src/lib/clutter.ts` | Quins ecos del radar no són pluja: parcs eòlics i altres punts fixos |
 | `src/lib/daily-bias.ts` | La màxima i la mínima previstes, corregides amb l'error del model a les estacions |
 
 ## Dónde viven los datos vivos
@@ -191,6 +194,7 @@ Workers:
 ```bash
 npm run worker:xema       # observació, cada 10 min
 npm run worker:radar      # radar RainViewer, cada 10 min
+npm run worker:nowcast    # el radar europeu (OPERA) i la previsió de dues hores · darrere de worker:radar
 npm run worker:warnings   # avisos AEMET, cada 15 min · necessita .env.local
 npm run worker:air        # qualitat de l'aire i pol·len, cada 12 h
 npm run worker:forecast   # predicció · accepta --tiers=A,B,C, --fill i --stations-only
@@ -1838,3 +1842,26 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   dels errors d'HTTP passen per `safeUrl()` (`scripts/lib/http.ts`), perquè Google i OpenWeather
   volen la clau a l'adreça. **Apple (WeatherKit) i Tomorrow.io no hi són**: les seves condicions
   prohibeixen desar-ne les dades o fer-ne comparatives, també en privat.
+
+- **La previsió del radar: es mou el radar, no es pinta el model.** (29 de novembre de 2026.)
+  L'intent de setembre, retirat, pintava el model hora a hora i no s'assemblava al radar. Ara
+  `worker:nowcast` agafa la composició europea d'OPERA —1 km, cada 5 minuts, CC BY 4.0, sense
+  clau, uns 5 minuts de retard, amb els radars espanyols i francesos—, mesura cap on es mou la
+  pluja (`src/lib/nowcast.ts`) i avança l'última imatge dues hores. Coses que no són evidents:
+  **el magatzem principal d'OPERA no té les composicions**; són al que anomenen «de reserva».
+  **Al navegador hi viatja la dada i no un dibuix**: un atles amb les 49 imatges en gris i els
+  moviments; el color, la mostra bicúbica i el moviment entre imatges els fa el shader
+  (`rain-layer.ts`). Una petició en comptes de quaranta-nou, i el pas del passat al futur no es
+  nota. **El detall del moviment caduca** (`RELAX`): mantenint-lo, a dues hores les taques
+  s'estiren en fils. **Hi ha parcs eòlics** que surten com un nucli de 60 dBZ clavat a lloc, i
+  els treu `src/lib/clutter.ts`, que només mira taques petites i soles: la primera versió no
+  mirava el voltant i es menjava la vora de la pluja feble.
+  Mesurat a 20 zones plujoses d'Europa, els dies 27 i 28: índex d'encert (CSI, 15 dBZ, 5 km de
+  tolerància) **0,94 a 30 minuts, 0,85 a una hora, 0,71 a dues**, contra 0,86, 0,75 i 0,60 de
+  no moure res. A Catalunya no s'ha pogut mesurar perquè no hi plovia: el worker **es puntua
+  sol** a cada volta amb pluja —refà la previsió de fa dues hores i la compara amb el que ha
+  vingut— i ho acumula a `opera/encert.json`. Mentre `NOWCAST_PUBLIC` sigui fals, només es veu a
+  `/radar?futur=1`. Quan es publiqui, amb OPERA de més de 30 minuts el mapa torna sol al radar
+  de RainViewer, i els textos de la pàgina que diuen «dues últimes hores» s'han de canviar.
+  El cel d'ara (`radar-now.ts`) segueix sortint de RainViewer: OPERA dona el màxim de la
+  columna, i els llindars no són els mateixos.
