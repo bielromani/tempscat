@@ -11,6 +11,7 @@ import { contingency, extrapolate, motion, sampleAt, type Field } from '../src/l
 import {
   ATLAS_FRAMES, CALC, FUTURE_STEPS, PAST_STEPS, VIEW, encodeDbz, encodeMotion, latOf, lonOf, MOTION_PX, MOTION_SCALE, pxOf, pyOf,
 } from '../src/lib/radar-grid.ts';
+import { nearestRain, seriesOf, solidRain, verdictOf } from '../src/lib/rain-soon.ts';
 import { RAIN_DBZ, rainColor } from '../src/lib/radar-now.ts';
 import { keyOf, laea } from './lib/opera.ts';
 
@@ -108,6 +109,31 @@ check(rainColor(0)[3] === 0 && rainColor(RAIN_DBZ - 5)[3] === 0, 'el soroll no e
 check(rainColor(RAIN_DBZ).join() === '136,221,238,255', 'el primer color opac és el de sempre');
 check(rainColor(40).join() === '255,170,0,255', 'el taronja, a 40 dBZ');
 check(rainColor(85)[3] === 255, "i per dalt no s'acaba");
+
+console.log('\nEl que es diu a la fitxa');
+const series = (s: string, level = 1) => [...s].map((c) => c + (c === '0' ? 0 : level)).join('');
+const say = (s: string, level?: number) => {
+  const v = verdictOf(series(s.padEnd(25, '0'), level));
+  return v ? `${v.kind}/${v.start}/${v.end ?? '-'}/${v.level}` : 'res';
+};
+check(say('') === 'res', 'sense pluja no es diu res');
+check(say('000300') === 'res', 'un sol pas fregant no és pluja');
+check(say('9999') === 'now/0/4/1', "plou, i es veu quan s'atura");
+check(say('9999000088') === 'now/0/-/1', 'si torna a ploure, no es diu cap final');
+check(say('0004789999', 3) === 'sure/3/10/3', '«plourà» comença per la vora i porta la intensitat');
+check(say('00044') === 'maybe/3/5/1', "amb la meitat del cercle, «és possible»");
+check(say('0'.repeat(13) + '999999') === 'maybe/13/-/1', "més enllà d'una hora no es diu mai «plourà»");
+const wetBlock = (x0: number): Field => {
+  const f = { w: 100, h: 100, d: new Float32Array(10_000) };
+  for (let y = 45; y < 56; y++) for (let x = x0; x < x0 + 10; x++) f.d[y * 100 + x] = 30;
+  return f;
+};
+const to = nearestRain(solidRain(wetBlock(70)), 100, 100, 50, 50, 1);
+check(to?.km === 20 && to.deg === 90, "la pluja a la dreta és a l'est, a vint quilòmetres");
+check(nearestRain(solidRain(wetBlock(85)), 100, 100, 50, 50, 1) === null, 'a més de trenta no es diu');
+check(nearestRain(solidRain(dot(10, 10)), 30, 30, 12, 10, 1) === null, 'un píxel sol no és pluja a prop');
+check(seriesOf([wetBlock(45), wetBlock(45)], 50, 50) === 'a2a2', 'la sèrie: tot el cercle i moderada');
+check(seriesOf([dry, dry], 50, 50) === null, 'un punt sec no es publica');
 
 if (bad) { console.error(`\n${bad} errors`); process.exit(1); }
 console.log('\nTot bé.');

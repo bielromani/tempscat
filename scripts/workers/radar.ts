@@ -40,6 +40,7 @@ import {
 } from '../lib/store.ts';
 import { CATALUNYA_BBOX, project, tileGrid, type TileGrid } from '../../src/lib/mercator.ts';
 import { HERE_KM, NEAR_KM, RADAR_NOW_SHARD, pixelDbz, type RadarNow } from '../../src/lib/radar-now.ts';
+import { nearestRain, solidRain } from '../../src/lib/rain-soon.ts';
 import { build } from '../lib/paths.ts';
 
 const API = 'https://api.rainviewer.com/public/weather-maps.json';
@@ -175,17 +176,21 @@ async function radarNowOf(frames: number[], grid: TileGrid, tiles: Array<{ x: nu
     return best;
   };
 
+  const solid = solidRain({ w: grid.width, h: grid.height, d: mosaics[mosaics.length - 1] });
+  const around: NonNullable<RadarNow['around']> = {};
   const out: RadarNow['points'] = {};
   for (const p of points) {
     const [cx, cy] = project(grid, p.lon, p.lat);
     // Quilòmetres per píxel a aquesta latitud.
     const kmPx = (40075 * Math.cos((p.lat * Math.PI) / 180)) / (2 ** Z * TILE);
+    const closest = nearestRain(solid, grid.width, grid.height, cx, cy, kmPx);
+    if (closest) around[p.id] = [closest.km, closest.deg];
     const near = Math.max(...mosaics.map((m) => maxWithin(m, cx, cy, NEAR_KM / kmPx)));
     if (!near) continue;
     const here = maxWithin(mosaics[mosaics.length - 1], cx, cy, HERE_KM / kmPx);
     out[p.id] = [near, here];
   }
-  return { at: new Date(frames[frames.length - 1] * 1000).toISOString(), frames: frames.length, points: out };
+  return { at: new Date(frames[frames.length - 1] * 1000).toISOString(), frames: frames.length, points: out, around };
 }
 
 async function main() {

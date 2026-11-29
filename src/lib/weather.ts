@@ -31,7 +31,8 @@ import type { RainWarning } from './narrative';
 import type { MeasuredRain } from './recent-rain';
 import { WARNING_ZONES_SHARD, type WarningZones } from './warning-zones';
 import { DAILY_BIAS_SHARD, biasCorrectionAt, correctSeries, type DailyBias } from './daily-bias';
-import { OPERA_INDEX, OPERA_MAX_AGE_MIN, type OperaIndex } from './radar-grid';
+import { NOWCAST_PUBLIC, OPERA_INDEX, OPERA_MAX_AGE_MIN, STEP_S, type OperaIndex } from './radar-grid';
+import { OPERA_POINTS, verdictOf, type OperaPoints, type SoonVerdict } from './rain-soon';
 import { RADAR_NOW_MAX_AGE_MIN, RADAR_NOW_SHARD, radarVerdict, type RadarNow } from './radar-now';
 import {
   MODEL_ONLY_WEIGHT, NOW_MAX_AGE_MIN, NOW_SHARD, type NowTemperature,
@@ -952,6 +953,93 @@ export async function operaRadar(): Promise<{ time: number; ageMin: number } | n
   if (!snap?.data?.time) return null;
   const ageMin = Math.round((Date.now() - snap.data.time * 1000) / 60_000);
   return ageMin <= OPERA_MAX_AGE_MIN ? { time: snap.data.time, ageMin } : null;
+}
+
+/** El radar d'una fitxa. Vegeu `RainNearby.tsx`. */
+export interface RainNearby {
+  grid: TileGrid;
+  tiles: Array<{ x: number; y: number }>;
+  /** L'instant del marc de tessel·les, que és l'adreça de les imatges. */
+  frameTime: number;
+  /** El del radar europeu, quan és el que s'ensenya. */
+  operaTime: number | null;
+  /** L'hora de la imatge, local. */
+  at: string;
+  near: { km: number; deg: number } | null;
+  soon: (Pick<SoonVerdict, 'kind' | 'level'> & { startAt: string; inMin: number; endAt: string | null }) | null;
+  /** La primera de les tres hores següents en què la predicció posa pluja. */
+  modelAt: string | null;
+  preview: boolean;
+}
+
+/** Els mil·límetres d'una hora a partir dels quals la predicció «posa pluja». */
+const MODEL_RAIN_MM = 0.2;
+const MODEL_HOURS = 3;
+
+/**
+ * El que el radar té a dir d'un lloc, o null si no hi té res a dir: ni plou a
+ * prop ni s'espera pluja en tres hores.
+ *
+ * Tot surt de la mateixa font que la imatge: o el radar europeu, quan la
+ * previsió és pública o es demana amb `?futur=1`, o el de reserva. Barrejats,
+ * la frase diria «pluja a 8 km» damunt d'un mapa que no en té.
+ */
+export async function rainNearby(
+  loc: Location, forecast: LocationForecast | null, preview: boolean,
+): Promise<RainNearby | null> {
+  if (!loc.forecastPointId) return null;
+  const wantOpera = NOWCAST_PUBLIC || preview;
+  const [tiles, now, opera] = await Promise.all([
+    radar(),
+    snapshot<RadarNow>(RADAR_NOW_SHARD),
+    wantOpera ? snapshot<OperaPoints>(OPERA_POINTS).catch(() => null) : null,
+  ]);
+  if (!tiles?.lastObserved) return null;
+
+  const nowS = Date.now() / 1000;
+  const local = (s: number) => new Date(s * 1000).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T');
+  const nowIso = localNowHour();
+  const i = forecast?.hourly.findIndex((h) => h.time.slice(0, 13) === nowIso) ?? -1;
+  const modelAt = i < 0 ? null
+    : forecast!.hourly.slice(i + 1, i + 1 + MODEL_HOURS).find((h) => (h.precipitation ?? 0) >= MODEL_RAIN_MM)?.time ?? null;
+  const common = { grid: tiles.grid, tiles: tiles.tiles, frameTime: tiles.lastObserved.time, modelAt };
+
+  const o = opera?.data;
+  if (o && (nowS - o.time) / 60 <= OPERA_MAX_AGE_MIN) {
+    const [series, km, deg] = o.points[loc.forecastPointId] ?? [null, null, null];
+    const v = series ? verdictOf(series) : null;
+    const near = km != null && deg != null ? { km, deg } : null;
+    if (!v && !near && !modelAt) return null;
+    const startS = v ? o.time + v.start * STEP_S : 0;
+    // Un final que ja ha passat mentre arribava la imatge no és cap final.
+    const endS = v?.end != null ? o.time + v.end * STEP_S : 0;
+    return {
+      ...common,
+      operaTime: o.time,
+      at: local(o.time),
+      near,
+      soon: v && {
+        kind: v.kind,
+        level: v.level,
+        startAt: local(startS),
+        inMin: Math.max(0, Math.round((startS - nowS) / 300) * 5),
+        endAt: endS > nowS + 120 ? local(endS) : null,
+      },
+      preview,
+    };
+  }
+
+  if (!now || (Date.now() - Date.parse(now.data.at)) / 60_000 > RADAR_NOW_MAX_AGE_MIN) return null;
+  const a = now.data.around?.[loc.forecastPointId];
+  if (!a && !modelAt) return null;
+  return {
+    ...common,
+    operaTime: null,
+    at: local(tiles.lastObserved.time),
+    near: a ? { km: a[0], deg: a[1] } : null,
+    soon: null,
+    preview: false,
+  };
 }
 
 /**

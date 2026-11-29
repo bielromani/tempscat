@@ -51,7 +51,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function EntitatPage({ params }: { params: Params }) {
+export default async function EntitatPage({ params, searchParams }: {
+  params: Params; searchParams: Promise<{ futur?: string }>;
+}) {
   const { comarca, municipi, entitat } = await params;
   const loc = locationByPath(`/${comarca}/${municipi}/${entitat}`);
   if (!loc) notFound();
@@ -63,7 +65,7 @@ export default async function EntitatPage({ params }: { params: Params }) {
   const municipiLoc = locationByPath(`/${comarca}/${municipi}`) ?? null;
   const siblings = entitatsOfMunicipi(loc.municipiCodi!).filter((s) => s.id !== loc.id);
 
-  const data = await fichaData(loc, lang);
+  const data = await fichaData(loc, lang, (await searchParams).futur === '1');
 
   return (
     <>

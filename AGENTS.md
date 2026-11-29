@@ -1865,3 +1865,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   de RainViewer, i els textos de la pàgina que diuen «dues últimes hores» s'han de canviar.
   El cel d'ara (`radar-now.ts`) segueix sortint de RainViewer: OPERA dona el màxim de la
   columna, i els llindars no són els mateixos.
+
+- **Plou d'aquí a uns minuts: el radar a la fitxa.** (29 de novembre de 2026.) Quan hi ha pluja a
+  menys de 30 km o la predicció en posa en les tres hores següents, la fitxa porta una targeta
+  (`RainNearby.tsx`): la frase, un mapa de 130 km centrat al poble i l'enllaç a `/radar?lloc=`,
+  que hi obre ampliat. La resta de dies no hi és, i si la pluja només la diu la predicció no hi
+  ha mapa, que sortiria buit. Mapa, frase i distància surten **del mateix radar**: el públic és
+  RainViewer (`around` de `radar-ara`); amb `NOWCAST_PUBLIC` (a `radar-grid.ts`) o `?futur=1`, el
+  d'OPERA (`opera/punts`), que hi afegeix «hi plourà d'aquí a uns 20 minuts».
+  Les frases (`src/lib/rain-soon.ts`) miren la part d'un cercle que creix amb l'antelació.
+  Calibrat amb 20 episodis d'Europa: «plourà», fins a 30 minuts, 94 % (81 % amb l'hora a ±15
+  min); de 30 a 60, 81 % i 51 %; «és possible», 75, 63 i 51 % a 30, 60 i 120 minuts. Per això
+  l'hora només es diu fins a trenta minuts, i «plourà», fins a una hora. El worker les puntua
+  punt per punt a `opera/encert.json` (`phrases`, `caught`). **Abans de fer pública la previsió**
+  cal que el titular i aquesta targeta no es contradiguin: el cel d'ara surt de RainViewer.
+  El contorn s'arrodoneix a una graella i es clava a la vora de la finestra: sense això, la
+  targeta pesava 34 kB en gzip; ara, uns 10.

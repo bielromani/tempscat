@@ -14,6 +14,7 @@ import { rainConditionsOf } from '@/lib/conditions';
 import { AirQuality } from './AirQuality';
 import { ComarcaCompare } from './ComarcaCompare';
 import { Headline } from './Headline';
+import { RainNearby } from './RainNearby';
 import { WaterBlock } from './WaterBlock';
 import { MeasuredAir } from './MeasuredAir';
 import { SeaBlock } from './SeaBlock';
@@ -29,7 +30,7 @@ import {
 } from '@/lib/format';
 import { localClockHour, localNowHour, localToday } from '@/lib/weather';
 import type {
-  AirQuality as AirQualityData, Astronomy, CurrentConditions, LocationForecast,
+  AirQuality as AirQualityData, Astronomy, CurrentConditions, LocationForecast, RainNearby as RainNearbyData,
   StationHistory, WarningGroup,
 } from '@/lib/weather';
 import type { ComarcaComparison } from '@/lib/comparison';
@@ -147,6 +148,8 @@ interface Props {
    * distància» a un poble, hi passa o no hi passa.
    */
   routes: Route[];
+  /** El radar, quan plou a prop o s'espera pluja. */
+  rainNearby?: RainNearbyData | null;
   /** L'idioma de la pàgina. Els blocs fills el reben per props. */
   lang?: Lang;
 }
@@ -194,7 +197,7 @@ function biasNow(c: { tMax: number; tMin: number }, lang: Lang): string {
 export function LocationView({
   loc, comarca, breadcrumbs, current, forecast, warnings, astro, history,
   siblings, siblingsLabel, neighbours, neighboursLabel, description,
-  air, comparison, narrative, water, airStation, sea, cameras, resort, routes, lang = 'ca',
+  air, comparison, narrative, water, airStation, sea, cameras, resort, routes, rainNearby, lang = 'ca',
 }: Props) {
   const t = (ca: string, es: string) => tr(lang, ca, es);
   /*
@@ -267,6 +270,8 @@ export function LocationView({
         <div className="ficha-col">
           {narrative && <Headline narrative={narrative} lang={lang} />}
 
+          {rainNearby && <RainNearby data={rainNearby} loc={loc} lang={lang} />}
+
           {forecast && forecast.hourly.length > 0 && (
             <section className="card" aria-labelledby="h-hores">
               <CardLabel id="h-hores" icon="clear-day">{t('Pròximes 24 hores', 'Próximas 24 horas')}</CardLabel>
@@ -279,7 +284,7 @@ export function LocationView({
                 lang={lang}
               />
               {/* El radar obre centrat aquí, amb el lloc marcat: d'on ve la pluja i cap on va. */}
-              {loc.lat != null && loc.lon != null && (
+              {!rainNearby && loc.lat != null && loc.lon != null && (
                 <p className="card-foot">
                   <Link href={`/radar?lloc=${loc.path}`}>
                     {t('El radar al voltant', 'El radar alrededor')} {deName(loc.nom, lang)} ›

@@ -101,6 +101,13 @@ export function encodeMotion(v: number): number {
   return Math.max(0, Math.min(255, Math.round(v * MOTION_SCALE) + 128));
 }
 
+/**
+ * La previsió de dues hores, en públic o només amb `?futur=1`, al radar i a les
+ * fitxes. Es queda amagada fins que s'hagi vist encertar amb pluja d'aquí: els
+ * resultats són a `opera/encert.json` del magatzem (`radar-nowcast.ts`).
+ */
+export const NOWCAST_PUBLIC = false;
+
 export const OPERA_DIR = 'opera';
 export const OPERA_INDEX = `${OPERA_DIR}/index`;
 export const OPERA_SCORES = `${OPERA_DIR}/encert`;
@@ -123,5 +130,11 @@ export interface OperaScores {
   /** L'última base puntuada, perquè cap no compti dues vegades. */
   lastBase: number;
   /** Per dia UTC. Només bases amb pluja al país. */
-  days: Record<string, { bases: number; nowcast: Tally; still: Tally }>;
+  days: Record<string, {
+    bases: number; nowcast: Tally; still: Tally;
+    /** Cada frase de la fitxa: cops que s'hauria dit, cops que ha plogut, i cops que a l'hora (±15 min). */
+    phrases?: Tally;
+    /** Punts que s'han mullat sense ploure-hi d'entrada, i quants s'havien anunciat. */
+    caught?: [number, number];
+  }>;
 }
