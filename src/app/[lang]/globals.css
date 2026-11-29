@@ -1391,6 +1391,58 @@ a.card, .card-link {
 a.card:hover, .card-link:hover { background: oklch(100% 0 0 / 0.11); border-color: var(--line); }
 
 /*
+ * Els itineraris, amb els colors de les marques que es troben pel camí: vermell
+ * els GR, groc els PR i verd els senders locals.
+ */
+.gr { --net: oklch(70% 0.17 25); }
+.pr { --net: oklch(86% 0.15 95); }
+.sl { --net: oklch(76% 0.14 150); }
+
+.route-grid { display: grid; gap: 12px; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@media (min-width: 640px) { .route-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; } }
+.route-grid a {
+  display: flex; flex-direction: column; height: 100%;
+  padding-bottom: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-soft);
+  background: oklch(100% 0 0 / 0.06);
+  color: var(--ink);
+  text-decoration: none;
+}
+.route-grid a:hover { background: oklch(100% 0 0 / 0.11); }
+.route-grid svg { display: block; width: 100%; height: 62px; background: oklch(100% 0 0 / 0.03); border-bottom: 2px solid var(--net); }
+.route-grid svg path { fill: var(--net); fill-opacity: 0.55; }
+.route-grid b { margin: 10px 14px 0; font-size: 15px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.route-grid small { margin: 4px 14px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+
+.route-spark svg { display: block; width: 100%; height: 34px; margin-top: 6px; }
+.route-spark path { fill: var(--net); fill-opacity: 0.5; }
+
+.routes-map { display: block; width: 100%; height: auto; border-radius: 16px; background: oklch(22% 0.04 255); }
+.routes-map > path { fill: oklch(27% 0.035 255); stroke: oklch(100% 0 0 / 0.12); vector-effect: non-scaling-stroke; }
+.routes-map > path.in { fill: oklch(35% 0.04 250); stroke: oklch(100% 0 0 / 0.2); }
+.routes-map a path, .routes-map a use { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.routes-map a path { stroke: var(--net); stroke-width: 1.7px; }
+.routes-map a use { stroke: transparent; stroke-width: 12px; pointer-events: stroke; }
+.routes-map a:hover path, .routes-map a:focus-visible path { stroke: #fff; stroke-width: 4px; }
+.routes-map .num circle { fill: var(--accent); stroke: #10233f; vector-effect: non-scaling-stroke; }
+.routes-map .num text { text-anchor: middle; font-weight: 700; fill: #0b1220; pointer-events: none; }
+.routes-map .num { pointer-events: none; }
+
+.route-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); }
+.route-legend li::before { content: ''; display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: middle; border-radius: 2px; background: var(--net); }
+
+.zones-map { display: block; width: 100%; height: auto; }
+.zones-map a path { fill: oklch(34% 0.04 250); stroke: oklch(100% 0 0 / 0.1); transition: fill 120ms; }
+.zones-map a:nth-child(even) path { fill: oklch(38% 0.05 235); }
+.zones-map a:hover path, .zones-map a:focus-visible path { fill: oklch(50% 0.09 240); }
+.zones-map .lines { pointer-events: none; }
+.zones-map .lines path { fill: none; stroke: var(--net); stroke-width: 1.8; stroke-opacity: 0.85; stroke-linejoin: round; }
+.zones-map .names { pointer-events: none; }
+.zones-map text { text-anchor: middle; font-size: 46px; font-weight: 700; fill: #fff; paint-order: stroke; stroke: oklch(22% 0.05 255); stroke-width: 9px; }
+
+/*
  * El mapa dels cims. Els punts són enllaços d'HTML damunt de l'SVG: així el nom
  * es pot posar per sobre de tots els altres amb un `z-index`, que un SVG no té.
  */

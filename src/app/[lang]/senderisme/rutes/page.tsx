@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
-import { allAxes, allRoutes, refApart, type Route } from '@/lib/routes';
+import { allAxes, allRoutes, type Route } from '@/lib/routes';
 import { allComarques } from '@/lib/territory';
 import { comarcaName, deName, int, num, placeName } from '@/lib/format';
 import { fold, match } from '@/lib/search-match';
-import { AMBITS, anchorSlug, groupByZone, zoneLabel } from '@/lib/zones';
+import { routeZones } from '@/lib/routes-mini';
+import { zoneLabel } from '@/lib/zones';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
-import { mapOutline } from '@/lib/map';
-import { PointsMap } from '@/components/PointsMap';
+import { RouteCards } from '@/components/RouteCards';
+import { ZonesMap } from '@/components/ZonesMap';
 import { External } from '@/components/External';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
@@ -34,23 +35,11 @@ import { alternatesFor } from '@/lib/site';
  * El **desnivell acumulat** només surt quan OSM el porta. Amb un model de 57 m
  * el número sortiria curt i ningú no ho veuria.
  *
- * ## La llista pesa el que pesa cada fila, 683 vegades
+ * ## Aquí el mapa i el cercador; les targetes, a cada zona
  *
- * Era una taula amb quatre columnes i una classe llarga a cada cel·la: 1,2 MB
- * d'HTML i 49 pantalles a l'escriptori. Ara són files en tres columnes dins de
- * dues targetes —gran i petit recorregut, que és el que la fila deia a cada
- * línia— i **les files no porten cap classe**: l'estil el posa la llista als
- * seus fills (`ROWS`), un cop. Cada caràcter d'una fila surt dues vegades
- * —a l'HTML i a la càrrega RSC— i 683 vegades cada una.
- *
- * ## Per zones i amb cercador
- *
- * Fins al 10 d'octubre de 2026 eren dues targetes —gran i petit recorregut—
- * amb un filtre de comarca plegat. Ara, com a `/mar`: un cercador que torna
- * aquí amb `?q=` i les files agrupades pels vuit àmbits del Pla territorial,
- * segons la comarca on comença cada itinerari. Llegir `searchParams` fa la
- * pàgina dinàmica; no costa res de més, perquè tot surt de `routes.json`, que
- * viatja amb el desplegament.
+ * Les 901 files eren 890 kB d'HTML en una sola pàgina. Des del 29 de novembre de
+ * 2026, aquí hi ha el mapa amb tots els camins, les zones i els més coneguts, i
+ * cada zona té la seva pàgina, amb el perfil de cada itinerari dibuixat.
  */
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -66,35 +55,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/*
- * L'estil de les files, escrit un cop a la llista i no 683 vegades a cada fila.
- *
- * El nom va en `<b>`, la línia de sota en `<small>` i la distància en el
- * `<span>` de la dreta. No es fan servir `.row-title` ni `.row-sub` perquè
- * tallen el text amb punts suspensius, i en tres columnes estretes es
- * menjaven la meitat dels noms i les comarques; aquí el nom baixa de línia.
- */
-const ROWS = [
-  'rows rows-cols',
-  '[&_a]:min-w-0',
-  '[&_b]:block [&_b]:text-[15px] [&_b]:font-[550] [&_b]:leading-snug',
-  '[&_small]:mt-0.5 [&_small]:block [&_small]:text-[12.5px] [&_small]:font-normal [&_small]:leading-snug',
-  '[&_small]:text-[var(--muted)]',
-  '[&>li>span]:shrink-0 [&>li>span]:self-start [&>li>span]:text-right [&>li>span]:text-[15px]',
-  '[&>li>span]:font-semibold [&>li>span]:tabular-nums',
-].join(' ');
-
-/** Tres columnes on hi caben: la llista és llarga i els noms, no gaire. */
-const COLS = { gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 19rem), 1fr))' };
-
-const slug = anchorSlug;
-
-/**
- * Un cercle per comarca i no un punt per itinerari: 683 punts eren uns cent
- * quilobytes de SVG, escrits dues vegades —HTML i càrrega RSC— per dir el
- * mateix que diuen 43 cercles.
- */
-const DOT_FILL = 'oklch(80% 0.13 150)';
+/** Els que tothom coneix, per entrar-hi sense saber cap codi. */
+const KNOWN = [
+  'cf-carros-de-foc', 'cavalls-del-vent', 'cami-de-ronda', 'congost-de-mont-rebei',
+  'pr-c-123-volta-al-pedraforca', 'mm-matagalls-montserrat', 'sl-c-50-a-la-mola-des-de-can-robert', 'els-7-llacs-de-colomers',
+  'pr-c-208-santa-fe-turo-de-l-home-les-agudes', '1-fageda-d-en-jorda-volca-de-santa-margarida-volca-del-croscat',
+  'gr-107-cami-dels-bons-homes-catalunya', 'porta-del-cel',
+];
 
 /** Quantes files ensenya el cercador abans de demanar que s'afini. */
 const MAX_HITS = 60;
@@ -117,13 +84,9 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
   const local = routes.filter((r) => r.network === 'lwn');
   const stages = axes.reduce((n, a) => n + a.legs.length, 0);
 
-  // La zona és la de la comarca on comença, que és la primera de la llista.
   const byName = (a: Route, b: Route) => a.name.localeCompare(b.name, lang);
-  const zones = groupByZone(
-    AMBITS,
-    [...routes].sort(byName),
-    (r) => (r.comarques[0] ? comarques.get(r.comarques[0]) : undefined),
-  );
+  const zones = routeZones();
+  const known = KNOWN.map((k) => routes.find((r) => r.slug === k)).filter((r) => r != null);
 
   // El cercador: pel nom, pel codi, pels pobles d'inici i final i per les comarques.
   const q = (params.q ?? '').trim().slice(0, 60);
@@ -152,46 +115,11 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
     ...routes.map((r) => r.name.replace(STAGE, '')),
   ])].sort((x, y) => x.localeCompare(y, lang));
 
-  const outline = mapOutline();
-  const starts = new Map<string, number>();
-  for (const r of routes) if (r.comarques[0]) starts.set(r.comarques[0], (starts.get(r.comarques[0]) ?? 0) + 1);
-  const perComarca = allComarques()
-    .map((c) => ({ c, n: starts.get(c.codi) ?? 0 }))
-    .filter(({ n }) => n > 0);
-
   const trail = [
     { nom: t('Catalunya', 'Cataluña'), path: '/' },
     { nom: t('Muntanya', 'Montaña'), path: '/senderisme' },
     { nom: t('Itineraris', 'Rutas'), path: '/senderisme/rutes' },
   ];
-
-  const places = (r: Route) => {
-    const names = r.comarques
-      .map((c) => { const n = comarques.get(c); return n ? comarcaName(n, lang) : null; })
-      .filter(Boolean);
-    return names.slice(0, 3).join(', ')
-      + (names.length > 3 ? t(` i ${names.length - 3} més`, ` y ${names.length - 3} más`) : '');
-  };
-
-  const row = (r: Route) => (
-    <li key={r.slug}>
-      <Link href={`/senderisme/rutes/${r.slug}`}>
-        <b>{r.name}</b>
-        <small>
-          {[
-            refApart(r),
-            r.roundtrip && 'circular',
-            r.minM != null && r.maxM != null && `${int(r.minM)}–${int(r.maxM)} m`,
-            places(r),
-          ].filter(Boolean).join(' · ')}
-        </small>
-      </Link>
-      <span>
-        {num(r.km, 1)} km
-        {r.ascentM != null && <small>+{int(r.ascentM)} m</small>}
-      </span>
-    </li>
-  );
 
   return (
     <article>
@@ -204,24 +132,19 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
         title={t('Itineraris senyalitzats', 'Rutas señalizadas')}
         lead={lang === 'es' ? (
           <>
-            Los GR, los PR-C y los senderos locales más conocidos de Cataluña, cada uno con la <strong>predicción a su
+            {int(routes.length)} rutas: los GR, los PR-C y los senderos locales más conocidos, cada una con la <strong>predicción a su
             altura</strong>: es la que decide si arriba habrá nieve o lluvia.
           </>
         ) : (
           <>
-            Els GR, els PR-C i els senders locals més coneguts de Catalunya, cadascun amb la <strong>predicció a la seva
+            {int(routes.length)} itineraris: els GR, els PR-C i els senders locals més coneguts, cadascun amb la <strong>predicció a la seva
             altura</strong>: és la que decideix si a dalt hi haurà neu o pluja.
           </>
         )}
         stats={[
-          { label: t('Itineraris', 'Rutas'), value: int(routes.length) },
           { label: t('Gran recorregut', 'Gran recorrido'), value: int(long.length) },
           { label: t('Petit recorregut', 'Pequeño recorrido'), value: int(short.length) },
           { label: t('Senders locals', 'Senderos locales'), value: int(local.length) },
-          axes.length > 0 && {
-            label: t('Eixos', 'Ejes'), value: int(axes.length),
-            sub: t(`${int(stages)} etapes, en ordre`, `${int(stages)} etapas, en orden`),
-          },
         ]}
         note={lang === 'es' ? (
           <>
@@ -235,32 +158,13 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
           </>
         )}
         aside={(
-          <PointsMap
-            scale={2}
-            outline={outline.features}
-            projection={outline.projection}
-            width={outline.width}
-            height={outline.height}
-            values={false}
-            ariaLabel={t(
-              `Mapa de Catalunya amb l'inici dels ${routes.length} itineraris`,
-              `Mapa de Cataluña con el inicio de las ${routes.length} rutas`,
-            )}
-            points={perComarca.map(({ c, n }) => ({
-              key: c.codi,
-              lat: c.lat,
-              lon: c.lon,
-              r: 2 + Math.sqrt(n) * 1.3,
-              fill: DOT_FILL,
-              tip: lang === 'es'
-                ? `${comarcaName(c.nom, lang)}: ${n} ${n === 1 ? 'ruta empieza aquí' : 'rutas empiezan aquí'}`
-                : `${comarcaName(c.nom)}: ${n} ${n === 1 ? 'itinerari hi comença' : 'itineraris hi comencen'}`,
-            }))}
-            footer={t(
-              "Cada cercle, els itineraris que comencen a la comarca: com més gran, més n'hi ha.",
-              'Cada círculo, las rutas que empiezan en la comarca: cuanto más grande, más hay.',
-            )}
-          />
+          <section className="card" aria-labelledby="h-mapa">
+            <h2 id="h-mapa" className="card-label">{t('Premeu una zona', 'Pulse una zona')}</h2>
+            <ZonesMap lang={lang} />
+            <ul className="route-legend">
+              <li className="gr">GR</li><li className="pr">PR-C</li><li className="sl">{t('Sender local', 'Sendero local')}</li>
+            </ul>
+          </section>
         )}
       />
 
@@ -299,10 +203,8 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
                 : `Cap itinerari no es diu «${q}» ni passa per una comarca que es digui així`}
           </p>
           {hits.length > 0 && (
-            <div className="card">
-              <ul className={ROWS} style={COLS}>
-                {hits.slice(0, MAX_HITS).map(row)}
-              </ul>
+            <div>
+              <RouteCards routes={hits.slice(0, MAX_HITS)} />
               {hits.length > MAX_HITS && (
                 <p className="source">
                   {lang === 'es' ? (
@@ -324,8 +226,33 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
         </section>
       )}
 
+      <Section id="zones" title={t('Per zones', 'Por zonas')}>
+        <ul className="card-grid cols-4">
+          {zones.map((z) => {
+            const top = Math.max(...z.routes.map((r) => r.maxM ?? 0));
+            return (
+              <li key={z.slug}>
+                <Link href={`/senderisme/rutes/zona/${z.slug}`} className="card h-full">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="text-[17px] font-semibold leading-snug">{zoneLabel(z.name, lang)}</span>
+                    <span className="tnum shrink-0 text-lg font-semibold">{int(z.routes.length)}</span>
+                  </span>
+                  <span className="mt-1 block text-[13px] leading-snug text-[var(--muted)]">
+                    {t(`Fins a ${int(top)} m`, `Hasta ${int(top)} m`)} · {int(z.routes.reduce((n, r) => n + r.km, 0))} km
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
+      <Section id="coneguts" title={t('Alguns dels més coneguts', 'Algunas de las más conocidas')}>
+        <RouteCards routes={known} />
+      </Section>
+
       {/*
-        Els eixos, abans de la llista de 683.
+        Els eixos, abans de la cerca.
 
         Un GR llarg a OSM són moltes relacions amb el mateix codi —el GR 92 en
         són 33— i a la llista de sota surten com trenta-tres files seguides que
@@ -370,46 +297,9 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
         </Section>
       )}
 
-      {/* Les zones, per saltar-hi. Són àncores: no cal cap script. */}
-      <nav aria-label={t('Zones', 'Zonas')} className="mb-2 mt-8">
-        <ul className="chips">
-          {zones.map(([name, list]) => (
-            <li key={name}><a href={`#zona-${slug(name)}`}>{zoneLabel(name, lang)} <span>{list.length}</span></a></li>
-          ))}
-        </ul>
-      </nav>
-
-      {/*
-        Els itineraris, zona per zona, segons la comarca on comencen. Dins de
-        cada zona, per ordre alfabètic: el gran i el petit recorregut ja els
-        diu el codi de la fila.
-      */}
-      {zones.map(([name, list]) => {
-        const gr = list.filter((r) => r.network === 'nwn').length;
-        return (
-          <section key={name} id={`zona-${slug(name)}`} className="section scroll-mt-4" aria-labelledby={`h-${slug(name)}`}>
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4">
-              <h2 id={`h-${slug(name)}`} className="card-title">{zoneLabel(name, lang)}</h2>
-              <p className="text-[13px] text-[var(--muted)] tnum">
-                {int(list.length)} {lang === 'es'
-                  ? (list.length === 1 ? 'ruta' : 'rutas')
-                  : (list.length === 1 ? 'itinerari' : 'itineraris')}
-                {gr > 0 && <> · {int(gr)} {t('de gran recorregut', 'de gran recorrido')}</>}
-              </p>
-            </div>
-            <div className="card">
-              <ul className={ROWS} style={COLS}>
-                {list.map(row)}
-              </ul>
-            </div>
-          </section>
-        );
-      })}
-
       {lang === 'es' ? (
         <p className="source mt-6">
-          A la derecha de cada fila, la distancia del trazado y, cuando OpenStreetMap lo indica, el
-          desnivel acumulado. Trazados de{' '}
+          Trazados de{' '}
           <External href="https://www.openstreetmap.org/copyright" className="text-[var(--ink-2)]">
             {source} y sus colaboradores
           </External>
@@ -418,8 +308,7 @@ export default async function RutesPage({ searchParams }: { searchParams: Params
         </p>
       ) : (
         <p className="source mt-6">
-          A la dreta de cada fila, la distància del traçat i, quan OpenStreetMap el porta, el
-          desnivell acumulat. Traçats de{' '}
+          Traçats de{' '}
           <External href="https://www.openstreetmap.org/copyright" className="text-[var(--ink-2)]">
             {source} i els seus col·laboradors
           </External>

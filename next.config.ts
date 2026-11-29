@@ -70,6 +70,7 @@ const LIVE_PAGES = [
   '/senderisme/rutes/:slug',
   '/cims/:slug',
   '/senderisme/rutes/eix/:ref',
+  '/senderisme/rutes/zona/:zona', // el filtre la fa dinàmica
   '/cameres',
   '/cameres/:slug',
   '/estacions',

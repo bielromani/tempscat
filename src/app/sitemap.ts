@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { allPublishedPaths, buildSummary, operativeStations } from '@/lib/territory';
 import { cameraSlugs } from '@/lib/cameras';
 import { allCims } from '@/lib/cims';
+import { routeZones } from '@/lib/routes-mini';
 import { allAxes, routeSlugs } from '@/lib/routes';
 import { headers } from 'next/headers';
 import { ES_PUBLIC, IS_PRODUCTION, absolute } from '@/lib/site';
@@ -153,6 +154,7 @@ export default async function sitemap(
      * igual.
      */
     return [
+      ...routeZones().map((z) => ({ ...at(`/senderisme/rutes/zona/${z.slug}`), lastModified, priority: 0.6 })),
       ...allAxes().map((a) => ({
         ...at(`/senderisme/rutes/eix/${a.slug}`),
         lastModified,

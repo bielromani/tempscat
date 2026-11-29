@@ -1924,3 +1924,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   la temperatura a cada alçada, la isozero i la cota de neu, amb el mateix càlcul que la targeta
   d'ara; `CimMap` és el topogràfic, amb la finestra de `cimBox()` de `mercator.ts`, que també fa
   servir `data:base`. El mapa de `/cims` són enllaços d'HTML damunt de l'SVG, sense script.
+- **Els itineraris, dibuixats i per zones.** (29 de novembre de 2026.) `/senderisme/rutes` té el
+  mapa amb tots els camins i vuit zones; cada zona, `/senderisme/rutes/zona/<slug>`, el seu mapa
+  clicable i una targeta per itinerari amb el perfil. El dibuix surt de `routes-mini.json`
+  (`data:routes-mini`, que `data:routes` ja crida): **si es toca la geometria, s'ha de refer**.
+  Els colors són els de les marques: vermell GR, groc PR-C, verd local. El filtre és un formulari.
+  El perfil de la targeta té un eix de 300 m com a mínim perquè un passeig pla es vegi pla.

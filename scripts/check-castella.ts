@@ -70,6 +70,9 @@ const PAGES = [
   '/aire',
   '/senderisme',
   '/senderisme/rutes',
+  '/senderisme/rutes?q=mola',
+  '/senderisme/rutes/eix/gr-92',
+  '/senderisme/rutes/zona/alt-pirineu-i-aran',
   '/cims',
   '/cims/puigmal',
   '/cims/la-mola',
@@ -92,7 +95,7 @@ const PAGES = [
 const DETAIL_FROM: Array<[string, RegExp]> = [
   ['/estacions', /href="(\/estacions\/[A-Z0-9]{2})"/],
   ['/cameres', /href="(\/cameres\/[a-z0-9-]+)"/],
-  ['/senderisme/rutes', /href="(\/senderisme\/rutes\/[a-z0-9-]+)"/],
+  ['/senderisme/rutes', /href="(\/senderisme\/rutes\/(?!zona|eix)[a-z0-9-]+)"/],
 ];
 
 /**
@@ -140,6 +143,7 @@ const ALLOW: Array<[RegExp, string]> = [
   [/Servei Meteorològic de Catalunya/g, 'nombre propio del Meteocat'],
   [/Agència Catalana de l['’]Aigua/g, 'nombre propio de la ACA'],
   [/Protecció Civil/g, 'nombre propio'],
+  [/Cases d['’]Al(c)?anar/g, 'topónimo, con la errata de OpenStreetMap'],
   [/coll d['’]Estenalles/g, 'topónimo, dentro de un nombre de ruta ya corregido'],
   [/Ferrocarrils de la Generalitat de Catalunya/g, 'nombre propio de FGC'],
   [/Generalitat de Catalunya/g, 'nombre propio'],
