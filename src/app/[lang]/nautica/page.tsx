@@ -3,10 +3,11 @@ import Link from '@/components/Link';
 import { beaufort, nauticalConditions, periodMeaning, type SeaStretch } from '@/lib/activities';
 import { douglas, FLAG_SHOW_HOURS, flagStyle } from '@/lib/sea';
 import { windCardinal } from '@/lib/variables';
-import { PointsMap } from '@/components/PointsMap';
+import { CoastMap } from '@/components/CoastMap';
+import { SeaSpark } from '@/components/SeaSpark';
 import { mapOutline } from '@/lib/map';
-import { waveColor } from '@/lib/scales';
-import { ago, dayTiny, fromDirection, int, num, placeName, theHour } from '@/lib/format';
+import { gustColor, waveColor } from '@/lib/scales';
+import { ago, fromDirection, int, num } from '@/lib/format';
 import { buildTrams, slug, tramName, tramPhrase, type Tram } from '@/lib/coast';
 import { activeWarnings } from '@/lib/weather';
 import { getLang } from '@/lib/i18n';
@@ -93,6 +94,7 @@ export default async function NauticaPage() {
   const sstMin = ssts.length ? Math.min(...ssts) : null;
   const sstMax = ssts.length ? Math.max(...ssts) : null;
 
+  const waveTop = Math.max(1, ...stretches.flatMap((s) => s.hours.map((h) => h.wave ?? 0)));
   const geo = mapOutline();
   const mapped = stretches.filter((s) => s.waveHeight != null);
 
@@ -224,45 +226,29 @@ export default async function NauticaPage() {
             <p className="card-label">
               {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
               <img src="/icons/w/tide-high.svg" width={22} height={22} alt="" />
-              {t("L'onada, tram a tram", 'La ola, tramo a tramo')}
+              {t("L'onada i el vent, ara", 'La ola y el viento, ahora')}
             </p>
-            <PointsMap
-              scale={2}
+            <CoastMap
+              mode="wave"
               outline={geo.features}
               projection={geo.projection}
               width={geo.width}
               height={geo.height}
-              labels
-              maxHeight={520}
-              ariaLabel={t(
-                `Mapa de la costa amb l'alçada de l'onada als ${mapped.length} trams`,
-                `Mapa de la costa con la altura de la ola en los ${mapped.length} tramos`,
-              )}
+              lang={lang}
               points={mapped.map((s) => ({
-                key: s.near,
+                id: s.near,
                 lat: s.lat,
                 lon: s.lon,
-                fill: waveColor(s.waveHeight as number),
-                ink: (s.waveHeight as number) >= 1.5 ? 'oklch(100% 0 0)' : 'oklch(20% 0.02 250)',
-                value: num(s.waveHeight, 1),
-                label: placeName(tramOf(s)?.towns[0] ?? s.near, lang),
-                tip: lang === 'es'
-                  ? `${tramName(tramOf(s)?.towns ?? [s.near], lang)}: ${num(s.waveHeight, 1)} m de ola${
-                    s.wind?.gustKmh != null ? ` · racha ${Math.round(s.wind.gustKmh)} km/h` : ''}`
-                  : `${tramName(tramOf(s)?.towns ?? [s.near])}: ${num(s.waveHeight, 1)} m d'onada${
-                    s.wind?.gustKmh != null ? ` · ratxa ${Math.round(s.wind.gustKmh)} km/h` : ''}`,
+                near: tramName(tramOf(s)?.towns ?? [s.near], lang),
+                sst: s.sst,
+                wave: s.waveHeight,
+                flag: null,
+                href: `#${tramOf(s)?.id ?? ''}`,
+                waveDir: s.waveDirection,
+                wind: s.wind?.direction != null && (s.wind.gustKmh ?? s.wind.kmh) != null && (s.wind.gustKmh ?? s.wind.kmh ?? 0) > 0
+                  ? { direction: s.wind.direction, gust: (s.wind.gustKmh ?? s.wind.kmh) as number }
+                  : null,
               }))}
-              footer={lang === 'es' ? (
-                <>
-                  La altura de la ola en metros, de la mar en calma a la gruesa. Son los
-                  puntos del modelo, no boyas: describen el mar abierto, no una cala resguardada.
-                </>
-              ) : (
-                <>
-                  L&apos;alçada de l&apos;onada en metres, del mar pla al gruixut. Són els
-                  punts del model, no boies: descriuen el mar obert, no una cala arrecerada.
-                </>
-              )}
             />
             <p className="card-foot"><Link href="/mar">{t("Platges i temperatura de l'aigua ›", 'Playas y temperatura del agua ›')}</Link></p>
           </section>
@@ -309,7 +295,7 @@ export default async function NauticaPage() {
               </p>
             </div>
             <ul className="card-grid">
-              {list.map((x) => <SailCard key={x.id} tram={x} lang={lang} />)}
+              {list.map((x) => <SailCard key={x.id} tram={x} waveTop={waveTop} lang={lang} />)}
             </ul>
           </section>
         );
@@ -366,8 +352,8 @@ export default async function NauticaPage() {
               ) : (
                 <>
                   Les banderes són per al bany i es refereixen a la vora. No descriuen
-                  l&apos;estat del mar a una milla de la costa, que és el que recull la
-                  taula de dalt.
+                  l&apos;estat del mar a una milla de la costa, que és el que recullen les
+                  targetes de dalt.
                 </>
               )}
             </p>
@@ -431,7 +417,7 @@ export default async function NauticaPage() {
  * Un tram de costa per a qui surt a navegar: vent, onada i període junts, la
  * màxima de les pròximes 24 hores i els dies següents.
  */
-function SailCard({ tram, lang }: { tram: Tram; lang: Lang }) {
+function SailCard({ tram, waveTop, lang }: { tram: Tram; waveTop: number; lang: Lang }) {
   const t = (ca: string, es: string) => tr(lang, ca, es);
   const s = tram.stretch;
   const w = s.wind;
@@ -444,7 +430,7 @@ function SailCard({ tram, lang }: { tram: Tram; lang: Lang }) {
         <div>
           <dt>{t('Vent', 'Viento')}</dt>
           <dd>
-            {w?.kmh != null ? <>{w.kmh} km/h</> : '—'}
+            {w?.kmh != null ? <><WindArrow deg={w.direction} gust={w.gustKmh ?? w.kmh} />{w.kmh} km/h</> : '—'}
             {w?.kmh != null && (
               <small>
                 {w.gustKmh != null ? `${t('ratxa', 'racha')} ${w.gustKmh} · ` : ''}F{beaufort(w.gustKmh ?? w.kmh).force}
@@ -476,29 +462,11 @@ function SailCard({ tram, lang }: { tram: Tram; lang: Lang }) {
         </div>
       </dl>
 
-      {s.days.length > 1 && (
-        <div>
-          <p className="tram-days-label">
-            {t('Els pròxims dies · onada més alta', 'Los próximos días · ola más alta')}
-            {s.peak && (lang === 'es'
-              ? <> (hoy, {num(s.peak.height, 1)} m a {theHour(Number(s.peak.time.slice(11, 13)), true, lang)})</>
-              : <> (avui, {num(s.peak.height, 1)} m a {theHour(Number(s.peak.time.slice(11, 13)))})</>)}
-          </p>
-          <ol className="tram-days" aria-label={t('Els pròxims dies', 'Los próximos días')}>
-            {s.days.map((d, i) => (
-              <li key={d.date}>
-                <span>{i === 0 ? t('avui', 'hoy') : dayTiny(`${d.date}T12:00`, lang)}</span>
-                <span className="tnum">{d.waveMax != null ? `${num(d.waveMax, 1)} m` : '—'}</span>
-                <span className="text-[var(--muted)]">{d.waveMax != null ? douglas(d.waveMax, lang) : ''}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
+      <SeaSpark s={s} top={waveTop} lang={lang} />
 
       <p className="tram-src">
         {s.sst != null && <>{t('aigua a', 'agua a')} {num(s.sst, 1)} °C</>}
-        {s.sst != null && w?.kmh != null && ' · '}
+        {s.sst != null && ' · '}
         {w?.kmh != null
           ? <>{t('vent mesurat a', 'viento medido en')} {w.station}, a {w.distKm} km</>
           : w
@@ -506,5 +474,15 @@ function SailCard({ tram, lang }: { tram: Tram; lang: Lang }) {
             : t('cap estació a menys de 25 km', 'ninguna estación a menos de 25 km')}
       </p>
     </li>
+  );
+}
+
+/** Una fletxa cap on va el vent, amb el color de la ratxa. */
+function WindArrow({ deg, gust }: { deg: number | null; gust: number }) {
+  if (deg == null || gust <= 0) return null;
+  return (
+    <svg viewBox="-12 -12 24 24" width="18" height="18" aria-hidden="true" className="mr-1 inline-block align-[-3px]">
+      <path d="M0 -9V9M0 -9L-5 -3M0 -9L5 -3" transform={`rotate(${Math.round(deg + 180)})`} fill="none" stroke={gustColor(gust)} strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
   );
 }

@@ -1,19 +1,20 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
-import { allCims } from '@/lib/cims';
+import { allCims, cimBySlug, siluetaOf } from '@/lib/cims';
+import { CimSilhouette } from '@/components/CimSilhouette';
+import { RidgeMap } from '@/components/RidgeMap';
+import { ZonesMap } from '@/components/ZonesMap';
 import { beaufort, hikingConditions, MOUNTAIN_M } from '@/lib/activities';
 import { windCardinal } from '@/lib/variables';
-import { PointsMap } from '@/components/PointsMap';
-import { mapOutline } from '@/lib/map';
 import { gustColor, temperatureColor, temperatureInk } from '@/lib/scales';
 import { MOUNTAIN_OTHER, MOUNTAIN_ZONES, anchorSlug, groupByZone, zoneLabel } from '@/lib/zones';
-import { ago, capFirst, fromDirection, int, num, stationShort } from '@/lib/format';
+import { ago, capFirst, fromDirection, int, num, placeName, stationShort } from '@/lib/format';
 import { allRoutes } from '@/lib/routes';
 import { sourceText } from '@/lib/sea';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
-import { PageHero } from '@/components/PageHero';
+import { PageHero, Section } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
 import { alternatesFor } from '@/lib/site';
 
@@ -52,6 +53,9 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: alternatesFor('/senderisme'),
   };
 }
+
+/** Els cims de la targeta: de cada banda del Pirineu, i dels que tothom coneix. */
+const FAMOUS = ['pica-d-estats', 'puigmal', 'pedraforca', 'matagalls', 'montardo', 'montsent-de-pallars'];
 
 /** A partir d'aquí costa caminar dret en una carena: força 8 de Beaufort. */
 const HARD_KMH = 61;
@@ -92,8 +96,6 @@ export default async function SenderismePage() {
 
   const zones = groupByZone(ZONES, [...stations].sort((a, b) => b.altitud - a.altitud), (s) => s.comarcaNom, OTHER);
 
-  const geo = mapOutline();
-  const gusty = stations.filter((s) => s.gustKmh != null);
   const bf = worst?.gustKmh != null ? beaufort(worst.gustKmh, lang) : null;
 
   const trail = [
@@ -159,63 +161,19 @@ export default async function SenderismePage() {
             </>
           )
         )}
-        aside={gusty.length > 0 && (
-          /*
-            Les estacions de muntanya, amb la ratxa de cada una.
-
-            El que un excursionista decideix amb aquesta pàgina és **on** no anar
-            avui, i una llista de noms de cims no ho diu si no te'ls saps: si el
-            vent és a l'Aran o al Cadí és la resposta. El número de dins és la
-            ratxa, no la temperatura: a dos mil metres el que fa girar cua és el
-            vent. Els noms només quan n'hi ha pocs.
-          */
-          <section className="card" aria-label={t('Ratxa de vent a les estacions de muntanya', 'Racha de viento en las estaciones de montaña')}>
-            <p className="card-label">
-              {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
-              <img src="/icons/w/wind.svg" width={22} height={22} alt="" />
-              {t('Ratxa ara, en km/h', 'Racha ahora, en km/h')}
-            </p>
-            <PointsMap
-              scale={1.7}
-              outline={geo.features}
-              projection={geo.projection}
-              width={geo.width}
-              height={geo.height}
-              values
-              labels={gusty.length <= 10}
-              maxHeight={440}
-              ariaLabel={t(
-                `Mapa amb la ratxa de vent a ${gusty.length} estacions de muntanya`,
-                `Mapa con la racha de viento en ${gusty.length} estaciones de montaña`,
-              )}
-              points={gusty.map((s) => ({
-                key: s.codi,
-                lat: s.lat,
-                lon: s.lon,
-                fill: gustColor(s.gustKmh as number),
-                ink: gustInk(s.gustKmh as number),
-                value: String(Math.round(s.gustKmh as number)),
-                label: stationShort(s.nom),
-                tip: `${s.nom}: ${t('ratxa de', 'racha de')} ${Math.round(s.gustKmh as number)} km/h${
-                  s.temperature != null ? ` · ${num(s.temperature, 1)} °C` : ''}`,
-              }))}
-              footer={lang === 'es' ? (
-                <>
-                  Racha máxima en las estaciones por encima de los {int(MOUNTAIN_M)} m. A
-                  partir de <strong className="font-medium text-[var(--ink-2)]">{HARD_KMH} km/h</strong>{' '}
-                  cuesta caminar erguido en una cresta, y el color cambia.
-                </>
-              ) : (
-                <>
-                  Ratxa màxima a les estacions per damunt dels {int(MOUNTAIN_M)} m. A
-                  partir de <strong className="font-medium text-[var(--ink-2)]">{HARD_KMH} km/h</strong>{' '}
-                  costa caminar dret en una carena, i el color hi gira.
-                </>
-              )}
-            />
-          </section>
-        )}
       />
+
+      {stations.length > 0 && (
+        <Section id="perfil" title={t('El Pirineu, ara mateix', 'El Pirineo, ahora mismo')}>
+          <div className="card">
+            <RidgeMap stations={stations} freezing={fz?.metres ?? null} lang={lang} />
+            <p className="source">
+              {t("El perfil del país d'oest a est, vist des del sud, i cada estació a la seva altitud: la temperatura i la ratxa mesurades. En blau gel, el que és sota zero.",
+                'El perfil del país de oeste a este, visto desde el sur, y cada estación a su altitud: la temperatura y la racha medidas. En azul hielo, lo que está bajo cero.')}
+            </p>
+          </div>
+        </Section>
+      )}
 
       {/*
         La isoterma, destacada, i al costat els itineraris.
@@ -224,7 +182,7 @@ export default async function SenderismePage() {
         està la muntanya sovint hi entra per decidir on va, i la llista dels
         senyalitzats és la resposta a aquella pregunta.
       */}
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="section grid gap-3">
         {fz && (
           <section className="card" aria-labelledby="h-isoterma">
             <h2 id="h-isoterma" className="card-label">
@@ -281,50 +239,39 @@ export default async function SenderismePage() {
           </section>
         )}
 
-        {/* `a.card` porta `display: block`, i per això la columna va a dins. */}
-        <Link href="/senderisme/rutes" className="card">
-          <span className="flex h-full flex-col">
-            <span className="card-label">
-              {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
-              <img src="/icons/w/partly-cloudy-day.svg" width={22} height={22} alt="" />
-              {t('Itineraris', 'Rutas')}
-            </span>
-            <span className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              <span className="tnum">{int(routeCount)}</span> {t('senyalitzats', 'señalizadas')}
-            </span>
-            <span className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">
-              {lang === 'es' ? (
-                <>
-                  Los GR, los PR-C y los senderos locales, con la distancia del trazado, las cotas por donde pasan y la
-                  predicción a su altura.
-                </>
-              ) : (
-                <>
-                  Els GR, els PR-C i els senders locals, amb la distància del traçat, les cotes per on passen i la
-                  predicció a la seva altura.
-                </>
-              )}
-            </span>
-            <span className="mt-auto pt-3 text-sm font-medium text-[var(--accent)]">
-              {t('Tots els itineraris ›', 'Todas las rutas ›')}
-            </span>
-          </span>
-        </Link>
-        <Link href="/cims" className="card">
-          <span className="flex h-full flex-col">
-            <span className="card-label">
-              {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
-              <img src="/icons/w/snow.svg" width={22} height={22} alt="" />
-              {t('Cims', 'Cimas')}
-            </span>
-            <span className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              <span className="tnum">{int(allCims().length)}</span> {t('cims', 'cimas')}
-            </span>
-            <span className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">
-              {t('El temps a dalt de cada cim, hora a hora: la temperatura, la cota de neu i la pluja.', 'El tiempo en lo alto de cada cima, hora a hora: la temperatura, la cota de nieve y la lluvia.')}
-            </span>
-          </span>
-        </Link>
+      </div>
+
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <section className="card">
+          <h2 className="card-title">{t(`${int(routeCount)} itineraris`, `${int(routeCount)} rutas`)}</h2>
+          <p className="mt-1 text-sm text-[var(--ink-2)]">
+            {t('Premeu una zona, o mireu-los tots: amb el perfil, i el temps de cada punt a l’hora de passar-hi.',
+              'Pulse una zona, o mírelas todas: con el perfil, y el tiempo de cada punto a la hora de pasar.')}
+          </p>
+          <div className="mt-3"><ZonesMap lang={lang} /></div>
+          <p className="card-foot"><Link href="/senderisme/rutes">{t('Tots els itineraris ›', 'Todas las rutas ›')}</Link></p>
+        </section>
+        <section className="card">
+          <h2 className="card-title">{int(allCims().length)} {t('cims', 'cimas')}</h2>
+          <p className="mt-1 text-sm text-[var(--ink-2)]">
+            {t('El temps a dalt de cada cim, hora a hora: la temperatura, la cota de neu i la pluja.', 'El tiempo en lo alto de cada cima, hora a hora: la temperatura, la cota de nieve y la lluvia.')}
+          </p>
+          <ul className="peak-grid mt-3" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+            {FAMOUS.map((id) => {
+              const cim = cimBySlug(id);
+              const sil = siluetaOf(id);
+              return cim && (
+                <li key={id}>
+                  <Link href={`/cims/${id}`} className="card peak-card">
+                    {sil && <CimSilhouette s={sil} alt={cim.alt} />}
+                    <span><b>{placeName(cim.nom, lang)}</b><small>{int(cim.alt)} m</small></span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="card-foot"><Link href="/cims">{t('Tots els cims ›', 'Todas las cimas ›')}</Link></p>
+        </section>
       </div>
 
       {/* Les zones, per saltar-hi. Són àncores: no cal cap script. */}
@@ -359,60 +306,33 @@ export default async function SenderismePage() {
                 {gusts.length > 0 && <>{t('ratxes fins a', 'rachas de hasta')} {Math.max(...gusts)} km/h</>}
               </p>
             </div>
-            <ul className="card-grid">
-              {list.map((s) => (
-                <li key={s.codi} className="card tram">
-                  <h3 className="tram-name">
-                    <Link href={`/estacions/${s.codi}`} className="text-[var(--ink)] no-underline hover:underline">{capFirst(stationShort(s.nom))}</Link>
-                    <span className="block text-[12.5px] font-normal text-[var(--muted)]">
-                      {int(s.altitud)} m{s.comarcaNom && <> · {s.comarcaNom}</>}
+            <div className="card">
+              <ul className="rows">
+                {list.map((s) => (
+                  <li key={s.codi}>
+                    <span className="row-main">
+                      <Link href={`/estacions/${s.codi}`} className="row-title">{capFirst(stationShort(s.nom))}</Link>
+                      <span className="row-sub whitespace-normal!">
+                        {[
+                          `${int(s.altitud)} m`,
+                          s.windChill != null && Math.round(s.windChill) !== Math.round(s.temperature ?? NaN) && `${t('es nota com', 'se nota como')} ${num(s.windChill, 0)}°`,
+                          s.snowCm != null && s.snowCm > 0 && `${t('neu', 'nieve')} ${int(s.snowCm)} cm`,
+                          s.gustKmh != null && s.windDir != null && `${t('vent', 'viento')} ${fromDirection(windCardinal(s.windDir), lang)}`,
+                        ].filter(Boolean).join(' · ')}
+                      </span>
                     </span>
-                  </h3>
-                  <dl className="tram-now">
-                    <div>
-                      <dt>Temperatura</dt>
-                      <dd>
-                        {s.temperature != null ? (
-                          <span className="temp-pill" style={{ background: temperatureColor(s.temperature), color: temperatureInk(s.temperature) }}>
-                            {num(s.temperature, 1)}°
-                          </span>
-                        ) : '—'}
-                        {s.windChill != null && Math.round(s.windChill) !== Math.round(s.temperature ?? NaN) && (
-                          <small>{t('es nota com', 'se nota como')} {num(s.windChill, 0)}°</small>
-                        )}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{t('Ratxa', 'Racha')}</dt>
-                      <dd>
-                        {s.gustKmh != null ? (
-                          <span className="temp-pill" style={{ background: gustColor(s.gustKmh), color: gustInk(s.gustKmh) }}>
-                            {s.gustKmh} km/h
-                          </span>
-                        ) : '—'}
-                        {s.gustKmh != null && (
-                          <small>
-                            {t('força', 'fuerza')} {beaufort(s.gustKmh).force}
-                            {s.windDir != null && ` ${fromDirection(windCardinal(s.windDir), lang)}`}
-                          </small>
-                        )}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{s.snowCm != null && s.snowCm > 0 ? t('Neu', 'Nieve') : t('Humitat', 'Humedad')}</dt>
-                      <dd>
-                        {s.snowCm != null && s.snowCm > 0
-                          ? <>{int(s.snowCm)} cm</>
-                          : s.humidity != null ? <>{int(s.humidity)} %</> : '—'}
-                      </dd>
-                    </div>
-                  </dl>
-                  {s.gustKmh != null && (
-                    <p className="tram-src">{beaufort(s.gustKmh, lang).note}</p>
-                  )}
-                </li>
-              ))}
-            </ul>
+                    <span className="flex shrink-0 gap-2">
+                      {s.gustKmh != null && (
+                        <span className="temp-pill" style={{ background: gustColor(s.gustKmh), color: gustInk(s.gustKmh) }}>{s.gustKmh} km/h</span>
+                      )}
+                      {s.temperature != null && (
+                        <span className="temp-pill" style={{ background: temperatureColor(s.temperature), color: temperatureInk(s.temperature) }}>{num(s.temperature, 1)}°</span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         );
       })}

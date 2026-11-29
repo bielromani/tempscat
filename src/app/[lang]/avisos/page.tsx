@@ -4,11 +4,11 @@ import { WarningBanner } from '@/components/WarningBanner';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
-import { comarcaName, dateTimeLong } from '@/lib/format';
-import { phenomenonName, thresholdValue } from '@/lib/warning-labels';
+import { capFirst, comarcaName, dateTimeLong, dayTiny } from '@/lib/format';
+import { phenomenonName, thresholdValue, zoneName } from '@/lib/warning-labels';
 import { LEVEL_RANK, type Warning, type WarningLevel } from '@/lib/warning-stack';
-import { activeWarnings, groupWarnings } from '@/lib/weather';
-import { mapOutline, warningOverlay, type WarningOverlay } from '@/lib/map';
+import { activeWarnings, groupWarnings, localToday, warningZones } from '@/lib/weather';
+import { mapOutline } from '@/lib/map';
 import { projectToMap } from '@/lib/mercator';
 import { allComarques } from '@/lib/territory';
 import { pushAlertsAvailable } from '@/lib/push-available';
@@ -92,41 +92,34 @@ const LEVELS: WarningLevel[] = ['vermell', 'taronja', 'groc'];
  * més greu perquè, on una franja costanera se solapa amb la de terra —ho fa a
  * posta—, quedi a sobre el color més alt.
  */
-function ZonesMap({ overlay, lang }: { overlay: WarningOverlay; lang: Lang }) {
+function ZonesMap({ zones, label }: {
+  zones: Array<{ level: WarningLevel; title: string; rings: Array<Array<[number, number]>> }>;
+  label: string;
+}) {
   const { width, height, projection, features } = mapOutline();
-  const zones = [...overlay.geojson.features]
-    .sort((a, b) => LEVEL_RANK[a.properties.level] - LEVEL_RANK[b.properties.level]);
-
   const ring = (points: Array<[number, number]>) => points
     .map(([lon, lat], i) => {
       const [x, y] = projectToMap(lon, lat, projection);
-      return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      return `${i ? 'L' : 'M'}${x.toFixed(0)} ${y.toFixed(0)}`;
     })
     .join('') + 'Z';
 
   return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={tr(lang,
-        `Mapa de Catalunya amb les ${overlay.zones} zones que tenen avís vigent`,
-        `Mapa de Cataluña con las ${overlay.zones} zonas que tienen aviso vigente`)}
-      className="block h-auto w-full"
-    >
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="block h-auto w-full">
       <g fill="var(--land)" stroke="var(--line)" strokeWidth={1.2} strokeLinejoin="round">
         {features.map((f) => <path key={f.code} d={f.d} />)}
       </g>
-      {zones.map((z, i) => (
+      {[...zones].sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level]).map((z) => (
         <path
-          key={`${z.properties.code}-${i}`}
-          d={z.geometry.coordinates.map(ring).join('')}
-          fill={CAP[z.properties.level]}
-          fillOpacity={0.42}
-          stroke={CAP[z.properties.level]}
-          strokeWidth={3}
+          key={z.title}
+          d={z.rings.map(ring).join('')}
+          fill={CAP[z.level]}
+          fillOpacity={0.45}
+          stroke={CAP[z.level]}
+          strokeWidth={4}
           strokeLinejoin="round"
         >
-          <title>{`${z.properties.nom}: ${z.properties.text}`}</title>
+          <title>{z.title}</title>
         </path>
       ))}
     </svg>
@@ -172,7 +165,8 @@ function linesOf(list: Warning[], lang: Lang) {
 export default async function AvisosPage() {
   const lang = await getLang();
   const t = (ca: string, es: string) => tr(lang, ca, es);
-  const [warnings, overlay] = await Promise.all([activeWarnings(), warningOverlay(lang)]);
+  const [warnings, shapes] = await Promise.all([activeWarnings(), warningZones()]);
+
   const comarques = allComarques();
 
   /*
@@ -208,12 +202,25 @@ export default async function AvisosPage() {
     })
     .filter((x) => x.n > 0);
 
-  /* Les zones del mapa, una per codi: un codi pot portar més d'un anell. */
-  const zoneLevels = new Map<string, WarningLevel>();
-  for (const f of overlay?.geojson.features ?? []) zoneLevels.set(f.properties.code, f.properties.level);
-  const zonesPerLevel = LEVELS
-    .map((level) => ({ level, n: [...zoneLevels.values()].filter((l) => l === level).length }))
-    .filter((x) => x.n > 0);
+  /*
+   * Un mapa per dia: un avís de demà pintat al mapa d'avui diria que avui passa
+   * alguna cosa. El dia és el de Madrid, i un avís que acaba a mitjanit en punt
+   * no toca l'endemà.
+   */
+  const today = localToday();
+  const local = (iso: string, plus = 0) => new Date(Date.parse(iso) + plus)
+    .toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).slice(0, 10);
+  const maps = [0, 1, 2].map((n) => {
+    const day = new Date(Date.parse(`${today}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+    const list = warnings.filter((w) => local(w.onset) <= day && local(w.expires, -60_000) >= day);
+    const zones = (shapes?.zones ?? []).flatMap((z) => {
+      const here = list.filter((w) => w.zoneCodes?.includes(z.code)).sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]);
+      if (!here.length) return [];
+      const what = [...new Set(here.map((w) => phenomenonName(w.phenomenon, lang).toLowerCase()))].join(', ');
+      return [{ level: here[0].level, rings: z.rings, title: `${zoneName(z.desc, lang)}: ${levelWord(here[0].level, lang)}, ${what}` }];
+    });
+    return { day, zones, name: [t('Avui', 'Hoy'), t('Demà', 'Mañana')][n] ?? capFirst(dayTiny(`${day}T12:00`, lang)) };
+  }).filter((m, n) => n < 2 || m.zones.length > 0);
 
   const trail = [
     { nom: t('Catalunya', 'Cataluña'), path: '/' },
@@ -294,7 +301,7 @@ export default async function AvisosPage() {
             seguretat, la font són l&apos;AEMET, el Meteocat i Protecció Civil.
           </>
         )}
-        aside={overlay && warnings.length > 0 ? (
+        aside={shapes ? (
           <section className="card" aria-labelledby="h-zones">
             <h2 id="h-zones" className="card-label">
               {worst && ICON[worst.level] && (
@@ -303,39 +310,37 @@ export default async function AvisosPage() {
               )}
               {t('On són', 'Dónde están')}
             </h2>
-            <div className="mx-auto max-w-[24rem]">
-              <ZonesMap overlay={overlay} lang={lang} />
-            </div>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[var(--ink-2)]">
-              {zonesPerLevel.map((x) => (
-                <li key={x.level} className="flex items-center gap-1.5">
-                  <span
-                    aria-hidden
-                    className="inline-block h-2.5 w-2.5 rounded-full"
-                    style={{ background: CAP[x.level] }}
-                  />
-                  <span className="tnum">
-                    {lang === 'es'
-                      ? <>{x.n} {x.n === 1 ? 'zona' : 'zonas'} de nivel {levelWord(x.level, lang)}</>
-                      : <>{x.n} {x.n === 1 ? 'zona' : 'zones'} de nivell {x.level}</>}
-                  </span>
-                </li>
-              ))}
+            <ul className="avis-maps">
+              {maps.map((m) => {
+                const n = LEVELS.map((level) => ({ level, n: m.zones.filter((z) => z.level === level).length })).filter((x) => x.n > 0);
+                return (
+                  <li key={m.day}>
+                    <h3>{m.name}</h3>
+                    <ZonesMap
+                      zones={m.zones}
+                      label={t(`${m.name}: ${m.zones.length} zones amb avís`, `${m.name}: ${m.zones.length} zonas con aviso`)}
+                    />
+                    <p>
+                      {n.length === 0 ? t('Cap avís', 'Ningún aviso') : n.map((x) => (
+                        <span key={x.level}>
+                          <i style={{ background: CAP[x.level] }} aria-hidden="true" />
+                          {x.n} {x.n === 1 ? 'zona' : t('zones', 'zonas')}, {t('nivell', 'nivel')} {levelWord(x.level, lang)}
+                        </span>
+                      ))}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
-            {lang === 'es' ? (
-              <p className="source">
-                Zonas de Meteoalerta, la unidad en que AEMET emite los avisos. Cuando
-                una zona tiene más de uno, el color es el del más alto.
-              </p>
-            ) : (
-              <p className="source">
-                Zones de Meteoalerta, la unitat en què l&apos;AEMET emet els avisos. Quan
-                una zona en té més d&apos;un, el color és el del més alt.
+            <p className="source">
+              {t("Zones de Meteoalerta, la unitat en què l'AEMET emet els avisos. Amb més d'un a la mateixa zona, el color és el del més alt. Els avisos de demà s'emeten al llarg del dia.",
+                'Zonas de Meteoalerta, la unidad en que AEMET emite los avisos. Con más de uno en la misma zona, el color es el del más alto. Los avisos de mañana se emiten a lo largo del día.')}
+            </p>
+            {warnings.length > 0 && (
+              <p className="card-foot">
+                <Link href="/radar?avisos=1">{t('Al mapa del radar, que es pot moure ›', 'En el mapa del radar, que se puede mover ›')}</Link>
               </p>
             )}
-            <p className="card-foot">
-              <Link href="/radar?avisos=1">{t('Al mapa del radar, que es pot moure ›', 'En el mapa del radar, que se puede mover ›')}</Link>
-            </p>
           </section>
         ) : undefined}
       />

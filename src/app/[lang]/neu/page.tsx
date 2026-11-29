@@ -6,8 +6,8 @@ import {
 import { MOUNTAIN_OTHER, MOUNTAIN_ZONES, anchorSlug, groupByZone, zoneLabel } from '@/lib/zones';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
-import { allHistory, localToday } from '@/lib/weather';
-import { stationByCodi } from '@/lib/territory';
+import { allHistory, forecastFor, localNowHour, localToday } from '@/lib/weather';
+import { locationById, stationByCodi } from '@/lib/territory';
 import { mountainView } from '@/lib/mountain';
 import { camerasByResort } from '@/lib/cameras';
 import { ResortBlock } from '@/components/ResortBlock';
@@ -128,11 +128,22 @@ export default async function NeuPage() {
       return (b.station.altitud ?? 0) - (a.station.altitud ?? 0);
     });
 
+  // La mateixa escala per a totes les barres: si no, no es podrien comparar.
+  const depthTop = Math.max(60, ...rows.map((r) => r.snow.depthCm)) * 1.1;
   const withSnow = rows.filter((r) => r.snow.depthCm > 0);
   // Per serralades, com a /senderisme; dins de cada una, l'ordre de dalt.
   const zones = groupByZone(MOUNTAIN_ZONES, rows, (r) => r.station.comarcaNom, MOUNTAIN_OTHER);
 
   const resorts = mountain?.resorts ?? [];
+  /*
+   * La predicció del poble de cada estació: se'n fan servir la isozero i la
+   * precipitació, que a tres o quatre quilòmetres són les mateixes.
+   */
+  const nowHour = localNowHour();
+  const hourlyOf = new Map(await Promise.all(resorts.map(async (r) => {
+    const loc = r.nearest ? locationById(r.nearest.id) : null;
+    return [r.bunitId, (loc && (await forecastFor(loc))?.hourly) || []] as const;
+  })));
   const open = resorts.filter((r) => r.open);
   // La més alta amb lectura vigent: `stations` ja ve ordenada i sense les aturades.
   const top = mountain?.stations.find((s) => s.current && s.temperature != null) ?? null;
@@ -268,11 +279,17 @@ export default async function NeuPage() {
                 key={r.bunitId}
                 resort={r}
                 stations={mountain.stations.filter((st) => st.bunitId === r.bunitId)}
+                hourly={hourlyOf.get(r.bunitId) ?? []}
+                nowHour={nowHour}
                 cameras={camsByResort.get(r.bunitId) ?? []}
                 lang={lang}
               />
             ))}
           </div>
+          <p className="source">
+            {t("La silueta és la de veritat, del model d'elevació de Copernicus. En clar, la franja on hi ha les pistes; en blau gel, el que ara és sota zero. Als pròxims dies, la columna són les pistes de baix a dalt: blanc on el que caigui serà neu i blau on serà pluja, segons la isozero del model.",
+              'La silueta es la real, del modelo de elevación de Copernicus. En claro, la franja donde están las pistas; en azul hielo, lo que ahora está bajo cero. En los próximos días, la columna son las pistas de abajo arriba: blanco donde lo que caiga será nieve y azul donde será lluvia, según la isocero del modelo.')}
+          </p>
           <p className="source">
             {lang === 'es' ? (
               <>
@@ -347,59 +364,34 @@ export default async function NeuPage() {
                       )}
                   </p>
                 </div>
-                <ul className="card-grid">
-                  {list.map(({ h, station, snow }) => {
-                    const rec = h.records.snowMax;
-                    const when = relativeDay(snow.day, today) === 'avui' ? t('avui', 'hoy') : dateShort(snow.day, lang);
-                    return (
-                      <li key={station.codi} className="card tram">
-                        <h3 className="tram-name">
-                          <Link
-                            href={`/estacions/${station.codi}`}
-                            className="text-[var(--ink)] no-underline hover:underline"
-                          >
-                            {capFirst(stationShort(station.nom))}
-                          </Link>
-                          <span className="block text-[12.5px] font-normal text-[var(--muted)]">
-                            {station.altitud != null && <>{int(station.altitud)} m</>}
-                            {station.comarcaNom && <> · {comarcaName(station.comarcaNom, lang)}</>}
+                <div className="card">
+                  <ul className="snow-rows">
+                    {[...list].sort((a, b) => (b.station.altitud ?? 0) - (a.station.altitud ?? 0)).map(({ h, station, snow }) => {
+                      const rec = h.records.snowMax;
+                      const when = relativeDay(snow.day, today) === 'avui' ? t('avui', 'hoy') : dateShort(snow.day, lang);
+                      return (
+                        <li key={station.codi}>
+                          <span className="alt tnum">{station.altitud != null && `${int(station.altitud)} m`}</span>
+                          <span className="what">
+                            <Link href={`/estacions/${station.codi}`}>{capFirst(stationShort(station.nom))}</Link>
+                            <span className="track" aria-hidden="true"><i style={{ width: `${Math.min(100, (snow.depthCm / depthTop) * 100)}%` }} /></span>
+                            <small>
+                              {[
+                                station.comarcaNom && comarcaName(station.comarcaNom, lang),
+                                when,
+                                rec && `${t('rècord', 'récord')} ${int(rec.value)} cm (${dateFull(rec.date, lang)})`,
+                              ].filter(Boolean).join(' · ')}
+                            </small>
                           </span>
-                        </h3>
-                        <dl className="tram-now">
-                          <div>
-                            <dt>{t('Gruix', 'Espesor')}</dt>
-                            <dd>
-                              {snow.depthCm > 0 ? (
-                                <span
-                                  className="temp-pill"
-                                  style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
-                                >
-                                  {int(snow.depthCm)} cm
-                                </span>
-                              ) : <span className="text-[var(--muted)]">0 cm</span>}
-                              <small>{when}</small>
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>{t('Neu nova', 'Nieve nueva')}</dt>
-                            <dd>
-                              {snow.newCm != null && snow.newCm > 0
-                                ? <span className="text-[var(--good)]">+{int(snow.newCm)} cm</span>
-                                : <span className="text-[var(--muted)]">—</span>}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>{t('Rècord', 'Récord')}</dt>
-                            <dd>
-                              {rec ? <>{int(rec.value)} cm</> : '—'}
-                              {rec && <small>{dateFull(rec.date, lang)}</small>}
-                            </dd>
-                          </div>
-                        </dl>
-                      </li>
-                    );
-                  })}
-                </ul>
+                          <span className="val tnum">
+                            {int(snow.depthCm)} cm
+                            {snow.newCm != null && snow.newCm > 0 && <small>+{int(snow.newCm)} {t('nous', 'nuevos')}</small>}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </section>
             );
           })}

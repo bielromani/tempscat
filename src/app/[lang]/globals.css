@@ -1547,6 +1547,103 @@ a.peak-card { padding: 0; overflow: hidden; display: flex; flex-direction: colum
 .xmap-list ol small { display: block; font-size: 12px; color: var(--muted); }
 .xmap-list ol b { white-space: nowrap; font-weight: 600; }
 
+/* Una estació d'esquí dibuixada. */
+.resort-draw { margin: 12px 0 4px; }
+.resort-draw > svg { display: block; width: 100%; height: auto; border-radius: 12px; background: linear-gradient(oklch(38% 0.1 255), oklch(64% 0.09 235)); }
+.resort-draw .far { fill: oklch(54% 0.06 245); }
+.resort-draw .near { fill: oklch(34% 0.05 240); }
+.resort-draw .runs { fill: oklch(56% 0.05 235); }
+.resort-draw .cold { fill: oklch(88% 0.05 225); opacity: 0.55; }
+.resort-draw text { fill: #fff; font-size: 13px; font-weight: 600; paint-order: stroke; stroke: oklch(25% 0.06 255 / 0.65); stroke-width: 3px; }
+.resort-draw text.temp { font-size: 14px; stroke: none; }
+.resort-draw .zero path { stroke: oklch(90% 0.08 220); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.resort-draw .range path { stroke: #fff; stroke-width: 2; fill: none; }
+.resort-runs > div { display: flex; gap: 2px; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; }
+.resort-runs > p { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.resort-dry { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.resort-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; padding: 0; list-style: none; }
+.resort-days > li { display: flex; gap: 7px; }
+.resort-days .bar { display: flex; flex-direction: column; flex: 0 0 9px; height: 46px; border-radius: 5px; overflow: hidden; background: oklch(100% 0 0 / 0.1); }
+.resort-days .snow { background: #fff; }
+.resort-days .rain { background: oklch(62% 0.13 240); }
+.resort-days b { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.resort-days small { display: block; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+
+/* El gruix de neu, de més amunt a més avall. */
+.snow-rows { padding: 0; list-style: none; }
+.snow-rows > li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; }
+.snow-rows > li + li { border-top: 1px solid var(--line-soft); }
+.snow-rows .alt { font-size: 13px; color: var(--muted); }
+.snow-rows .what > a { font-size: 15px; font-weight: 550; color: var(--ink); text-decoration: none; }
+.snow-rows .what > small { display: block; font-size: 12px; color: var(--muted); }
+.snow-rows .track { display: block; height: 9px; margin: 5px 0 4px; border-radius: 5px; background: oklch(100% 0 0 / 0.08); overflow: hidden; }
+.snow-rows .track > i { display: block; height: 100%; border-radius: 5px; background: oklch(95% 0.02 230); }
+.snow-rows .val { text-align: right; font-size: 17px; font-weight: 600; white-space: nowrap; }
+.snow-rows .val > small { display: block; font-size: 12px; font-weight: 550; color: var(--good); }
+
+/* El Pirineu de perfil. */
+.ridge { position: relative; min-width: 760px; }
+.ridge > svg { display: block; width: 100%; height: auto; border-radius: 12px; background: linear-gradient(oklch(36% 0.1 255), oklch(62% 0.09 235)); }
+.ridge .far { fill: oklch(46% 0.06 245); }
+.ridge .near { fill: oklch(31% 0.045 225); }
+.ridge .cold { fill: oklch(86% 0.05 225); opacity: 0.6; }
+.ridge .mark path { stroke: #fff; stroke-opacity: 0.16; }
+.ridge svg text { fill: #fff; font-size: 15px; paint-order: stroke; stroke: oklch(25% 0.06 255 / 0.6); stroke-width: 3px; }
+.ridge .zero path { stroke: oklch(90% 0.08 220); stroke-width: 2; stroke-dasharray: 10 6; }
+.ridge .pin path { stroke: #fff; stroke-opacity: 0.75; stroke-width: 1.5; }
+.ridge .pin circle { fill: #fff; stroke: oklch(25% 0.06 255); stroke-width: 1.5; }
+.ridge > a {
+  position: absolute; transform: translate(-50%, -50%); min-width: 42px; padding: 2px 5px 3px;
+  border-radius: 9px; text-align: center; line-height: 1.05; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 1px 4px oklch(15% 0.05 255 / 0.5);
+}
+.ridge > a > b { display: block; font-size: 15px; font-weight: 650; }
+.ridge > a > small { display: block; font-size: 10.5px; }
+.ridge > a > span {
+  position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  padding: 2px 8px; border-radius: 999px; font-size: 12.5px; color: #fff;
+  background: oklch(24% 0.05 255); border: 1px solid oklch(100% 0 0 / 0.25); visibility: hidden; pointer-events: none;
+}
+.ridge > a:hover, .ridge > a:focus-visible { z-index: 3; }
+.ridge > a:hover > span, .ridge > a:focus-visible > span { visibility: visible; }
+.ridge .end { position: absolute; bottom: 8px; font-size: 12px; color: #fff; opacity: 0.8; }
+.ridge .end.w { left: 10px; }
+.ridge .end.e { right: 10px; }
+
+/* L'onada dels pròxims dies, dibuixada. */
+.sea-spark { display: block; }
+.sea-spark svg { display: block; width: 100%; height: auto; border-radius: 12px; background: oklch(100% 0 0 / 0.04); }
+.sea-spark .day { stroke: oklch(100% 0 0 / 0.14); }
+.sea-spark .sea { fill: oklch(52% 0.11 235); }
+.sea-spark .crest { fill: none; stroke: oklch(90% 0.06 215); stroke-width: 2; }
+.sea-spark text { fill: #fff; font-size: 12.5px; }
+.sea-spark text.d { fill: oklch(100% 0 0 / 0.65); font-size: 11px; }
+.sea-spark text.m { font-weight: 650; }
+.tram-fold > summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.tram-fold > summary > span { font-weight: 450; color: var(--muted); }
+.tram-fold > .tram-towns { margin-top: 10px; }
+
+/* L'aire, en barres respecte de la guia de l'OMS. */
+.air-grid { display: grid; gap: 12px; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.air-st dl { margin: 10px 0 0; }
+.air-st dl > div { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; padding: 3px 0; }
+.air-st dt { font-size: 12.5px; color: var(--muted); }
+.air-st dd { display: grid; grid-template-columns: minmax(0, 1fr) 2.8rem; gap: 10px; align-items: center; margin: 0; }
+.air-st dd > b { text-align: right; font-size: 14px; font-weight: 600; }
+.air-st .bar { position: relative; display: block; height: 9px; border-radius: 5px; background: oklch(100% 0 0 / 0.08); }
+.air-st .bar > i { display: block; height: 100%; border-radius: 5px; }
+.air-st .bar::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #fff; opacity: 0.75; }
+.aire-legend { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); }
+.aire-legend i { display: inline-block; margin-right: 6px; width: 11px; height: 11px; border-radius: 50%; }
+.aire-legend > span { margin-right: 6px; white-space: nowrap; }
+
+/* Els avisos, un mapa per dia. */
+.avis-maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.avis-maps h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.avis-maps p { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.avis-maps p > span { display: flex; align-items: center; gap: 6px; }
+.avis-maps i { width: 9px; height: 9px; border-radius: 50%; }
+
 /* Files dins d'una targeta: el nom a l'esquerra, la xifra a la dreta. */
 .rows { padding: 0; list-style: none; }
 .rows > li {
@@ -1582,7 +1679,7 @@ a.peak-card { padding: 0; overflow: hidden; display: flex; flex-direction: colum
 }
 .tram-now dd small {
   display: block; margin-top: 2px; font-size: 12px; font-weight: 450; color: var(--muted);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .tram-now .temp-pill { font-size: 15px; }
 .tram-days {

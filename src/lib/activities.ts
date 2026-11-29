@@ -230,6 +230,8 @@ export interface SeaStretch {
    * primer és el que queda d'avui.
    */
   days: Array<{ date: string; waveMax: number | null; sst: number | null }>;
+  /** L'onada cada tres hores, de l'hora d'ara endavant, fins a tres dies. */
+  hours: Array<{ time: string; wave: number | null }>;
   /** Vent mesurat a l'estació costanera més propera. */
   wind: {
     station: string;
@@ -304,6 +306,9 @@ export async function nauticalConditions(): Promise<NauticalConditions | null> {
         sst: d.ssts.length ? d.ssts.reduce((x, y) => x + y, 0) / d.ssts.length : null,
       }));
 
+      const hours: SeaStretch['hours'] = [];
+      for (let k = i; k < Math.min(p.times.length, i + 72); k += 3) hours.push({ time: p.times[k], wave: p.waveHeight[k] ?? null });
+
       let best: { codi: string; nom: string; km: number } | null = null;
       for (const s of coastal) {
         const km = distKm(p.lat, p.lon, s.lat, s.lon);
@@ -324,6 +329,7 @@ export async function nauticalConditions(): Promise<NauticalConditions | null> {
         swellHeight: p.swellHeight[i] ?? null,
         peak,
         days,
+        hours,
         wind: best && o
           ? {
             station: best.nom,

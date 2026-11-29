@@ -9,7 +9,7 @@ import { fold, match } from '@/lib/search-match';
 import { airStations, stationKind, type AirStation } from '@/lib/air-stations';
 import { PointsMap } from '@/components/PointsMap';
 import { mapOutline } from '@/lib/map';
-import { concentrationColor } from '@/lib/scales';
+import { projectToMap } from '@/lib/mercator';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
@@ -65,6 +65,20 @@ const COLUMNS = [
 
 function value(s: AirStation, slug: string): number | null {
   return s.measurements.find((m) => m.slug === slug && m.dailyMean != null)?.dailyMean ?? null;
+}
+
+/**
+ * Els valors guia de l'OMS per a la mitjana de 24 hores (2021), en µg/m³.
+ *
+ * Són els únics que es poden posar al costat d'una mitjana diària. L'ozó no hi
+ * és: el seu és de vuit hores, i comparar-l'hi seria comparar dues coses.
+ */
+const OMS: Record<string, number> = { no2: 25, pm10: 45, pm2_5: 15, so2: 40 };
+
+/** Verd per sota del valor guia, taronja per sobre i vermell al doble. */
+function omsColor(v: number, guide: number): string {
+  if (v <= guide) return v <= guide / 2 ? 'oklch(76% 0.15 155)' : 'oklch(86% 0.15 115)';
+  return v <= guide * 2 ? 'oklch(76% 0.16 65)' : 'oklch(62% 0.21 25)';
 }
 
 /** L'estació amb el valor més alt —o el més baix— d'un contaminant, i el valor. */
@@ -137,19 +151,23 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
     .sort((x, y) => x.localeCompare(y, lang));
 
   const outline = mapOutline();
-  /*
-   * Les estacions amb NO₂ i el pitjor valor del dia, que és el que dóna
-   * l'escala. Es calcula un cop: dins del `map` es tornaria a recalcular a
-   * cada punt, i el dia que una acabi tenint un valor diferent del que ha
-   * fixat l'escala, el mapa sortiria amb un color que no vol dir res.
-   */
+  const [bx0, by0] = projectToMap(1.86, 41.68, outline.projection);
+  const [bx1, by1] = projectToMap(2.46, 41.24, outline.projection);
+  const BCN_VIEW: [number, number, number, number] = [bx0, by0, bx1 - bx0, by1 - by0];
   const mapped = data.list
     .map((st) => ({ s: st, v: value(st, 'no2') }))
     .filter((x): x is { s: typeof x.s; v: number } => x.v != null);
-  const worstNo2 = mapped.reduce((a, x) => Math.max(a, x.v), 0);
+
+  const pointsOf = (r: number) => mapped.map((m) => ({
+    key: m.s.code, lat: m.s.lat, lon: m.s.lon, r,
+    fill: omsColor(m.v, OMS.no2),
+    tip: `${m.s.name}: ${num(m.v, 1)} µg/m³ de NO₂`,
+  }));
+  const over = (slug: string) => data.list.filter((x) => (value(x, slug) ?? 0) > OMS[slug]).length;
+  const overNo2 = over('no2');
+  const overPm = data.list.filter((x) => (value(x, 'pm2_5') ?? 0) > OMS.pm2_5 || (value(x, 'pm10') ?? 0) > OMS.pm10).length;
 
   const no2Max = extreme(data.list, 'no2', 'max');
-  const no2Min = extreme(data.list, 'no2', 'min');
   const pm10Max = extreme(data.list, 'pm10', 'max');
 
   const stat = (label: string, x: { s: AirStation; v: number } | null, sub?: string) => x && {
@@ -183,8 +201,18 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
         )}
         stats={[
           stat(t('NO₂ més alt', 'NO₂ más alto'), no2Max),
-          stat(t('NO₂ més baix', 'NO₂ más bajo'), no2Min),
-          stat(t('PM10 més alt', 'PM10 más alto'), pm10Max),
+          {
+            label: t('NO₂ per sobre de la guia', 'NO₂ por encima de la guía'),
+            value: String(overNo2),
+            unit: `de ${mapped.length}`,
+            sub: t("estacions, la de l'OMS per a un dia", 'estaciones, la de la OMS para un día'),
+          },
+          {
+            label: t('Partícules per sobre', 'Partículas por encima'),
+            value: String(overPm),
+            unit: overPm === 1 ? t('estació', 'estación') : t('estacions', 'estaciones'),
+            sub: pm10Max ? `${t('PM10 més alt', 'PM10 más alto')}: ${num(pm10Max.v, 1)} µg/m³, ${pm10Max.s.name}` : null,
+          },
         ]}
         note={lang === 'es' ? (
           <>
@@ -224,32 +252,34 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
               projection={outline.projection}
               width={outline.width}
               height={outline.height}
+              maxHeight={300}
               ariaLabel={t(
                 `Mapa de Catalunya amb el diòxid de nitrogen mesurat a ${mapped.length} estacions`,
                 `Mapa de Cataluña con el dióxido de nitrógeno medido en ${mapped.length} estaciones`,
               )}
-              points={mapped.map((m) => ({
-                key: m.s.code,
-                lat: m.s.lat,
-                lon: m.s.lon,
-                r: 6,
-                fill: concentrationColor(m.v, worstNo2),
-                tip: `${m.s.name}: ${num(m.v, 1)} µg/m³ de NO₂`,
-              }))}
-              footer={lang === 'es' ? (
-                <>
-                  Cada punto es una estación, de claro a oscuro hasta el peor valor del día.
-                  Es una media diaria y no una calificación: las bandas oficiales son
-                  de un índice horario. El NO₂ viene del tráfico, y se acumula donde lo hay.
-                </>
-              ) : (
-                <>
-                  Cada punt és una estació, de clar a fosc fins al pitjor valor del dia.
-                  És una mitjana diària i no una qualificació: les bandes oficials són
-                  d&apos;un índex horari. El NO₂ ve del trànsit, i s&apos;acumula on n&apos;hi ha.
-                </>
-              )}
+              points={pointsOf(6)}
             />
+            <p className="card-label mt-4">{t('Barcelona i rodalia', 'Barcelona y alrededores')}</p>
+            <PointsMap
+              scale={0.62}
+              outline={outline.features}
+              projection={outline.projection}
+              width={outline.width}
+              height={outline.height}
+              view={BCN_VIEW}
+              ariaLabel={t('Detall de Barcelona i rodalia', 'Detalle de Barcelona y alrededores')}
+              points={pointsOf(13)}
+            />
+            <p className="aire-legend" aria-hidden="true">
+              <span><i style={{ background: omsColor(5, 25) }} />{t('fins a la meitat', 'hasta la mitad')}</span>
+              <span><i style={{ background: omsColor(20, 25) }} />{t('per sota de la guia', 'por debajo de la guía')}</span>
+              <span><i style={{ background: omsColor(30, 25) }} />{t('per sobre', 'por encima')}</span>
+              <span><i style={{ background: omsColor(60, 25) }} />{t('el doble', 'el doble')}</span>
+            </p>
+            <p className="source">
+              {t("El color compara la mitjana del dia amb el valor guia de l'OMS per a 24 hores: 25 µg/m³ de NO₂. Ve sobretot del trànsit, i s'acumula on n'hi ha.",
+                'El color compara la media del día con el valor guía de la OMS para 24 horas: 25 µg/m³ de NO₂. Viene sobre todo del tráfico, y se acumula donde lo hay.')}
+            </p>
           </section>
         )}
       />
@@ -289,7 +319,7 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
               )}
           </p>
           {hits.length > 0 && (
-            <ul className="card-grid">
+            <ul className="air-grid">
               {hits.map((s) => <StationCard key={s.code} s={s} lang={lang} />)}
             </ul>
           )}
@@ -324,7 +354,7 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
                 {no2.length > 0 && <> · NO₂ de {num(Math.min(...no2), 0)} a {num(Math.max(...no2), 0)} µg/m³</>}
               </p>
             </div>
-            <ul className="card-grid">
+            <ul className="air-grid">
               {list.map((s) => <StationCard key={s.code} s={s} lang={lang} />)}
             </ul>
           </section>
@@ -335,14 +365,14 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
         {lang === 'es' ? (
           <>
             {sourceText(data.source, lang)}. Medias de las 24 horas, en µg/m³, y solo con el día entero: una
-            media de media jornada no es una media diaria. Un guion quiere decir que la estación
-            no mide ese contaminante, no un cero.
+            media de media jornada no es una media diaria. La raya de cada barra es el valor guía
+            de la OMS para 24 horas: NO₂ 25, PM10 45, PM2,5 15 y SO₂ 40. El del ozono es de ocho horas y no se puede comparar.
           </>
         ) : (
           <>
             {data.source}. Mitjanes de les 24 hores, en µg/m³, i només amb el dia sencer: una
-            mitjana de mitja jornada no és una mitjana diària. Un guió vol dir que l&apos;estació
-            no mesura aquell contaminant, no un zero.
+            mitjana de mitja jornada no és una mitjana diària. La ratlla de cada barra és el valor guia
+            de l&apos;OMS per a 24 hores: NO₂ 25, PM10 45, PM2,5 15 i SO₂ 40. El de l&apos;ozó és de vuit hores i no s&apos;hi pot comparar.
           </>
         )}
       </p>
@@ -370,7 +400,7 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
               <strong>El tipus d&apos;estació canvia el que mesura més que la
               distància.</strong> Una de trànsit al costat d&apos;una via amb pendent i una de
               fons en un parc, a un quilòmetre l&apos;una de l&apos;altra, donen NO₂ que no
-              s&apos;assemblen, i les dues estan bé. La columna de la dreta diu de quina mena
+              s&apos;assemblen, i les dues estan bé. A sota del nom diu de quina mena
               és cadascuna.
             </p>
             <p>
@@ -387,35 +417,44 @@ export default async function AirePage({ searchParams }: { searchParams: Params 
 }
 
 /**
- * Una estació: on és, de quina mena, i els tres contaminants que més es
- * miren. Els altres dos, quan en mesura, en una línia a sota.
+ * Una estació: on és, de quina mena, i cada contaminant en una barra.
+ *
+ * La barra acaba al doble del valor guia i la ratlla n'és la meitat, o sigui la
+ * guia: «32 µg/m³» sol no diu si és molt o poc.
  */
 function StationCard({ s, lang }: { s: AirStation; lang: Lang }) {
   const town = placeName(articleFirst(s.municipality), lang);
-  const extra = [
-    value(s, 'pm2_5') != null && `PM2,5 ${num(value(s, 'pm2_5'), 1)}`,
-    value(s, 'so2') != null && `SO₂ ${num(value(s, 'so2'), 1)}`,
-  ].filter(Boolean);
+  const o3 = value(s, 'o3');
   return (
-    <li className="card tram">
+    <li className="card air-st">
       <h3 className="tram-name">
         {s.name}
         <span className="block text-[12.5px] font-normal text-[var(--muted)]">
           {fold(s.name).startsWith(fold(town)) ? '' : `${town} · `}{stationKind(s, lang)}
         </span>
       </h3>
-      <dl className="tram-now">
-        {(['no2', 'pm10', 'o3'] as const).map((slug) => {
+      <dl>
+        {(['no2', 'pm10', 'pm2_5', 'so2'] as const).map((slug) => {
           const v = value(s, slug);
+          if (v == null) return null;
+          const guide = OMS[slug];
           return (
             <div key={slug}>
-              <dt>{COLUMNS.find((c) => c.slug === slug)!.label}</dt>
-              <dd>{v != null ? num(v, 1) : <span className="text-[var(--muted)]">—</span>}</dd>
+              <dt>{COLUMNS.find((x) => x.slug === slug)!.label}</dt>
+              <dd>
+                <span className="bar" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.max(2, (v / guide) * 50))}%`, background: omsColor(v, guide) }} /></span>
+                <b className="tnum">{num(v, 1)}</b>
+              </dd>
             </div>
           );
         })}
+        {o3 != null && (
+          <div>
+            <dt>O₃</dt>
+            <dd><span /><b className="tnum">{num(o3, 1)}</b></dd>
+          </div>
+        )}
       </dl>
-      {extra.length > 0 && <p className="tram-src">{extra.join(' · ')} · en µg/m³</p>}
     </li>
   );
 }

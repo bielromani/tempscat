@@ -7,6 +7,8 @@ import { cameraImage, type CameraNow } from '@/lib/cameras';
 import { windCardinal } from '@/lib/variables';
 import { temperatureColor, temperatureInk } from '@/lib/scales';
 import { fgcText, REPORT_SHOW_HOURS, type ResortNow, type StationNow } from '@/lib/mountain';
+import type { HourlyPoint } from '@/lib/forecast-types';
+import { ResortMountain } from './ResortMountain';
 import { getLang } from '@/lib/i18n';
 import { tr, type Lang } from '@/lib/lang';
 
@@ -52,7 +54,7 @@ import { tr, type Lang } from '@/lib/lang';
  * visibilitat— vénen en català i passen per `fgcText()`.
  */
 export async function ResortBlock({
-  resort, stations, cameras = [], snowShare, distKm, lang: given,
+  resort, stations, cameras = [], snowShare, distKm, hourly, nowHour, lang: given,
 }: {
   resort: ResortNow;
   stations: StationNow[];
@@ -61,6 +63,9 @@ export async function ResortBlock({
   /** Part del desnivell per damunt de la cota de neu prevista. Només a les fitxes. */
   snowShare?: number | null;
   distKm?: number;
+  /** La predicció del poble de l'estació, per dibuixar-la. Només a /neu. */
+  hourly?: HourlyPoint[];
+  nowHour?: string;
   lang?: Lang;
 }) {
   const lang = given ?? await getLang();
@@ -96,6 +101,10 @@ export async function ResortBlock({
           {fgcText(resort.openLabel, lang)}
         </span>
       </div>
+
+      {hourly && nowHour && (
+        <ResortMountain resort={resort} stations={stations} hourly={hourly} nowHour={nowHour} lang={lang} />
+      )}
 
       {resort.circuits.length > 0 && (
         <p className="mt-1 text-[13px] leading-snug text-[var(--muted)]">
