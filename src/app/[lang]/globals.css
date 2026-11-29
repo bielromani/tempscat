@@ -1489,6 +1489,64 @@ a.peak-card { padding: 0; overflow: hidden; display: flex; flex-direction: colum
 .peak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; list-style: none; }
 @media (min-width: 640px) { .peak-grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; } }
 
+/* Els embassaments, en secció i en fila. */
+.tank { display: block; width: 100%; height: auto; margin-top: 12px; }
+.tank .air { fill: oklch(100% 0 0 / 0.05); }
+.tank .rock { fill: oklch(40% 0.035 70); }
+.tank .dam { fill: oklch(72% 0.012 250); }
+.tank .surface { stroke: oklch(96% 0.02 230 / 0.85); stroke-width: 1.5; }
+.tank .past { stroke: #fff; stroke-width: 1.3; stroke-dasharray: 4 4; opacity: 0.75; }
+.tank text { fill: #fff; font-size: 11px; }
+
+.tank-row { display: flex; gap: 5px; min-width: 480px; padding: 0; list-style: none; }
+.tank-row > li { flex: 1 1 0; min-width: 24px; }
+.tank-row a { display: block; color: var(--ink); text-decoration: none; }
+.tank-row .box {
+  position: relative; display: block; height: 150px; overflow: hidden;
+  border: 1.5px solid oklch(100% 0 0 / 0.35); border-top: 0; border-radius: 0 0 8px 8px;
+  background: oklch(100% 0 0 / 0.05);
+}
+.tank-row .box > i { position: absolute; inset: auto 0 0; border-top: 1.5px solid oklch(96% 0.02 230 / 0.85); }
+.tank-row .box > b { position: absolute; inset: auto 0 8px; text-align: center; font-size: 17px; font-weight: 600; text-shadow: 0 1px 3px oklch(15% 0.04 255 / 0.8); }
+.tank-row .name { display: block; margin-top: 6px; text-align: center; font-size: 12.5px; line-height: 1.2; }
+.tank-row [data-small] .box > b { font-size: 12px; }
+.tank-row [data-small] .name { writing-mode: vertical-rl; margin-inline: auto; text-align: left; white-space: nowrap; }
+.tank-row a:hover .box, .tank-row a:focus-visible .box { border-color: #fff; }
+
+/* Els extrems del dia, al mapa. */
+.xmap { display: grid; gap: 18px 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .xmap { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; } }
+.xmap .max { --c: oklch(68% 0.19 35); }
+.xmap .min { --c: oklch(70% 0.13 250); }
+.xmap .rain { --c: oklch(72% 0.12 200); }
+.xmap .gust { --c: oklch(80% 0.11 150); }
+.xmap-map { position: relative; }
+.xmap-map > svg { display: block; width: 100%; height: auto; }
+.xmap-map svg > path { fill: oklch(100% 0 0 / 0.07); stroke: oklch(100% 0 0 / 0.16); stroke-width: 1; }
+.xmap-map svg > circle { opacity: 0.7; }
+.xmap-map .pin path { stroke: var(--c); stroke-width: 4; }
+.xmap-map .pin circle { fill: var(--c); stroke: #fff; stroke-width: 4; }
+.xmap-map > a {
+  position: absolute; transform: translate(-50%, -50%);
+  padding: 3px 9px; border-radius: 10px; border: 1.5px solid var(--c);
+  background: oklch(24% 0.05 255 / 0.94); color: #fff; text-decoration: none;
+  text-align: center; line-height: 1.15; white-space: nowrap;
+}
+.xmap-map > a > b { font-size: 14px; font-weight: 650; }
+.xmap-map > a > span { display: none; }
+.xmap-map > a:hover, .xmap-map > a:focus-visible { z-index: 2; background: oklch(34% 0.06 255); }
+@media (min-width: 640px) {
+  .xmap-map > a > b { font-size: 16px; }
+  .xmap-map > a > span { display: block; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+}
+.xmap-list { display: grid; gap: 16px 20px; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.xmap-list > li { border-left: 3px solid var(--c); padding-left: 12px; }
+.xmap-list .card-label { margin-bottom: 4px; }
+.xmap-list ol { padding: 0; list-style: none; }
+.xmap-list ol > li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
+.xmap-list ol small { display: block; font-size: 12px; color: var(--muted); }
+.xmap-list ol b { white-space: nowrap; font-weight: 600; }
+
 /* Files dins d'una targeta: el nom a l'esquerra, la xifra a la dreta. */
 .rows { padding: 0; list-style: none; }
 .rows > li {

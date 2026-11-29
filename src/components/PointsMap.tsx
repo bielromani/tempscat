@@ -111,19 +111,19 @@ export function PointsMap({
   const r = values ? 17 : 5;
   const apart = APART * scale;
 
-  /*
-   * A dalt o a baix, segons el veí de l'esquerra.
-   *
-   * Amb `reduce` i no amb un `map` que arrossega una variable de fora: el lint
-   * del projecte prohibeix reassignar res després del render, i té raó — un
-   * `map` que depèn de l'ordre en què s'ha cridat és una màquina d'estats
-   * disfressada de transformació.
-   */
-  const laid = placed.reduce<Array<typeof placed[number] & { up: boolean }>>((acc, p) => {
-    const prev = acc[acc.length - 1];
-    const up = prev != null && p.x - prev.x < apart ? !prev.up : false;
-    return [...acc, { ...p, up }];
-  }, []);
+  // A dalt o a baix, segons el veí més proper: el de més amunt, a dalt.
+  const sided = placed.map((p) => {
+    const near = placed
+      .filter((q) => q !== p && Math.abs(q.x - p.x) < apart * 1.6 && Math.abs(q.y - p.y) < apart)
+      .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+    return { ...p, up: near != null && (p.y < near.y || (p.y === near.y && p.x < near.x)) };
+  });
+  // Dos rètols a la mateixa alçada i massa a prop s'obren cap enfora.
+  const laid = sided.map((p) => {
+    const clash = sided.find((q) => q.key !== p.key && q.up === p.up
+      && Math.abs(q.x - p.x) < apart && Math.abs(q.y - p.y) < 18 * scale);
+    return { ...p, anchor: clash ? (p.x < clash.x ? 'end' as const : 'start' as const) : 'middle' as const };
+  });
 
   return (
     <figure className="m-0" style={{ maxWidth: (maxHeight * width) / height, marginInline: 'auto' }}>
@@ -169,7 +169,7 @@ export function PointsMap({
               <text
                 x={p.x}
                 y={p.up ? p.y - ((p.r ?? r) + 8) * scale : p.y + ((p.r ?? r) + 17) * scale}
-                textAnchor="middle"
+                textAnchor={p.anchor}
                 fontSize={13 * scale}
                 fontWeight={500}
                 fill="var(--ink)"

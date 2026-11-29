@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
 import { rankings, type PlaceRow, type StationRow } from '@/lib/rankings';
-import { PointsMap } from '@/components/PointsMap';
+import { ExtremesMap } from '@/components/ExtremesMap';
 import { TemperatureLegend } from '@/components/TemperatureMap';
-import { mapOutline } from '@/lib/map';
 import { sourceText } from '@/lib/sea';
 import { temperatureColor, temperatureInk } from '@/lib/scales';
 import {
@@ -190,13 +189,10 @@ export default async function RanquingsPage() {
     );
   }
 
-  const outline = mapOutline();
   const cold = r.stations.nowColdest[0];
   const warm = r.stations.nowWarmest[0];
-  const hottest = r.stations.dayMax[0];
   const rain = r.stations.rain[0];
   const rain24 = r.stations.rain24;
-  const gust = r.stations.gust[0];
   const short = (x: StationRow) => capFirst(stationShort(x.nom));
   const es = lang === 'es';
 
@@ -257,57 +253,6 @@ export default async function RanquingsPage() {
             hora tancada, no aquest instant.
           </>
         )}
-        aside={r.now.length > 0 && (
-          /*
-            On fa fred i on fa calor, abans de les llistes.
-
-            La pàgina ensenyava els deu extrems de cada llista, i amb deu números
-            no es veu **on**: que el fred sigui al Pirineu i la calor a Ponent és
-            la meitat de la resposta d'aquesta pàgina, i era la meitat que no hi
-            era. Hi van les 187 amb dada, no els extrems, perquè el que un mapa
-            contesta és el repartiment.
-
-            Sense rètols: 187 noms superposats amaguen exactament el que el mapa
-            hauria d'ensenyar. Cada punt porta el seu al `title`.
-          */
-          <section className="card" aria-label={t('La temperatura de cada estació, ara', 'La temperatura de cada estación, ahora')}>
-            <p className="card-label">
-              {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
-              <img src="/icons/w/thermometer.svg" width={22} height={22} alt="" />
-              {t('Ara a Catalunya', 'Ahora en Cataluña')}
-            </p>
-            <PointsMap
-              outline={outline.features}
-              projection={outline.projection}
-              width={outline.width}
-              height={outline.height}
-              maxHeight={380}
-              scale={2}
-              ariaLabel={tr(lang,
-                `Mapa de Catalunya amb la temperatura de les ${r.now.length} estacions ara mateix`,
-                `Mapa de Cataluña con la temperatura de las ${r.now.length} estaciones ahora mismo`)}
-              points={r.now.map((s) => ({
-                key: s.codi,
-                lat: s.lat,
-                lon: s.lon,
-                fill: temperatureColor(s.t),
-                tip: `${s.nom}: ${num(s.t, 1)} °C`,
-              }))}
-            />
-            <TemperatureLegend lang={lang} />
-            {es ? (
-              <p className="source">
-                Cada punto es una estación con la lectura de ahora, sin corregir por el
-                desnivel: las de montaña salen frías porque están ahí.
-              </p>
-            ) : (
-              <p className="source">
-                Cada punt és una estació amb la lectura d&apos;ara, sense corregir pel
-                desnivell: les de muntanya surten fredes perquè hi són.
-              </p>
-            )}
-          </section>
-        )}
       >
         {/*
           Els dos titulars, en vidre i amb el color de la pròpia temperatura a la
@@ -349,35 +294,18 @@ export default async function RanquingsPage() {
                 </li>
               );
             })}
-            {hottest && (
-              <li className="stat">
-                <p className="stat-label">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
-                  <img src="/icons/w/thermometer.svg" width={20} height={20} alt="" />
-                  {t("Màxima d'avui", 'Máxima de hoy')}
-                </p>
-                <p className="stat-value tnum">{num(hottest.value, 1)}<small>°C</small></p>
-                <p className="stat-sub">
-                  <Link href={`/estacions/${hottest.codi}`}>{short(hottest)}</Link>
-                </p>
-              </li>
-            )}
-            {gust && (
-              <li className="stat">
-                <p className="stat-label">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- icona SVG de 2 kB */}
-                  <img src="/icons/w/wind.svg" width={20} height={20} alt="" />
-                  {t('Ratxa més forta', 'Racha más fuerte')}
-                </p>
-                <p className="stat-value tnum">{num(gust.value, 0)}<small>km/h</small></p>
-                <p className="stat-sub">
-                  <Link href={`/estacions/${gust.codi}`}>{short(gust)}</Link>
-                </p>
-              </li>
-            )}
           </ul>
         )}
       </PageHero>
+
+      <Section id="mapa" title={t("Els extrems, al mapa", 'Los extremos, en el mapa')}>
+        <ExtremesMap r={r} lang={lang} />
+        <div className="mt-4"><TemperatureLegend lang={lang} /></div>
+        <p className="source">
+          {t("Els punts petits són totes les estacions, amb la temperatura d'ara i sense corregir pel desnivell. La màxima i la mínima són des de la mitjanit; la ratxa, la de l'última lectura.",
+            'Los puntos pequeños son todas las estaciones, con la temperatura de ahora y sin corregir por el desnivel. La máxima y la mínima son desde medianoche; la racha, la de la última lectura.')}
+        </p>
+      </Section>
 
       {/* Les seccions, per saltar-hi. Són àncores: no cal cap script. */}
       <nav aria-label={t('Seccions', 'Secciones')} className="mt-6 mb-2">

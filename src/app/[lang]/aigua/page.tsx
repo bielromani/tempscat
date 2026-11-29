@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
+import { ReservoirTank, TankRow } from '@/components/ReservoirTank';
 import { PointsMap } from '@/components/PointsMap';
 import { mapOutline } from '@/lib/map';
 import { capFirst, dateFull, dateLong, deName, hourSpoken, int, num, placeName, signed } from '@/lib/format';
@@ -62,7 +63,7 @@ function townOf(raw: string): string | null {
   return /\(([^)]+)\)\s*$/.exec(raw)?.[1] ?? null;
 }
 
-/** Un embassament: el percentatge en gran, la barra i el que ha fet en 30 dies. */
+/** Un embassament: el percentatge en gran, el pantà en secció i el que ha fet en 30 dies. */
 function ReservoirCard({ r, lang }: { r: Reservoir; lang: Lang }) {
   const t = (ca: string, es: string) => tr(lang, ca, es);
   const trend = r.pct != null && r.pct30d != null ? r.pct - r.pct30d : null;
@@ -84,21 +85,7 @@ function ReservoirCard({ r, lang }: { r: Reservoir; lang: Lang }) {
         </p>
       </div>
 
-      {/* La barra es la lectura rápida; la cifra, la exacta. */}
-      <div
-        className="mt-3 h-2.5 overflow-hidden rounded-full"
-        style={{ background: 'var(--line-soft)' }}
-        role="img"
-        aria-label={t(`${num(r.pct, 1)} % de volum embassat`, `${num(r.pct, 1)} % de volumen embalsado`)}
-      >
-        <div
-          className="h-full rounded-full"
-          style={{
-            width: `${Math.max(1, Math.min(100, r.pct ?? 0))}%`,
-            background: reservoirColor(r.pct ?? 0),
-          }}
-        />
-      </div>
+      <ReservoirTank r={r} lang={lang} />
 
       <p className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-[12.5px] text-[var(--muted)]">
         <span>
@@ -195,6 +182,10 @@ export default async function AiguaPage({ searchParams }: { searchParams: Params
     ? (withPct.reduce((a, r) => a + ((r.volumeHm3 ?? 0) / ((r.pct ?? 1) / 100)) * ((r.pct30d ?? 0) / 100), 0)
       / capacity) * 100
     : null;
+
+  // De més capacitat a menys, en el mateix ordre que els dipòsits.
+  const capOf = (r: Reservoir) => (r.volumeHm3 ?? 0) / Math.max(0.01, (r.pct ?? 100) / 100);
+  const bySize = [...res.list].sort((a, b) => capOf(b) - capOf(a));
 
   const fullest = [...withPct].sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0))[0];
   const emptiest = [...withPct].sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0))[0];
@@ -315,7 +306,8 @@ export default async function AiguaPage({ searchParams }: { searchParams: Params
               {t('On són', 'Dónde están')}
             </p>
             <PointsMap
-              scale={2}
+              scale={1.7}
+              values={false}
               outline={outline.features}
               projection={outline.projection}
               width={outline.width}
@@ -332,20 +324,19 @@ export default async function AiguaPage({ searchParams }: { searchParams: Params
                   lat: r.lat,
                   lon: r.lon,
                   fill: reservoirColor(r.pct as number),
-                  ink: (r.pct as number) >= 55 ? 'oklch(100% 0 0)' : 'oklch(20% 0.02 250)',
-                  value: `${Math.round(r.pct as number)}`,
-                  label: reservoirName(r.name, lang),
+                  r: 9,
+                  label: `${reservoirName(r.name, lang)} ${Math.round(r.pct as number)}`,
                   tip: `${reservoirName(r.name, lang)}: ${num(r.pct, 1)} % · ${num(r.volumeHm3, 1)} hm³`,
                 }))}
               footer={lang === 'es' ? (
                 <>
                   El número es el porcentaje de volumen. El color va del ocre seco al
-                  azul lleno, y es el mismo de las barras de abajo.
+                  azul lleno, y es el mismo de los dibujos de abajo.
                 </>
               ) : (
                 <>
                   El número és el percentatge de volum. El color va de l&apos;ocre sec al
-                  blau ple, i és el mateix de les barres de sota.
+                  blau ple, i és el mateix dels dibuixos de sota.
                 </>
               )}
             />
@@ -416,9 +407,19 @@ export default async function AiguaPage({ searchParams }: { searchParams: Params
         </ul>
       </nav>
 
+      <Section id="diposits" title={t("On és l'aigua", 'Dónde está el agua')}>
+        <div className="card">
+          <TankRow list={res.list} lang={lang} />
+          <p className="source">
+            {t("Cada dipòsit és tan ample com l'aigua que hi cap, i està ple fins al percentatge d'ara: la superfície pintada és l'aigua que hi ha. Premeu-ne un per veure'l.",
+              'Cada depósito es tan ancho como el agua que le cabe, y está lleno hasta el porcentaje de ahora: la superficie pintada es el agua que hay. Pulse uno para verlo.')}
+          </p>
+        </div>
+      </Section>
+
       <Section id="embassaments" title={t(`Els ${res.list.length} embassaments`, `Los ${res.list.length} embalses`)}>
         <ul className="card-grid">
-          {res.list.map((r) => <ReservoirCard key={r.code} r={r} lang={lang} />)}
+          {bySize.map((r) => <ReservoirCard key={r.code} r={r} lang={lang} />)}
         </ul>
         <p className="source">
           {lang === 'es' ? (

@@ -41,6 +41,8 @@ export interface StationRow {
   nom: string;
   altitud: number | null;
   comarcaNom: string | null;
+  lat: number;
+  lon: number;
   value: number;
   /** Segundo número que da contexto: la mínima junto a la máxima, la hora, etc. */
   note?: string;
@@ -129,6 +131,8 @@ export async function rankings(): Promise<Rankings | null> {
     nom: s.nom,
     altitud: s.altitud,
     comarcaNom: s.comarcaNom ?? null,
+    lat: s.lat,
+    lon: s.lon,
     value,
     note,
     path: s.nearestLocation?.path,
