@@ -1390,6 +1390,53 @@ a.card, .card-link {
 }
 a.card:hover, .card-link:hover { background: oklch(100% 0 0 / 0.11); border-color: var(--line); }
 
+/*
+ * El mapa dels cims. Els punts són enllaços d'HTML damunt de l'SVG: així el nom
+ * es pot posar per sobre de tots els altres amb un `z-index`, que un SVG no té.
+ */
+.peak-map { position: relative; min-width: 720px; }
+.peak-map > svg { display: block; width: 100%; height: auto; }
+.peak-map > a {
+  position: absolute;
+  width: 18px; height: 18px;
+  margin: -9px 0 0 -9px;
+  display: grid; place-items: center;
+  text-decoration: none;
+}
+.peak-map > a > i {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  background: oklch(72% 0.12 235);
+}
+.peak-map > a[data-h="1"] > i { background: oklch(94% 0.03 230); }
+.peak-map > a[data-h="3"] > i { background: oklch(70% 0.13 150); }
+.peak-map > a > span {
+  position: absolute; bottom: 100%; left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  color: #fff;
+  background: oklch(24% 0.05 255);
+  border: 1px solid oklch(100% 0 0 / 0.25);
+  visibility: hidden;
+  pointer-events: none;
+}
+.peak-map > a:hover, .peak-map > a:focus-visible { z-index: 3; }
+.peak-map > a:hover > i, .peak-map > a:focus-visible > i { transform: scale(1.5); }
+.peak-map > a:hover > span, .peak-map > a:focus-visible > span { visibility: visible; }
+
+/* La targeta d'un cim: la silueta toca les vores. */
+a.peak-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.peak-card > svg { display: block; width: 100%; height: auto; }
+.peak-card > span { padding: 10px 14px 12px; }
+.peak-card b { display: block; font-weight: 600; line-height: 1.25; }
+.peak-card small { display: block; font-size: 12.5px; color: var(--muted); }
+.peak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+@media (min-width: 640px) { .peak-grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; } }
+
 /* Files dins d'una targeta: el nom a l'esquerra, la xifra a la dreta. */
 .rows { padding: 0; list-style: none; }
 .rows > li {

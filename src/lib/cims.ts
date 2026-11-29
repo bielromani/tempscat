@@ -26,6 +26,21 @@ export function allCims(): Cim[] {
   return cache;
 }
 
+export interface Silueta {
+  /** Des d'on es mira: «S», «SO»… */
+  from: string;
+  /** La carena del cim i la del fons, d'esquerra a dreta: vuit quilòmetres. */
+  near: number[];
+  far: number[];
+}
+
+let sky: Record<string, Silueta> | null = null;
+
+export function siluetaOf(slug: string): Silueta | null {
+  sky ??= JSON.parse(readFileSync(join(process.cwd(), 'data', 'build', 'cims-siluetes.json'), 'utf8')) as Record<string, Silueta>;
+  return sky[slug] ?? null;
+}
+
 export function cimBySlug(slug: string): Cim | undefined {
   return allCims().find((c) => c.slug === slug);
 }

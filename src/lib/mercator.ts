@@ -145,6 +145,19 @@ export function tileToMap(
 }
 
 /**
+ * La finestra del mapa d'un cim: uns vuit quilòmetres.
+ *
+ * Viu aquí pel mateix motiu que `tileWindow()`: la calculen el guió que baixa
+ * les tessel·les i la pàgina que les col·loca, i han de donar el mateix.
+ */
+export function cimBox(lat: number, lon: number, p: MapProjection): { x: number; y: number; w: number; h: number } {
+  const [x, y] = projectToMap(lon, lat, p);
+  // Quatre quilòmetres a cada banda, en unitats del mapa, a aquesta latitud.
+  const half = Math.abs(projectToMap(lon, lat + 4 / 111.2, p)[1] - y);
+  return { x: x - half, y: y - half * 0.8, w: half * 2, h: half * 1.6 };
+}
+
+/**
  * Quines tessel·les cobreixen una finestra del mapa, i a quin zoom.
  *
  * ## Per què viu aquí i no a cada costat

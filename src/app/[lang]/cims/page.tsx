@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { CimSilhouette } from '@/components/CimSilhouette';
 import { External } from '@/components/External';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import Link from '@/components/Link';
 import { PageHero } from '@/components/PageHero';
-import { PointsMap } from '@/components/PointsMap';
-import { allCims } from '@/lib/cims';
+import { allCims, siluetaOf } from '@/lib/cims';
 import { comarcaName, int, placeName } from '@/lib/format';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
 import { mapOutline } from '@/lib/map';
+import { projectToMap } from '@/lib/mercator';
 import { alternatesFor } from '@/lib/site';
 import { allComarques } from '@/lib/territory';
 import { AMBITS, anchorSlug, groupByZone, zoneLabel } from '@/lib/zones';
@@ -55,26 +56,40 @@ export default async function CimsPage() {
           { label: t('De més de 2.500 m', 'De más de 2.500 m'), value: int(cims.filter((c) => c.alt >= 2500).length) },
           { label: t('El més alt', 'La más alta'), value: int(cims[0].alt), unit: 'm', sub: placeName(cims[0].nom, lang) },
         ]}
-        aside={(
-          <PointsMap
-            scale={2}
-            outline={outline.features}
-            projection={outline.projection}
-            width={outline.width}
-            height={outline.height}
-            values={false}
-            ariaLabel={t('Mapa de Catalunya amb els cims', 'Mapa de Cataluña con las cimas')}
-            points={cims.map((c) => ({
-              key: c.slug,
-              lat: c.lat,
-              lon: c.lon,
-              r: 1.5 + c.alt / 1000,
-              fill: 'oklch(84% 0.07 230)',
-              tip: `${placeName(c.nom, lang)}, ${int(c.alt)} m`,
-            }))}
-          />
-        )}
       />
+
+      <section className="card mt-6" aria-labelledby="h-mapa">
+        <h2 id="h-mapa" className="card-label">{t('El mapa dels cims', 'El mapa de las cimas')}</h2>
+        <div className="scroll-x">
+          <div className="peak-map">
+            <svg viewBox={`0 0 ${outline.width} ${outline.height}`} aria-hidden="true">
+              {outline.features.map((f) => (
+                <path key={f.code} d={f.d} fill="var(--land)" stroke="var(--line)" strokeLinejoin="round" />
+              ))}
+            </svg>
+            {cims.map((c) => {
+              const [x, y] = projectToMap(c.lon, c.lat, outline.projection);
+              return (
+                <Link
+                  key={c.slug}
+                  href={`/cims/${c.slug}`}
+                  data-h={c.alt >= 2500 ? 1 : c.alt >= 1500 ? 2 : 3}
+                  style={{ left: `${((x / outline.width) * 100).toFixed(1)}%`, top: `${((y / outline.height) * 100).toFixed(1)}%` }}
+                >
+                  <i />
+                  <span>{placeName(c.nom, lang)} · {int(c.alt)} m</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+        <p className="source">
+          {t(
+            'Premeu un punt per veure el temps d’aquell cim. Blanc, 2.500 m o més; blau, de 1.500 a 2.500; verd, més baixos.',
+            'Pulse un punto para ver el tiempo de esa cima. Blanco, 2.500 m o más; azul, de 1.500 a 2.500; verde, más bajas.',
+          )}
+        </p>
+      </section>
 
       <nav aria-label={t('Zones', 'Zonas')} className="mb-2 mt-8">
         <ul className="chips">
@@ -87,19 +102,22 @@ export default async function CimsPage() {
       {zones.map(([z, list]) => (
         <section key={z} id={`zona-${anchorSlug(z)}`} className="section scroll-mt-4" aria-labelledby={`h-${anchorSlug(z)}`}>
           <h2 id={`h-${anchorSlug(z)}`} className="card-title mb-3">{zoneLabel(z, lang)}</h2>
-          <div className="card">
-            <ul className="rows rows-cols" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 17rem), 1fr))' }}>
-              {list.map((c) => (
+          <ul className="peak-grid">
+            {list.map((c) => {
+              const sil = siluetaOf(c.slug);
+              return (
                 <li key={c.slug}>
-                  <Link href={`/cims/${c.slug}`} className="min-w-0">
-                    <span className="row-title">{placeName(c.nom, lang)}</span>
-                    <span className="row-sub">{comarcaName(comarques.get(c.comarca) ?? '', lang)}</span>
+                  <Link href={`/cims/${c.slug}`} className="card peak-card">
+                    {sil && <CimSilhouette s={sil} alt={c.alt} />}
+                    <span>
+                      <b>{placeName(c.nom, lang)}</b>
+                      <small>{int(c.alt)} m · {comarcaName(comarques.get(c.comarca) ?? '', lang)}</small>
+                    </span>
                   </Link>
-                  <span className="tnum shrink-0 font-semibold">{int(c.alt)} m</span>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </section>
       ))}
 

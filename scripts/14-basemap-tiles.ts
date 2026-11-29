@@ -57,7 +57,7 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import {
-  fitBox, latToTileY, lonToTileX, projectToMap, tileWindow, type MapProjection,
+  cimBox, fitBox, latToTileY, lonToTileX, projectToMap, tileWindow, type MapProjection,
 } from '../src/lib/mercator.ts';
 import { fetchWithRetry, throttledMap } from './lib/http.ts';
 import { CACHE, markForPublish, publish } from './lib/store.ts';
@@ -180,6 +180,14 @@ async function main() {
 
   console.log(`${routes.length} itineraris · ${wanted.size} tessel·les diferents`);
   console.log(`Per zoom: ${Object.entries(perZoom).sort().map(([z, n]) => `${z}=${n}`).join(' · ')}`);
+
+  // La finestra de cada cim, la mateixa que calcula `CimMap`.
+  const { cims } = JSON.parse(readFileSync(build('cims.json'), 'utf8')) as { cims: Array<{ lat: number; lon: number }> };
+  for (const c of cims) {
+    for (const t of tileWindow(cimBox(c.lat, c.lon, map.projection), map.projection, BASE_ZOOMS, BASE_MAX_TILES)) {
+      wanted.set(`${t.z}/${t.x}/${t.y}`, t);
+    }
+  }
 
   // I el país sencer als zooms baixos, per al mapa que es pot moure.
   const before = wanted.size;

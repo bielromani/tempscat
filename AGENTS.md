@@ -1919,3 +1919,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   del temps és `AltitudeWeather.tsx`, el mateix dels itineraris. L'article surt de
   `withArticle()` —«al Puigmal»— i en castellà va en minúscula («en el Puigmal»). La llista no
   ensenya temperatures: serien les 43 comarques de predicció en una pàgina.
+  El dibuix (29 de novembre de 2026): `18-cims.ts` treu la **silueta real** de cada cim del model
+  d'elevació —des de la direcció on més destaca— a `cims-siluetes.json`; `CimPanorama` hi posa
+  la temperatura a cada alçada, la isozero i la cota de neu, amb el mateix càlcul que la targeta
+  d'ara; `CimMap` és el topogràfic, amb la finestra de `cimBox()` de `mercator.ts`, que també fa
+  servir `data:base`. El mapa de `/cims` són enllaços d'HTML damunt de l'SVG, sense script.
