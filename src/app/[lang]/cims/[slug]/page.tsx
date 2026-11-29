@@ -124,27 +124,31 @@ export default async function CimPage({ params }: Params) {
 
       {routes.length > 0 && (
         <Section id="itineraris" title={t('Itineraris que hi passen', 'Rutas que pasan por aquí')}>
-          <ul className="card rows">
-            {routes.map((r) => (
-              <li key={r.slug}>
-                <Link href={`/senderisme/rutes/${r.slug}`}>{[refApart(r), r.name].filter(Boolean).join(' · ')}</Link>
-                <span className="tnum">{num(r.km, 1)} km</span>
-              </li>
-            ))}
-          </ul>
+          <div className="card">
+            <ul className="rows">
+              {routes.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/senderisme/rutes/${r.slug}`}>{[refApart(r), r.name].filter(Boolean).join(' · ')}</Link>
+                  <span className="tnum shrink-0 whitespace-nowrap">{num(r.km, 1)} km</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       )}
 
       {near.length > 0 && (
         <Section id="propers" title={t('Cims propers', 'Cimas próximas')} action={{ href: '/cims', label: t('Tots els cims', 'Todas las cimas') }}>
-          <ul className="card rows">
-            {near.map(({ cim: c, km }) => (
-              <li key={c.slug}>
-                <Link href={`/cims/${c.slug}`}>{placeName(c.nom, lang)} · {int(c.alt)} m</Link>
-                <span className="tnum">{num(km, 1)} km</span>
-              </li>
-            ))}
-          </ul>
+          <div className="card">
+            <ul className="rows">
+              {near.map(({ cim: c, km }) => (
+                <li key={c.slug}>
+                  <Link href={`/cims/${c.slug}`}>{placeName(c.nom, lang)} · {int(c.alt)} m</Link>
+                  <span className="tnum shrink-0 whitespace-nowrap">{num(km, 1)} km</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       )}
 

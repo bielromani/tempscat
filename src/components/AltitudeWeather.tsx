@@ -198,12 +198,12 @@ export async function AltitudeWeather({ base, altM, minM = null, title, lang }: 
                 {lang === 'es' ? (
                   <p className="source">
                     La temperatura es la de {int(altM)} m, subida desde el punto de predicción
-                    <>—<Link href={base.path} className="text-[var(--ink-2)]">{placeName(base.nom, lang)}</Link>, a {int(base.altitud ?? 0)} m—</>; la lluvia y el viento son los de allí, sin subir.
+                    <> —<Link href={base.path} className="text-[var(--ink-2)]">{placeName(base.nom, lang)}</Link>, a {int(base.altitud ?? 0)} m—</>; la lluvia y el viento son los de allí, sin subir.
                   </p>
                 ) : (
                   <p className="source">
                     La temperatura és la de {int(altM)} m, pujada des del punt de predicció
-                    <>—<Link href={base.path} className="text-[var(--ink-2)]">{base.nom}</Link>, a {int(base.altitud ?? 0)} m—</>; la pluja i el vent són els d&apos;allà, sense pujar.
+                    <> —<Link href={base.path} className="text-[var(--ink-2)]">{base.nom}</Link>, a {int(base.altitud ?? 0)} m—</>; la pluja i el vent són els d&apos;allà, sense pujar.
                   </p>
                 )}
               </section>
