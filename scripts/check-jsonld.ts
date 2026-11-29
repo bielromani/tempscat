@@ -34,6 +34,7 @@ const PAGES = [
   '/maresme/malgrat-de-mar',
   '/estacions/C7',
   '/senderisme/rutes/eix/gr-92',
+  '/cims/puigmal',
 ];
 
 /** Lo que cada una tiene que llevar, como mínimo. */
@@ -44,6 +45,7 @@ const EXPECTED: Record<string, string[]> = {
   '/maresme/malgrat-de-mar': ['WebSite', 'Place', 'BreadcrumbList'],
   '/estacions/C7': ['WebSite', 'BreadcrumbList'],
   '/senderisme/rutes/eix/gr-92': ['WebSite', 'BreadcrumbList'],
+  '/cims/puigmal': ['WebSite', 'Place', 'BreadcrumbList'],
 };
 
 const base = (process.argv[2] ?? 'https://tempscat.cat').replace(/\/$/, '');

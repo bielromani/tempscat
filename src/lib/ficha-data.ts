@@ -46,7 +46,7 @@ export async function fichaData(loc: Location, lang: Lang = 'ca', preview = fals
     water, airStation, sea, cameras, resort,
   ] = await Promise.all([
     currentFor(loc),
-    forecastFor(loc),
+    forecastFor(loc, undefined, preview),
     historyFor(loc),
     warningsFor(loc),
     airQualityFor(loc, lang),

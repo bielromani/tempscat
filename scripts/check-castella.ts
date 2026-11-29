@@ -70,6 +70,9 @@ const PAGES = [
   '/aire',
   '/senderisme',
   '/senderisme/rutes',
+  '/cims',
+  '/cims/puigmal',
+  '/cims/la-mola',
   '/cameres',
   '/dades',
   '/dades/encert',
@@ -137,6 +140,7 @@ const ALLOW: Array<[RegExp, string]> = [
   [/Servei Meteorològic de Catalunya/g, 'nombre propio del Meteocat'],
   [/Agència Catalana de l['’]Aigua/g, 'nombre propio de la ACA'],
   [/Protecció Civil/g, 'nombre propio'],
+  [/coll d['’]Estenalles/g, 'topónimo, dentro de un nombre de ruta ya corregido'],
   [/Ferrocarrils de la Generalitat de Catalunya/g, 'nombre propio de FGC'],
   [/Generalitat de Catalunya/g, 'nombre propio'],
   [/Institut Cartogràfic i Geològic de Catalunya/g, 'nombre propio del ICGC'],
@@ -170,7 +174,7 @@ const NAME_KEYS = new Set([
 /** El territorio, que se versiona y está siempre en el disco. */
 const BUILD = [
   'data/build/locations.json', 'data/build/stations.json', 'data/build/comarques.json',
-  'data/build/barris.json', 'data/build/routes.json',
+  'data/build/barris.json', 'data/build/routes.json', 'data/build/cims.json',
 ];
 
 /**

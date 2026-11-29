@@ -89,6 +89,70 @@ const OVERPASS = 'https://overpass-api.de/api/interpreter';
 /** Les xarxes que es publiquen: nacional (GR) i regional (PR-C). */
 const NETWORKS = new Set(['nwn', 'rwn']);
 
+/*
+ * ── Els de xarxa local que sí que es publiquen ──────────────────────────────
+ *
+ * N'hi ha 616 amb nom i la majoria són passejades municipals que ningú no busca
+ * pel nom. En surten tres colles: els **SL-C** homologats de cinc quilòmetres o
+ * més, els camins numerats de la **Cerdanya** (`TC…`) i una llista triada a mà
+ * d'excursions conegudes, amb el nom exacte d'OSM.
+ *
+ * El seu codi no fa mai eix: «SL-C 31» el comparteixen camins de pobles
+ * diferents, que no són etapes de res.
+ */
+const LOCAL_MIN_M = 5_000;
+const LOCAL_PICKED = new Set([
+  'Del Monestir a Sant Jeroni', 'Volta a l\'Estany', 'Pic de Bacanère',
+  "1 Fageda d'en Jordà - Volcà de Santa Margarida - Volcà del Croscat", "2 La Fageda d'en Jordà",
+  'Camí Natural del Port de Vielha', 'Camí natural de Montfalcó al Congost de Mont-rebei',
+  'Congost de Mont-rebei', 'La Pertusa-Congost de Mont-rebei', 'Carrerada de Sant Pere de Rodes',
+  'Balcó de la Garrotxa', "L'Alta Garrotxa de Vayreda", 'Camí Ral de Vallfogona a Ripoll',
+  "Del solell a l'obaga. Collserola", 'Els dos castells. De Sant Feliu al Papiol per Molins de Rei',
+  'Camins de Verdaguer', 'Portbou-Querroig', 'Folgueroles - Casol de Puigcastellet - Pla de Savassona',
+  'Folgueroles-Salt de la Minyona-Tavèrnoles', 'Vilanova de Sau-Rupit', 'Vilanova de Sau-Sant Romà de Sau',
+  "Sant Julià de Vilatorta-Puig l'Agulla", "Oix-Grau d'Escales", 'Camí dels Carlins',
+  'Núria-Queralbs per pastures i camins miners', "Mirador de la Vall d'en Bas i la Garrotxa",
+  'Itinerari Forestal de Fontmartina', "L'empedrat de Morou (variant)", "L'empedrat de Morou",
+  'El Balcó de Mieres', 'Mitja Marató Mare de Déu del Mont (MdM)', 'Itinerari megalític de Campmany',
+  'Volta al Pantà de Santa Fe', 'Marxa dels dòlmens i ruta dels estanys',
+  "Del Coll d'Estenalles a Mura", 'Estanys de la Pera', 'Pic del Moixeró', 'Camí de Rus',
+  'Estany de Montcortès i Bosc Encantat', 'Camí de les Veus del Pamano',
+  'Sant Serni del Grau-Santuari del Lord', 'Fageda de Carlac', 'Els 7 llacs de Colomèrs',
+  'Antics camins de monjos', "L'altiplà de Collsacabra", 'Campdevànol-Ripoll pel camí ral',
+  'Ruta de la Transllena', 'Congost del Mu', "Estany d'Ivars i Vila-sana", 'Pantà d\'Utxesa',
+  'Via Romana del Capsacosta des del Pas dels Traginets', 'Camins de Pedra Tosca',
+  'De la Torre de Fontaubella a Llaberia', 'Vilella Baixa-La Figuera-Cabacés. El vi i l\'oli del Bisbe',
+  'Els Miralls de la Muntanya. Cornudella de Montsant', 'Romànic i natura a la Vall del Rigart',
+  'De Llaés al Castell de Milany', "Trescant per la Serra de Puig d'Estela", "Pels veïnats de l'Alt Freser",
+  'Beget i Rocabruna pels camins de contrabandistes', 'De Setcases a Vilallonga de Ter',
+  "L'ànima de Montsant", 'la Morera de Montsant', 'Santa Pau, ruta dels gorgs', 'Volcà Racó i Parc Nou',
+  'Vells camins de Batet', "D'Adri al Santuari de Rocacorba", 'Volcà de la Banya del Boc',
+  'El Puig i l\'ermita de Sant Roc de la Barroca', 'Ribes de Freser-El Baell-Campelles',
+  'Ogassa-Sant Martí Surroca', "L'Esquirol, Salts i Gorgues",
+  'Sant Feliu de Pallerols-Sant Pere Sacosta-La Salut', 'Oix-Santa Bàrbara de Pruneres',
+  'Cantonigrós-Aiats-Santuari de Cabrera', 'Vidrà-Puig de les Àligues', "Espinelves, volta a l'avetar",
+  'Rupit-Cinglera Casadevall-Salt Sallent-Sant Joan Fàbregues',
+  'Sant Feliu de Guixols-Pedralta-Sant Benet', 'Vulpellac-Clots de Sant Julià-Peratallada',
+  'Setcases, volta al riu Carboner', 'La Vajol al Santuari i al Puig de les Salines',
+  'Sant Quirze de Colera, per la cresta i les carenes',
+  'Port de la Selva a Sant Pere de Rodes i Selva de Mar', "Volta pels boscos de Sant Joan de l'Erm",
+  'Castellbò-Sendes-Solanell', 'Ars-Refugi Ras de Conques', 'Corb i Sant Honorat',
+  "De les Cases de Posada a Busa pel Grau de l'Areny", "Vall d'Ora-Pla de Busa-Capolatell",
+  'Port del Comte i Pedrò dels Quatre Batlles', 'Congost de Collegats', 'Colls de Sant Roc. Adons',
+  'Borén-Àrreu', 'Volta al Pantà de Sant Ponç', 'Santuari de Lord pel Tossal de Vallonga',
+  'Barranc del Bosc i Roca Regina', 'Morral de Pena-Roja. Tivissa', 'Ermita de Sant Blai. Tivissa',
+  'Ruta de l’Avenc', 'Barcelona als peus - De Tore Baró al Tibidabo', "L'Obaga de Collserola",
+  'Argentona-Castell de Burriac', "M1 - Itinerari El Collbaix", "M5 - Itinerari Els cingles del Llobregat",
+  'Prullans - La Clota - Cova d\'Anes', 'Béixec - Estana - Pla de l\'Àliga',
+  'Ruta de l’Estany a les coves de Serinyà', 'Ruta de la platja d’Espolla i Usall',
+  'Comabona des del Coll de Bauma per la Pleta de Guilla', 'Vilasar de Dalt-Roca d\'en Toni',
+  'Puigcerdà Camí del Segre ermita de Sant Marc', 'Penyafort-Castellet', 'Agricultura al Delta del Llobregat',
+]);
+
+function isLocalPick(t: OsmTags): boolean {
+  return /^SL/.test(t.ref ?? '') || /^TC\d/.test(t.ref ?? '') || LOCAL_PICKED.has(t.name);
+}
+
 /** Relacions per lot de geometria. Amb vint-i-cinc cada resposta són uns 3 MB. */
 const BATCH = 25;
 
@@ -437,6 +501,7 @@ function stitch(lines: Array<Array<{ lat: number; lon: number }>>): {
   const key = (p: { lat: number; lon: number }) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`;
 
   const pending = lines.map((l) => l.slice());
+  const ends = pending.map((l) => [key(l[0]), key(l[l.length - 1])]);
   const used = new Set<number>();
 
   let best: Array<{ lat: number; lon: number }> = [];
@@ -446,6 +511,7 @@ function stitch(lines: Array<Array<{ lat: number; lon: number }>>): {
 
     const taken = new Set<number>([seed]);
     let chain = pending[seed].slice();
+    let [head, tail] = ends[seed];
 
     let grew = true;
     while (grew) {
@@ -453,10 +519,7 @@ function stitch(lines: Array<Array<{ lat: number; lon: number }>>): {
       for (let i = 0; i < pending.length; i++) {
         if (taken.has(i)) continue;
         const w = pending[i];
-        const head = key(chain[0]);
-        const tail = key(chain[chain.length - 1]);
-        const a = key(w[0]);
-        const b = key(w[w.length - 1]);
+        const [a, b] = ends[i];
 
         if (tail === a) chain = chain.concat(w.slice(1));
         else if (tail === b) chain = chain.concat(w.slice(0, -1).reverse());
@@ -464,6 +527,8 @@ function stitch(lines: Array<Array<{ lat: number; lon: number }>>): {
         else if (head === a) chain = w.slice(1).reverse().concat(chain);
         else continue;
 
+        head = key(chain[0]);
+        tail = key(chain[chain.length - 1]);
         taken.add(i);
         grew = true;
       }
@@ -476,6 +541,60 @@ function stitch(lines: Array<Array<{ lat: number; lon: number }>>): {
   }
 
   return { chain: best, covered: total > 0 ? lengthM([best]) / total : 0 };
+}
+
+/**
+ * Els que no cusen al primer intent: sense les vies que OSM marca com a accés o
+ * alternativa —21 de les 99 de Carros de Foc pugen als refugis— i acceptant
+ * talls curts entre vies, que són passos mal mapats i no un altre camí. Es prova
+ * de més estricte a menys i fins a 300 m; més enllà, el tros seria inventat.
+ *
+ * Enganxa sempre la via més propera, i només val si hi entra el 95 % del camí.
+ */
+function sewLoose(rel: OsmRelationGeom): { chain: Array<{ lat: number; lon: number }>; covered: number; lines: Array<Array<{ lat: number; lon: number }>> } | null {
+  const lines = (rel.members ?? [])
+    .filter((m) => m.type === 'way' && m.geometry && m.geometry.length > 1
+      && !/alternative|excursion|approach|connection|link/.test(m.role))
+    .map((m) => m.geometry as Array<{ lat: number; lon: number }>);
+  const total = lengthM(lines);
+  // Un GR sencer són milers de vies i no se'n treu un sol fil: no val els minuts que costa.
+  if (!total || lines.length > 400) return null;
+  const d = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => distanceM(a.lat, a.lon, b.lat, b.lon);
+  for (const gap of [12, 60, 150, 300]) {
+    let best: Array<{ lat: number; lon: number }> = [];
+    let bestLen = 0;
+    // Amb vint-i-cinc llavors repartides n'hi ha prou: les altres cauen dins d'alguna cadena.
+    for (let seed = 0; seed < lines.length; seed += Math.ceil(lines.length / 25)) {
+      const taken = new Set([seed]);
+      let chain = lines[seed].slice();
+      let len = lengthM([chain]);
+      for (;;) {
+        const head = chain[0];
+        const tail = chain[chain.length - 1];
+        let m: { i: number; k: number; d: number } | null = null;
+        for (let i = 0; i < lines.length; i++) {
+          if (taken.has(i)) continue;
+          const a = lines[i][0];
+          const b = lines[i][lines[i].length - 1];
+          [d(tail, a), d(tail, b), d(head, b), d(head, a)].forEach((x, k) => {
+            if (x <= gap && (!m || x < m.d - 5)) m = { i, k, d: x };
+          });
+        }
+        const hit = m as { i: number; k: number } | null;
+        if (!hit) break;
+        const w = lines[hit.i];
+        if (hit.k === 0) chain = chain.concat(w);
+        else if (hit.k === 1) chain = chain.concat(w.slice().reverse());
+        else if (hit.k === 2) chain = w.concat(chain);
+        else chain = w.slice().reverse().concat(chain);
+        taken.add(hit.i);
+        len += lengthM([w]);
+      }
+      if (len > bestLen) { bestLen = len; best = chain; }
+    }
+    if (bestLen / total >= PROFILE_MIN_COVERED) return { chain: best, covered: bestLen / total, lines };
+  }
+  return null;
 }
 
 /** Douglas-Peucker sobre metres, per no publicar cada node d'OSM. */
@@ -549,11 +668,25 @@ out tags;`;
   console.log(`Senyalitzades amb nom (nwn + rwn): ${wanted.length}\n`);
 
   // ── 2. La geometria, en lots ─────────────────────────────────────────────
+  const local = all.elements.filter(
+    (r) => r.tags?.name && r.tags.network && !NETWORKS.has(r.tags.network) && isLocalPick(r.tags),
+  );
+  const localIds = new Set(local.map((r) => r.id));
+  console.log(`Locals triats: ${local.length}`);
+  const missing = [...LOCAL_PICKED].filter((n) => !local.some((r) => r.tags?.name === n));
+  if (missing.length) console.log(`  que ja no hi són: ${missing.join(' · ')}`);
+
+  // Els lots de sempre primer i els locals a part: els fitxers desats van pel
+  // primer identificador, i barrejant-los canviaria què hi ha a cada un.
   const ids = wanted.map((r) => r.id);
+  const lots: number[][] = [];
+  for (const list of [ids, local.map((r) => r.id)]) {
+    for (let i = 0; i < list.length; i += BATCH) lots.push(list.slice(i, i + BATCH));
+  }
+  wanted.push(...local);
   const geoms = new Map<number, OsmRelationGeom>();
 
-  for (let i = 0; i < ids.length; i += BATCH) {
-    const chunk = ids.slice(i, i + BATCH);
+  for (const [i, chunk] of lots.entries()) {
     const file = `osm-routes/geom-${chunk[0]}.json`;
     const cached = existsSync(raw(file));
 
@@ -562,12 +695,20 @@ out tags;`;
     for (const el of batch.elements) if (el.type === 'relation') geoms.set(el.id, el);
 
     process.stdout.write(
-      `\r  geometria: ${Math.min(i + BATCH, ids.length)}/${ids.length}`
+      `\r  geometria: ${i + 1}/${lots.length} lots`
       + `${cached ? ' (del disc)' : ''}          `,
     );
     // Overpass és gratuït i compartit. Si el lot ha vingut del disc no hi ha
     // res a esperar; si l'hem demanat, se li dona aire.
     if (!cached) await sleep(2_000);
+  }
+  // Un lot desat pot ser d'una llista anterior, i llavors li falta algú: es demana
+  // a part. Sense això, l'itinerari desapareix com si OSM no en tingués el traçat.
+  const absent = wanted.map((r) => r.id).filter((id) => !geoms.has(id));
+  if (absent.length) {
+    const query = `[out:json][timeout:200];\nrel(id:${absent.join(',')});\nout geom;`;
+    const batch = await overpass(query, `osm-routes/geom-extra-${absent[0]}-${absent.length}.json`);
+    for (const el of batch.elements) if (el.type === 'relation') geoms.set(el.id, el);
   }
   process.stdout.write('\n\n');
 
@@ -655,6 +796,7 @@ out tags;`;
   const routes: Route[] = [];
   const dropped: string[] = [];
   const disagree: string[] = [];
+  const mended: string[] = [];
   /*
    * La geometria va per `osmId`, **no pel slug**.
    *
@@ -683,7 +825,7 @@ out tags;`;
 
   for (const rel of wanted) {
     const geom = geoms.get(rel.id);
-    const lines = geom ? linesOf(geom) : [];
+    let lines = geom ? linesOf(geom) : [];
     const tags = rel.tags as OsmTags;
 
     if (!lines.length) {
@@ -691,8 +833,14 @@ out tags;`;
       continue;
     }
 
+    let sewn = stitch(lines);
+    if (sewn.covered < PROFILE_MIN_COVERED && geom) {
+      const again = sewLoose(geom);
+      if (again) { lines = again.lines; sewn = again; mended.push(tags.name); }
+    }
+
     const metres = lengthM(lines);
-    if (metres < MIN_LENGTH_M) {
+    if (metres < (/^SL/.test(tags.ref ?? '') && localIds.has(rel.id) ? LOCAL_MIN_M : MIN_LENGTH_M)) {
       dropped.push(`${tags.name}: ${(metres / 1000).toFixed(1)} km, massa curt`);
       continue;
     }
@@ -731,7 +879,7 @@ out tags;`;
      * cusen els extrems; el que no cus prou, no en té.
      */
     const trace = lines.map((l) => simplify(l, TRACE_TOL_M));
-    const { chain, covered } = stitch(lines);
+    const { chain, covered } = sewn;
 
     /*
      * Per quin cap comença. La cadena surt en el sentit que toca a la costura,
@@ -838,7 +986,8 @@ out tags;`;
       slug: slugOf(tags.ref ?? null, tags.name),
       name: tags.name,
       ref: tags.ref ?? null,
-      network: tags.network,
+      // Els triats de xarxa local van tots com a locals, digui el que digui OSM.
+      network: localIds.has(rel.id) ? 'lwn' : tags.network,
       km,
       kmTagged: taggedOk ? tagged : null,
       /*
@@ -893,7 +1042,7 @@ out tags;`;
    */
   const family = new Map<string, typeof routes>();
   for (const r of routes) {
-    if (!r.ref) continue;
+    if (!r.ref || r.network === 'lwn') continue;
     if (!family.has(r.ref)) family.set(r.ref, []);
     family.get(r.ref)!.push(r);
   }
@@ -955,6 +1104,7 @@ Eixos: ${axes} codis amb més d'una etapa`
     if (disagree.length > 8) console.log(`  …i ${disagree.length - 8} més`);
   }
 
+  console.log(`\nCosits saltant talls o sense els accessos: ${mended.length}\n  ${mended.join(' · ')}`);
   const withHeight = routes.filter((r) => r.minM != null).length;
   const s = dem.stats();
   console.log(

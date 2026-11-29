@@ -37,10 +37,11 @@
  *
  * ## Restricció
  *
- * Només importa `weather-codes.ts`, que no importa res: el fa servir el worker
+ * Només importa `weather-codes.ts` i `rain-soon.ts`, que no importen res: el fa servir el worker
  * del radar (amb `.ts`) i la pàgina.
  */
 import { weatherCode } from './weather-codes.ts';
+import { verdictOf, type OperaPoints } from './rain-soon.ts';
 
 export const RADAR_NOW_SHARD = 'radar-ara';
 
@@ -176,6 +177,35 @@ export function radarVerdict(
     const code = snow ? (here < 30 ? 71 : 73) : here < 30 ? 61 : here < 40 ? 63 : 65;
     const rate = Math.round(dbzToMmH(here) * 10) / 10;
     return { weatherCode: code, precipitation: Math.max(hour.precipitation ?? 0, rate), by: 'radar-wet' };
+  }
+  return null;
+}
+
+/**
+ * El mateix amb el radar europeu, que és el de la targeta quan s'hi ensenya la
+ * previsió. El criteri és **el de la targeta** (`rain-soon.ts`): si l'un deia
+ * «ara hi plou» i l'altre no, la fitxa es contradiria a un pam de distància.
+ *
+ * Sense entrada, el punt no té pluja a menys de 30 km.
+ */
+export function operaVerdict(
+  hour: { weatherCode: number | null; cloudCover: number | null; temperature: number | null; precipitation: number | null },
+  obs: OperaPoints['points'][string] | undefined,
+): RadarVerdict | null {
+  if (hour.weatherCode == null) return null;
+  const wetModel = WET_GROUPS.has(weatherCode(hour.weatherCode).group);
+  const [series, km] = obs ?? [null, null, null];
+  const v = series ? verdictOf(series) : null;
+  if (v?.kind === 'now') {
+    if (wetModel) return null;
+    const snow = hour.temperature != null && hour.temperature <= 1;
+    const code = snow ? (v.level < 2 ? 71 : 73) : [61, 63, 65, 65][v.level - 1];
+    const rate = [0.5, 2, 8, 20][v.level - 1];
+    return { weatherCode: code, precipitation: Math.max(hour.precipitation ?? 0, rate), by: 'radar-wet' };
+  }
+  // A tocar i sense veredicte, el model es queda com és: és la vora d'un ruixat.
+  if (wetModel && (v != null || km == null || km > 2)) {
+    return { weatherCode: dryCode(hour.cloudCover), precipitation: 0, by: 'radar-dry' };
   }
   return null;
 }

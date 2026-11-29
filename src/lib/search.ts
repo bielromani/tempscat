@@ -5,6 +5,7 @@ import { gaugeName, reservoirName, reservoirs, riverGauges } from './water';
 import { mountainView } from './mountain';
 import { allCameras } from './cameras';
 import { allRoutes } from './routes';
+import { allCims } from './cims';
 import { fold, match, matchWithContext } from './search-match';
 import { deName, placeName } from './format';
 import { sections } from './nav';
@@ -32,7 +33,7 @@ export type { SearchKind } from './search-kinds';
  * Tot alhora, perquè qui escriu «Cadaqués» no sap ni li importa si això és un
  * municipi, una platja o una estació. Hi entren les poblacions, les comarques,
  * les estacions de la XEMA, les platges, els embassaments, els aforaments, les
- * estacions d'esquí, les càmeres, els itineraris i les pàgines del lloc.
+ * estacions d'esquí, les càmeres, els itineraris, els cims i les pàgines del lloc.
  *
  * ## La consulta és una llista de paraules, no una subcadena
  *
@@ -79,6 +80,7 @@ const WEIGHT: Record<SearchKind, number> = {
   esqui: 5,
   embassament: 3,
   platja: -2,
+  cim: 2,
   itinerari: -3,
   estacio: -4,
   camera: -5,
@@ -187,6 +189,11 @@ export async function search(raw: string, lang: Lang = 'ca'): Promise<SearchResu
     // El codi també és un nom: qui escriu «gr 11» busca el GR-11, no un text.
     const m = Math.max(match(q, r.name), r.ref ? match(q, r.ref) : 0);
     add('itinerari', m, r.name, `/senderisme/rutes/${r.slug}`, r.ref ?? undefined);
+  }
+
+  // ── Cims ──────────────────────────────────────────────────────────────────
+  for (const c of allCims()) {
+    add('cim', match(q, c.nom), place(c.nom), `/cims/${c.slug}`, `${comarcaNom.get(c.comarca) ?? ''} · ${c.alt} m`);
   }
 
   // ── Pàgines del lloc ──────────────────────────────────────────────────────

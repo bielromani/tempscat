@@ -103,6 +103,7 @@ export function cleanRouteName(name: string): string {
     .replace(/\s+:\s*/g, ': ')
     .replace(/\bEtapa(\d)/g, 'Etapa $1')
     .replace(/(?<![\p{L}])(\p{L}{3,}) \1(?![\p{L}])/gu, '$1')
+    .replace(/(?<![\p{L}])de el (?=\p{L})/gu, 'del ')
     .replace(/''/g, "'")
     .replace(/\s{2,}/g, ' ')
     .trim();
@@ -121,11 +122,13 @@ function load(): RoutesFile {
 export const NETWORK_LABEL: Record<string, string> = {
   nwn: 'gran recorregut',
   rwn: 'petit recorregut',
+  lwn: 'sender local',
 };
 
 const NETWORK_LABEL_ES: Record<string, string> = {
   nwn: 'gran recorrido',
   rwn: 'pequeño recorrido',
+  lwn: 'sendero local',
 };
 
 export function networkLabel(network: string, lang: Lang = 'ca'): string {

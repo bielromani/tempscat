@@ -1,0 +1,1788 @@
+{
+ "builtAt": "2026-11-29T09:50:13.806Z",
+ "source": "Wikidata",
+ "license": "CC0",
+ "cims": [
+  {
+   "slug": "pica-d-estats",
+   "nom": "Pica d'Estats",
+   "full": "la Pica d'Estats",
+   "alt": 3143,
+   "lat": 42.6669,
+   "lon": 1.3979,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q1537733",
+   "routes": [
+    "porta-del-cel"
+   ]
+  },
+  {
+   "slug": "pic-de-sotllo",
+   "nom": "Pic de Sotllo",
+   "full": "el Pic de Sotllo",
+   "alt": 3073,
+   "lat": 42.6687,
+   "lon": 1.3875,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q3087278",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-comaloforno",
+   "nom": "Pic de Comaloforno",
+   "full": "el Pic de Comaloforno",
+   "alt": 3029,
+   "lat": 42.5914,
+   "lon": 0.8278,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q2984642",
+   "routes": []
+  },
+  {
+   "slug": "besiberri-sud",
+   "nom": "Besiberri Sud",
+   "full": "el Besiberri Sud",
+   "alt": 3023,
+   "lat": 42.5938,
+   "lon": 0.826,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q8531381",
+   "routes": []
+  },
+  {
+   "slug": "punta-alta-de-comalesbienes",
+   "nom": "Punta Alta de Comalesbienes",
+   "full": "la Punta Alta de Comalesbienes",
+   "alt": 3014,
+   "lat": 42.5857,
+   "lon": 0.8803,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q7260504",
+   "routes": []
+  },
+  {
+   "slug": "tuc-de-molieres",
+   "nom": "Tuc de Molières",
+   "full": "el Tuc de Molières",
+   "alt": 3010,
+   "lat": 42.6295,
+   "lon": 0.6986,
+   "comarca": "39",
+   "zone": "2524300011502",
+   "qid": "Q6743484",
+   "routes": []
+  },
+  {
+   "slug": "besiberri-nord",
+   "nom": "Besiberri Nord",
+   "full": "el Besiberri Nord",
+   "alt": 3008,
+   "lat": 42.6053,
+   "lon": 0.8263,
+   "comarca": "05",
+   "zone": "2524300011502",
+   "qid": "Q4896265",
+   "routes": []
+  },
+  {
+   "slug": "rodo-de-canalbona",
+   "nom": "Rodó de Canalbona",
+   "full": "el Rodó de Canalbona",
+   "alt": 3004,
+   "lat": 42.6626,
+   "lon": 1.4017,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q7357513",
+   "routes": []
+  },
+  {
+   "slug": "besiberri-del-mig",
+   "nom": "Besiberri del Mig",
+   "full": "el Besiberri del Mig",
+   "alt": 2995,
+   "lat": 42.5999,
+   "lon": 0.825,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q4896263",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-peguera",
+   "nom": "Pic de Peguera",
+   "full": "el Pic de Peguera",
+   "alt": 2983,
+   "lat": 42.5405,
+   "lon": 1.012,
+   "comarca": "26",
+   "zone": "2522710006900",
+   "qid": "Q7190465",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-la-pala-alta-de-sarrade",
+   "nom": "Pic de la Pala Alta de Sarradé",
+   "full": "el Pic de la Pala Alta de Sarradé",
+   "alt": 2983,
+   "lat": 42.5747,
+   "lon": 0.8909,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q7190472",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-canalbona",
+   "nom": "Pic de Canalbona",
+   "full": "el Pic de Canalbona",
+   "alt": 2965,
+   "lat": 42.6566,
+   "lon": 1.4059,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q7190459",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-contraix",
+   "nom": "Pic de Contraix",
+   "full": "el Pic de Contraix",
+   "alt": 2958,
+   "lat": 42.5852,
+   "lon": 0.9069,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q7190458",
+   "routes": []
+  },
+  {
+   "slug": "punta-senyalada",
+   "nom": "Punta Senyalada",
+   "full": "la Punta Senyalada",
+   "alt": 2952,
+   "lat": 42.5914,
+   "lon": 0.8085,
+   "comarca": "05",
+   "zone": "2524300011502",
+   "qid": "Q7260561",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-subenuix",
+   "nom": "Pic de Subenuix",
+   "full": "el Pic de Subenuix",
+   "alt": 2950,
+   "lat": 42.5549,
+   "lon": 0.9794,
+   "comarca": "26",
+   "zone": "2522710006900",
+   "qid": "Q7190469",
+   "routes": []
+  },
+  {
+   "slug": "gran-tuc-de-colomers",
+   "nom": "Gran Tuc de Colomèrs",
+   "full": "el Gran Tuc de Colomèrs",
+   "alt": 2933,
+   "lat": 42.5894,
+   "lon": 0.9378,
+   "comarca": "05",
+   "zone": "2504320009400",
+   "qid": "Q3826627",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-medacorba",
+   "nom": "Pic de Medacorba",
+   "full": "el Pic de Medacorba",
+   "alt": 2915,
+   "lat": 42.6037,
+   "lon": 1.442,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q948850",
+   "routes": []
+  },
+  {
+   "slug": "puigpedros",
+   "nom": "Puigpedrós",
+   "full": "el Puigpedrós",
+   "alt": 2915,
+   "lat": 42.4876,
+   "lon": 1.7619,
+   "comarca": "15",
+   "zone": "1709980002200",
+   "qid": "Q968445",
+   "routes": [
+    "tc066-malniu-puigpedros-molleres-d-engorgs"
+   ]
+  },
+  {
+   "slug": "puigmal",
+   "nom": "Puigmal",
+   "full": "el Puigmal",
+   "alt": 2910,
+   "lat": 42.3833,
+   "lon": 2.1168,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q17477",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-la-portelleta",
+   "nom": "Pic de la Portelleta",
+   "full": "el Pic de la Portelleta",
+   "alt": 2905,
+   "lat": 42.4682,
+   "lon": 1.6566,
+   "comarca": "15",
+   "zone": "2512720005600",
+   "qid": "Q11941543",
+   "routes": [
+    "tc231-refugi-del-pradell-tossa-plana-de-lles"
+   ]
+  },
+  {
+   "slug": "monteixo",
+   "nom": "Monteixo",
+   "full": "el Monteixo",
+   "alt": 2905,
+   "lat": 42.6017,
+   "lon": 1.3617,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q8531408",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-sanfonts",
+   "nom": "Pic de Sanfonts",
+   "full": "el Pic de Sanfonts",
+   "alt": 2889,
+   "lat": 42.5875,
+   "lon": 1.4277,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q2209719",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-baiau",
+   "nom": "Pic de Baiau",
+   "full": "el Pic de Baiau",
+   "alt": 2885,
+   "lat": 42.5944,
+   "lon": 1.4406,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q11941453",
+   "routes": []
+  },
+  {
+   "slug": "montsent-de-pallars",
+   "nom": "Montsent de Pallars",
+   "full": "el Montsent de Pallars",
+   "alt": 2883,
+   "lat": 42.4901,
+   "lon": 1.0244,
+   "comarca": "25",
+   "zone": "2522710006900",
+   "qid": "Q6906569",
+   "routes": []
+  },
+  {
+   "slug": "malh-des-pois",
+   "nom": "Malh des Pois",
+   "full": "el Malh des Pois",
+   "alt": 2883,
+   "lat": 42.6432,
+   "lon": 0.7056,
+   "comarca": "39",
+   "zone": "2524300011502",
+   "qid": "Q17482443",
+   "routes": []
+  },
+  {
+   "slug": "tuc-de-mauberme",
+   "nom": "Tuc de Mauberme",
+   "full": "el Tuc de Mauberme",
+   "alt": 2882,
+   "lat": 42.7937,
+   "lon": 0.9171,
+   "comarca": "39",
+   "zone": "2502540002200",
+   "qid": "Q11953291",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-bastiments",
+   "nom": "Pic de Bastiments",
+   "full": "el Pic de Bastiments",
+   "alt": 2881,
+   "lat": 42.4262,
+   "lon": 2.2329,
+   "comarca": "31",
+   "zone": "1719250003800",
+   "qid": "Q3138291",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-l-infern",
+   "nom": "Pic de l'Infern",
+   "full": "el Pic de l'Infern",
+   "alt": 2870,
+   "lat": 42.4239,
+   "lon": 2.2137,
+   "comarca": "31",
+   "zone": "1719250003800",
+   "qid": "Q4314599",
+   "routes": []
+  },
+  {
+   "slug": "mont-roig",
+   "nom": "Mont-roig",
+   "full": "el Mont-roig",
+   "alt": 2864,
+   "lat": 42.7108,
+   "lon": 1.1768,
+   "comarca": "26",
+   "zone": "2512350008100",
+   "qid": "Q5120047",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-noufonts",
+   "nom": "Pic de Noufonts",
+   "full": "el Pic de Noufonts",
+   "alt": 2861,
+   "lat": 42.4247,
+   "lon": 2.1679,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q1269228",
+   "routes": []
+  },
+  {
+   "slug": "pic-del-segre",
+   "nom": "Pic del Segre",
+   "full": "el Pic del Segre",
+   "alt": 2843,
+   "lat": 42.397,
+   "lon": 2.1213,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q1477225",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-la-colilla",
+   "nom": "Pic de la Colilla",
+   "full": "el Pic de la Colilla",
+   "alt": 2836,
+   "lat": 42.4655,
+   "lon": 1.6205,
+   "comarca": "15",
+   "zone": "2512720005600",
+   "qid": "Q11941529",
+   "routes": []
+  },
+  {
+   "slug": "montardo",
+   "nom": "Montardo",
+   "full": "el Montardo",
+   "alt": 2833,
+   "lat": 42.6333,
+   "lon": 0.8754,
+   "comarca": "39",
+   "zone": "2524300011502",
+   "qid": "Q3176503",
+   "routes": [
+    "via-calda"
+   ]
+  },
+  {
+   "slug": "pic-de-finestrelles",
+   "nom": "Pic de Finestrelles",
+   "full": "el Pic de Finestrelles",
+   "alt": 2826,
+   "lat": 42.4145,
+   "lon": 2.1335,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q7190460",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-la-fossa-del-gegant",
+   "nom": "Pic de la Fossa del Gegant",
+   "full": "el Pic de la Fossa del Gegant",
+   "alt": 2808,
+   "lat": 42.4172,
+   "lon": 2.1906,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q3382408",
+   "routes": [
+    "grt-75-santuari-de-nuria-al-coll-de-caranca",
+    "vallter-nuria",
+    "gr-11-senda-pirenaica-e09"
+   ]
+  },
+  {
+   "slug": "tuc-de-barlonguera",
+   "nom": "Tuc de Barlonguèra",
+   "full": "el Tuc de Barlonguèra",
+   "alt": 2802,
+   "lat": 42.7886,
+   "lon": 1.0098,
+   "comarca": "39",
+   "zone": "2502540002200",
+   "qid": "Q17587743",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-noucreus",
+   "nom": "Pic de Noucreus",
+   "full": "el Pic de Noucreus",
+   "alt": 2801,
+   "lat": 42.4194,
+   "lon": 2.1842,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q7190463",
+   "routes": [
+    "gr-11-senda-pirenaica-e09"
+   ]
+  },
+  {
+   "slug": "pic-d-eina",
+   "nom": "Pic d'Eina",
+   "full": "el Pic d'Eina",
+   "alt": 2789,
+   "lat": 42.4236,
+   "lon": 2.1568,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q1742230",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-saloria",
+   "nom": "Pic de Salòria",
+   "full": "el Pic de Salòria",
+   "alt": 2789,
+   "lat": 42.5144,
+   "lon": 1.3851,
+   "comarca": "04",
+   "zone": "2523980012000",
+   "qid": "Q7190467",
+   "routes": []
+  },
+  {
+   "slug": "tuc-de-contesa",
+   "nom": "Tuc de Contesa",
+   "full": "el Tuc de Contesa",
+   "alt": 2780,
+   "lat": 42.6155,
+   "lon": 0.7886,
+   "comarca": "05",
+   "zone": "2524300011502",
+   "qid": "Q11953282",
+   "routes": []
+  },
+  {
+   "slug": "monturull",
+   "nom": "Monturull",
+   "full": "el Monturull",
+   "alt": 2760,
+   "lat": 42.4499,
+   "lon": 1.581,
+   "comarca": "04",
+   "zone": "2523980008100",
+   "qid": "Q6906641",
+   "routes": [
+    "tc205-pollineres-perafita-monturull"
+   ]
+  },
+  {
+   "slug": "els-encantats",
+   "nom": "els Encantats",
+   "full": "els Encantats",
+   "alt": 2748,
+   "lat": 42.5685,
+   "lon": 1.0147,
+   "comarca": "26",
+   "zone": "2508270003800",
+   "qid": "Q3053720",
+   "routes": []
+  },
+  {
+   "slug": "puig-de-fontnegra",
+   "nom": "Puig de Fontnegra",
+   "full": "el Puig de Fontnegra",
+   "alt": 2728,
+   "lat": 42.4031,
+   "lon": 2.1819,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q7259030",
+   "routes": []
+  },
+  {
+   "slug": "gra-de-fajol",
+   "nom": "Gra de Fajol",
+   "full": "el Gra de Fajol",
+   "alt": 2714,
+   "lat": 42.4155,
+   "lon": 2.2478,
+   "comarca": "31",
+   "zone": "1719250003800",
+   "qid": "Q5590537",
+   "routes": []
+  },
+  {
+   "slug": "torreneules",
+   "nom": "Torreneules",
+   "full": "el Torreneules",
+   "alt": 2713,
+   "lat": 42.3909,
+   "lon": 2.1962,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q7827019",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-la-dona",
+   "nom": "Pic de la Dona",
+   "full": "el Pic de la Dona",
+   "alt": 2702,
+   "lat": 42.4378,
+   "lon": 2.2614,
+   "comarca": "31",
+   "zone": "1719250003800",
+   "qid": "Q384203",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-marimanya",
+   "nom": "Pic de Marimanya",
+   "full": "el Pic de Marimanya",
+   "alt": 2679,
+   "lat": 42.7092,
+   "lon": 1.0123,
+   "comarca": "39",
+   "zone": "2502540006902",
+   "qid": "Q17482473",
+   "routes": [
+    "hrp-variante-25-1"
+   ]
+  },
+  {
+   "slug": "pic-del-port-vell",
+   "nom": "Pic del Port Vell",
+   "full": "el Pic del Port Vell",
+   "alt": 2655,
+   "lat": 42.5718,
+   "lon": 1.4435,
+   "comarca": "26",
+   "zone": "2501750006900",
+   "qid": "Q2664716",
+   "routes": []
+  },
+  {
+   "slug": "vulturo",
+   "nom": "Vulturó",
+   "full": "el Vulturó",
+   "alt": 2649,
+   "lat": 42.2858,
+   "lon": 1.6364,
+   "comarca": "04",
+   "zone": "2513990002200",
+   "qid": "Q2693141",
+   "routes": []
+  },
+  {
+   "slug": "pic-negre-d-urgell",
+   "nom": "Pic Negre d'Urgell",
+   "full": "el Pic Negre d'Urgell",
+   "alt": 2643,
+   "lat": 42.4588,
+   "lon": 1.561,
+   "comarca": "04",
+   "zone": "2523980008100",
+   "qid": "Q17483010",
+   "routes": []
+  },
+  {
+   "slug": "pic-de-costa-cabirolera",
+   "nom": "Pic de Costa Cabirolera",
+   "full": "el Pic de Costa Cabirolera",
+   "alt": 2604,
+   "lat": 42.2815,
+   "lon": 1.6704,
+   "comarca": "04",
+   "zone": "2513990002200",
+   "qid": "Q4892698",
+   "routes": []
+  },
+  {
+   "slug": "balandrau",
+   "nom": "Balandrau",
+   "full": "el Balandrau",
+   "alt": 2585,
+   "lat": 42.3701,
+   "lon": 2.2196,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q4850026",
+   "routes": []
+  },
+  {
+   "slug": "torreta-de-cadi",
+   "nom": "Torreta de Cadí",
+   "full": "la Torreta de Cadí",
+   "alt": 2562,
+   "lat": 42.2871,
+   "lon": 1.5842,
+   "comarca": "04",
+   "zone": "2591010001700",
+   "qid": "Q7827079",
+   "routes": [
+    "pr-c-122-sender-d-adraen"
+   ]
+  },
+  {
+   "slug": "comabona",
+   "nom": "Comabona",
+   "full": "Comabona",
+   "alt": 2548,
+   "lat": 42.2837,
+   "lon": 1.7272,
+   "comarca": "15",
+   "zone": "2513990002200",
+   "qid": "Q5150472",
+   "routes": [
+    "sl-comabona-des-del-coll-de-bauma-per-la-pleta-de-guilla",
+    "prat-d-aguilo-comabona"
+   ]
+  },
+  {
+   "slug": "puig-de-dorria",
+   "nom": "Puig de Dòrria",
+   "full": "el Puig de Dòrria",
+   "alt": 2547,
+   "lat": 42.3618,
+   "lon": 2.0847,
+   "comarca": "31",
+   "zone": "1704330004300",
+   "qid": "Q7259027",
+   "routes": []
+  },
+  {
+   "slug": "el-corronco",
+   "nom": "el Corronco",
+   "full": "el Corronco",
+   "alt": 2543,
+   "lat": 42.4621,
+   "lon": 0.8285,
+   "comarca": "05",
+   "zone": "2517340007500",
+   "qid": "Q4887373",
+   "routes": []
+  },
+  {
+   "slug": "tosa-d-alp",
+   "nom": "Tosa d'Alp",
+   "full": "la Tosa d'Alp",
+   "alt": 2536,
+   "lat": 42.3206,
+   "lon": 1.8927,
+   "comarca": "15",
+   "zone": "1700620002200",
+   "qid": "Q3776656",
+   "routes": [
+    "cavalls-del-vent"
+   ]
+  },
+  {
+   "slug": "montlude",
+   "nom": "Montlude",
+   "full": "el Montlude",
+   "alt": 2518,
+   "lat": 42.7853,
+   "lon": 0.7587,
+   "comarca": "39",
+   "zone": "2503130002200",
+   "qid": "Q11937477",
+   "routes": []
+  },
+  {
+   "slug": "pedraforca",
+   "nom": "Pedraforca",
+   "full": "el Pedraforca",
+   "alt": 2506,
+   "lat": 42.2399,
+   "lon": 1.7029,
+   "comarca": "14",
+   "zone": "2510010002200",
+   "qid": "Q1862666",
+   "routes": []
+  },
+  {
+   "slug": "roca-colom",
+   "nom": "Roca Colom",
+   "full": "la Roca Colom",
+   "alt": 2506,
+   "lat": 42.4252,
+   "lon": 2.3187,
+   "comarca": "31",
+   "zone": "1719250003800",
+   "qid": "Q3437330",
+   "routes": [
+    "gr-11-6-variant-mollo",
+    "la-volta-a-peu-al-ripolles"
+   ]
+  },
+  {
+   "slug": "costabona",
+   "nom": "Costabona",
+   "full": "el Costabona",
+   "alt": 2465,
+   "lat": 42.4169,
+   "lon": 2.3439,
+   "comarca": "31",
+   "zone": "1719250003800",
+   "qid": "Q3382362",
+   "routes": []
+  },
+  {
+   "slug": "puigllancada",
+   "nom": "Puigllançada",
+   "full": "el Puigllançada",
+   "alt": 2409,
+   "lat": 42.3005,
+   "lon": 1.9355,
+   "comarca": "14",
+   "zone": "1700620002200",
+   "qid": "Q7259037",
+   "routes": []
+  },
+  {
+   "slug": "cap-del-verd",
+   "nom": "Cap del Verd",
+   "full": "el Cap del Verd",
+   "alt": 2284,
+   "lat": 42.2008,
+   "lon": 1.6137,
+   "comarca": "35",
+   "zone": "2516360003800",
+   "qid": "Q5034455",
+   "routes": [
+    "serra-del-verd",
+    "ruta-del-caracremada"
+   ]
+  },
+  {
+   "slug": "penyes-altes-de-moixero",
+   "nom": "Penyes Altes de Moixeró",
+   "full": "les Penyes Altes de Moixeró",
+   "alt": 2276,
+   "lat": 42.3063,
+   "lon": 1.8425,
+   "comarca": "14",
+   "zone": "1700620002200",
+   "qid": "Q7165403",
+   "routes": [
+    "tc049-urus-penyes-altes-del-moixero",
+    "cavalls-del-vent"
+   ]
+  },
+  {
+   "slug": "era-entecada",
+   "nom": "era Entecada",
+   "full": "era Entecada",
+   "alt": 2269,
+   "lat": 42.7181,
+   "lon": 0.697,
+   "comarca": "39",
+   "zone": "2503130002200",
+   "qid": "Q17481923",
+   "routes": []
+  },
+  {
+   "slug": "cap-de-boumort",
+   "nom": "Cap de Boumort",
+   "full": "el Cap de Boumort",
+   "alt": 2077,
+   "lat": 42.235,
+   "lon": 1.1347,
+   "comarca": "25",
+   "zone": "2503900026500",
+   "qid": "Q5034453",
+   "routes": []
+  },
+  {
+   "slug": "costa-pubilla",
+   "nom": "Costa Pubilla",
+   "full": "la Costa Pubilla",
+   "alt": 2056,
+   "lat": 42.2857,
+   "lon": 2.0807,
+   "comarca": "31",
+   "zone": "1708060004300",
+   "qid": "Q5120045",
+   "routes": []
+  },
+  {
+   "slug": "taga",
+   "nom": "Taga",
+   "full": "el Taga",
+   "alt": 2040,
+   "lat": 42.2808,
+   "lon": 2.2099,
+   "comarca": "31",
+   "zone": "1711220003800",
+   "qid": "Q8538568",
+   "routes": [
+    "pr-c-190-sender-de-camprodon-a-ribes-de-freser"
+   ]
+  },
+  {
+   "slug": "puig-estela",
+   "nom": "Puig Estela",
+   "full": "el Puig Estela",
+   "alt": 2013,
+   "lat": 42.2843,
+   "lon": 2.254,
+   "comarca": "31",
+   "zone": "1711220003800",
+   "qid": "Q7259023",
+   "routes": [
+    "pardines-al-puig-estela",
+    "pr-c-190-sender-de-camprodon-a-ribes-de-freser"
+   ]
+  },
+  {
+   "slug": "puig-de-sant-amand",
+   "nom": "Puig de Sant Amand",
+   "full": "el Puig de Sant Amand",
+   "alt": 1851,
+   "lat": 42.2653,
+   "lon": 2.2073,
+   "comarca": "31",
+   "zone": "1711220002200",
+   "qid": "Q7419073",
+   "routes": []
+  },
+  {
+   "slug": "turo-de-l-home",
+   "nom": "Turó de l'Home",
+   "full": "el Turó de l'Home",
+   "alt": 1706,
+   "lat": 41.7765,
+   "lon": 2.4348,
+   "comarca": "41",
+   "zone": "0808110004300",
+   "qid": "Q4893362",
+   "routes": [
+    "pr-c-208-santa-fe-turo-de-l-home-les-agudes"
+   ]
+  },
+  {
+   "slug": "les-agudes",
+   "nom": "les Agudes",
+   "full": "les Agudes",
+   "alt": 1705,
+   "lat": 41.7893,
+   "lon": 2.444,
+   "comarca": "41",
+   "zone": "0808110004300",
+   "qid": "Q6529125",
+   "routes": [
+    "pr-c-208-santa-fe-turo-de-l-home-les-agudes"
+   ]
+  },
+  {
+   "slug": "matagalls",
+   "nom": "Matagalls",
+   "full": "el Matagalls",
+   "alt": 1697,
+   "lat": 41.8088,
+   "lon": 2.3826,
+   "comarca": "24",
+   "zone": "0802660002200",
+   "qid": "Q6785970",
+   "routes": [
+    "sl-c-82-coll-de-bordoriol-coll-pregon",
+    "pr-c-205-de-viladrau-a-matagalls"
+   ]
+  },
+  {
+   "slug": "sant-alis",
+   "nom": "Sant Alís",
+   "full": "Sant Alís",
+   "alt": 1675,
+   "lat": 42.0399,
+   "lon": 0.7666,
+   "comarca": "23",
+   "zone": "2519610000000",
+   "qid": "Q7419072",
+   "routes": []
+  },
+  {
+   "slug": "el-coscollet",
+   "nom": "el Coscollet",
+   "full": "el Coscollet",
+   "alt": 1610,
+   "lat": 42.1141,
+   "lon": 1.2675,
+   "comarca": "04",
+   "zone": "2516540002200",
+   "qid": "Q5351076",
+   "routes": []
+  },
+  {
+   "slug": "comanegra",
+   "nom": "Comanegra",
+   "full": "Comanegra",
+   "alt": 1557,
+   "lat": 42.3333,
+   "lon": 2.5278,
+   "comarca": "19",
+   "zone": "1710960008100",
+   "qid": "Q4889555",
+   "routes": [
+    "trepitja-garrotxa"
+   ]
+  },
+  {
+   "slug": "milany",
+   "nom": "Milany",
+   "full": "Milany",
+   "alt": 1529,
+   "lat": 42.1656,
+   "lon": 2.2896,
+   "comarca": "31",
+   "zone": "1717070002200",
+   "qid": "Q6850793",
+   "routes": [
+    "de-llaes-al-castell-de-milany",
+    "gr-3-sender-central-de-catalunya-etapa-30",
+    "pr-c-59-vallgofona-de-ripolles-vallfogona-de-ripolles",
+    "gr-151-1-variant-gr-151-cami-oliba-rajols-sant-joan-de-les-abadesses"
+   ]
+  },
+  {
+   "slug": "puigsacalm",
+   "nom": "Puigsacalm",
+   "full": "el Puigsacalm",
+   "alt": 1514,
+   "lat": 42.1252,
+   "lon": 2.3879,
+   "comarca": "19",
+   "zone": "1721210005600",
+   "qid": "Q7259038",
+   "routes": []
+  },
+  {
+   "slug": "el-moixer",
+   "nom": "el Moixer",
+   "full": "el Moixer",
+   "alt": 1443,
+   "lat": 42.4228,
+   "lon": 2.7302,
+   "comarca": "02",
+   "zone": "1710240011500",
+   "qid": "Q5351613",
+   "routes": [
+    "r4rt-ruta-dels-4-refugis-de-tramuntana-etapa-refugi-les-salines-refugi-bassegoda-albanya"
+   ]
+  },
+  {
+   "slug": "mont-caro",
+   "nom": "Mont Caro",
+   "full": "el Mont Caro",
+   "alt": 1442,
+   "lat": 40.8031,
+   "lon": 0.3431,
+   "comarca": "09",
+   "zone": "4307700000000",
+   "qid": "Q599722",
+   "routes": []
+  },
+  {
+   "slug": "roc-de-frausa",
+   "nom": "Roc de Frausa",
+   "full": "el Roc de Frausa",
+   "alt": 1421,
+   "lat": 42.4227,
+   "lon": 2.7242,
+   "comarca": "02",
+   "zone": "1710240011500",
+   "qid": "Q3437347",
+   "routes": [
+    "r4rt-ruta-dels-4-refugis-de-tramuntana-etapa-refugi-les-salines-refugi-bassegoda-albanya"
+   ]
+  },
+  {
+   "slug": "sant-mamet",
+   "nom": "Sant Mamet",
+   "full": "Sant Mamet",
+   "alt": 1391,
+   "lat": 41.9778,
+   "lon": 0.9413,
+   "comarca": "23",
+   "zone": "2506210004300",
+   "qid": "Q7419099",
+   "routes": []
+  },
+  {
+   "slug": "puig-de-bassegoda",
+   "nom": "Puig de Bassegoda",
+   "full": "el Puig de Bassegoda",
+   "alt": 1373,
+   "lat": 42.3128,
+   "lon": 2.6307,
+   "comarca": "02",
+   "zone": "1700310005600",
+   "qid": "Q4894784",
+   "routes": []
+  },
+  {
+   "slug": "sant-corneli",
+   "nom": "Sant Corneli",
+   "full": "Sant Corneli",
+   "alt": 1351,
+   "lat": 42.1828,
+   "lon": 1.0028,
+   "comarca": "25",
+   "zone": "2511550010800",
+   "qid": "Q7419084",
+   "routes": []
+  },
+  {
+   "slug": "puig-drau",
+   "nom": "Puig Drau",
+   "full": "el Puig Drau",
+   "alt": 1346,
+   "lat": 41.7646,
+   "lon": 2.3483,
+   "comarca": "24",
+   "zone": "0802660002200",
+   "qid": "Q7259022",
+   "routes": []
+  },
+  {
+   "slug": "el-sui",
+   "nom": "el Sui",
+   "full": "el Sui",
+   "alt": 1319,
+   "lat": 41.7491,
+   "lon": 2.3457,
+   "comarca": "41",
+   "zone": "0802660002200",
+   "qid": "Q5352208",
+   "routes": [
+    "pr-c-139-sender-del-pi-novell"
+   ]
+  },
+  {
+   "slug": "turo-de-morou",
+   "nom": "Turó de Morou",
+   "full": "el Turó de Morou",
+   "alt": 1312,
+   "lat": 41.7728,
+   "lon": 2.4808,
+   "comarca": "34",
+   "zone": "0808110004300",
+   "qid": "Q7856603",
+   "routes": [
+    "l-empedrat-de-morou",
+    "l-empedrat-de-morou-variant"
+   ]
+  },
+  {
+   "slug": "cabrera",
+   "nom": "Cabrera",
+   "full": "Cabrera",
+   "alt": 1308,
+   "lat": 42.076,
+   "lon": 2.4073,
+   "comarca": "19",
+   "zone": "0825410004300",
+   "qid": "Q5015822",
+   "routes": [
+    "cantonigros-aiats-santuari-de-cabrera"
+   ]
+  },
+  {
+   "slug": "turo-del-samont",
+   "nom": "Turó del Samont",
+   "full": "el Turó del Samont",
+   "alt": 1273,
+   "lat": 41.7427,
+   "lon": 2.3655,
+   "comarca": "41",
+   "zone": "0823460007500",
+   "qid": "Q7856613",
+   "routes": [
+    "pr-c-139-sender-del-pi-novell"
+   ]
+  },
+  {
+   "slug": "puig-neulos",
+   "nom": "Puig Neulós",
+   "full": "el Puig Neulós",
+   "alt": 1257,
+   "lat": 42.4821,
+   "lon": 2.9471,
+   "comarca": "02",
+   "zone": "1708650004300",
+   "qid": "Q7093",
+   "routes": []
+  },
+  {
+   "slug": "bellmunt",
+   "nom": "Bellmunt",
+   "full": "Bellmunt",
+   "alt": 1248,
+   "lat": 42.1015,
+   "lon": 2.2938,
+   "comarca": "24",
+   "zone": "1721210000000",
+   "qid": "Q4884080",
+   "routes": [
+    "pr-c-45-sender-de-torello",
+    "gr-151-cami-oliba"
+   ]
+  },
+  {
+   "slug": "sant-jeroni",
+   "nom": "Sant Jeroni",
+   "full": "Sant Jeroni",
+   "alt": 1237,
+   "lat": 41.6054,
+   "lon": 1.8115,
+   "comarca": "07",
+   "zone": "0824230005600",
+   "qid": "Q7419090",
+   "routes": [
+    "1-del-monestir-a-sant-jeroni",
+    "pr-c-78-anoia-montserratina",
+    "gr-172-de-la-mussara-a-bellprat-etapa-09",
+    "pr-c-1025-sender-del-millenari-de-montserrat",
+    "cc-c-el-cami-it6tr7-el-cami-central-de-castello-de-la-plana-a-montserrat"
+   ]
+  },
+  {
+   "slug": "sant-miquel-de-solterra",
+   "nom": "Sant Miquel de Solterra",
+   "full": "Sant Miquel de Solterra",
+   "alt": 1203,
+   "lat": 41.9231,
+   "lon": 2.533,
+   "comarca": "34",
+   "zone": "1719460001700",
+   "qid": "Q7419105",
+   "routes": []
+  },
+  {
+   "slug": "tossal-de-la-baltasana",
+   "nom": "Tossal de la Baltasana",
+   "full": "el Tossal de la Baltasana",
+   "alt": 1201,
+   "lat": 41.326,
+   "lon": 1.0042,
+   "comarca": "08",
+   "zone": "4311660000000",
+   "qid": "Q7827873",
+   "routes": [
+    "pr-c-86-castell-de-riudabella",
+    "cami-natural-de-les-muntanyes-de-prades",
+    "cc-c-el-cami-it6tr5-el-cami-central-de-castello-de-la-plana-a-montserrat",
+    "gr-171-del-santuari-de-pinos-als-ports"
+   ]
+  },
+  {
+   "slug": "rocallarga",
+   "nom": "Rocallarga",
+   "full": "Rocallarga",
+   "alt": 1187,
+   "lat": 42.0098,
+   "lon": 2.4456,
+   "comarca": "24",
+   "zone": "0890190000000",
+   "qid": "Q7353679",
+   "routes": [
+    "rupit-a-roca-llarga-sant-corneli-i-tavertet",
+    "gr-2-la-jonquera-sant-adria-del-besos",
+    "gr-151-cami-oliba"
+   ]
+  },
+  {
+   "slug": "sant-benet",
+   "nom": "Sant Benet",
+   "full": "Sant Benet",
+   "alt": 1150,
+   "lat": 41.9487,
+   "lon": 2.5135,
+   "comarca": "34",
+   "zone": "1719460001700",
+   "qid": "Q7419083",
+   "routes": [
+    "pr-c-222-sant-benet-mare-de-deu-del-far"
+   ]
+  },
+  {
+   "slug": "mola-d-estat",
+   "nom": "Mola d'Estat",
+   "full": "la Mola d'Estat",
+   "alt": 1136,
+   "lat": 41.3256,
+   "lon": 1.0606,
+   "comarca": "16",
+   "zone": "4308620006900",
+   "qid": "Q8531534",
+   "routes": [
+    "cami-natural-de-les-muntanyes-de-prades-variant-de-la-serra-del-bosc-o-dels-quatre-batlles",
+    "el-brogit-de-la-vall",
+    "cc-c-el-cami-it6tr5-el-cami-central-de-castello-de-la-plana-a-montserrat",
+    "gr-171-del-santuari-de-pinos-als-ports"
+   ]
+  },
+  {
+   "slug": "mare-de-deu-del-mont",
+   "nom": "Mare de Déu del Mont",
+   "full": "la Mare de Déu del Mont",
+   "alt": 1125,
+   "lat": 42.2588,
+   "lon": 2.7063,
+   "comarca": "02",
+   "zone": "1700310010800",
+   "qid": "Q6758738",
+   "routes": [
+    "mitja-marato-mare-de-deu-del-mont-mdm",
+    "trepitja-garrotxa",
+    "cc-c-el-cami-it1tr2-el-cami-capcaler-de-salzes-a-balaguer"
+   ]
+  },
+  {
+   "slug": "santuari-del-far",
+   "nom": "Santuari del Far",
+   "full": "el Santuari del Far",
+   "alt": 1124,
+   "lat": 42.0208,
+   "lon": 2.5366,
+   "comarca": "34",
+   "zone": "1719460002200",
+   "qid": "Q5351265",
+   "routes": [
+    "pr-c-222-sant-benet-mare-de-deu-del-far"
+   ]
+  },
+  {
+   "slug": "pilo-dels-senyalets",
+   "nom": "Piló dels Senyalets",
+   "full": "el Piló dels Senyalets",
+   "alt": 1107,
+   "lat": 41.2817,
+   "lon": 0.8264,
+   "comarca": "29",
+   "zone": "4309600000000",
+   "qid": "Q7194558",
+   "routes": []
+  },
+  {
+   "slug": "la-mola",
+   "nom": "la Mola",
+   "full": "la Mola",
+   "alt": 1103,
+   "lat": 41.6412,
+   "lon": 2.0177,
+   "comarca": "40",
+   "zone": "0812060001705",
+   "qid": "Q1844624",
+   "routes": [
+    "sl-c-54-a-la-mola-des-de-el-coll-d-estenalles",
+    "sl-c-50-a-la-mola-des-de-can-robert",
+    "pr-c-31-cami-dels-monjos",
+    "s1714e03-senders-del-1714-etapa-03",
+    "els-tres-monts"
+   ]
+  },
+  {
+   "slug": "sant-gregori",
+   "nom": "Sant Gregori",
+   "full": "Sant Gregori",
+   "alt": 1091,
+   "lat": 41.9646,
+   "lon": 2.571,
+   "comarca": "34",
+   "zone": "1719460001700",
+   "qid": "Q7419089",
+   "routes": []
+  },
+  {
+   "slug": "turo-de-tagamanent",
+   "nom": "Turó de Tagamanent",
+   "full": "el Turó de Tagamanent",
+   "alt": 1058,
+   "lat": 41.7475,
+   "lon": 2.296,
+   "comarca": "41",
+   "zone": "0802660002200",
+   "qid": "Q7856606",
+   "routes": [
+    "pr-c-213-figaro-tagamanent",
+    "els-tres-monts",
+    "gr-5-sender-dels-miradors"
+   ]
+  },
+  {
+   "slug": "el-montcau",
+   "nom": "el Montcau",
+   "full": "el Montcau",
+   "alt": 1057,
+   "lat": 41.675,
+   "lon": 2.0046,
+   "comarca": "07",
+   "zone": "0812060001705",
+   "qid": "Q4895920",
+   "routes": [
+    "sl-c-54-a-la-mola-des-de-el-coll-d-estenalles",
+    "s1714e03-senders-del-1714-etapa-03",
+    "els-tres-monts",
+    "cc-c-el-cami-it7tr1-el-cami-de-llevant-de-montserrat-a-salses",
+    "gr-5-sender-dels-miradors"
+   ]
+  },
+  {
+   "slug": "la-mussara",
+   "nom": "la Mussara",
+   "full": "la Mussara",
+   "alt": 1055,
+   "lat": 41.258,
+   "lon": 1.0558,
+   "comarca": "08",
+   "zone": "4300380000000",
+   "qid": "Q8531548",
+   "routes": [
+    "gr-7-catalunya-etapa-16"
+   ]
+  },
+  {
+   "slug": "puigsallanca",
+   "nom": "Puigsallança",
+   "full": "el Puigsallança",
+   "alt": 1027,
+   "lat": 42.1151,
+   "lon": 2.5815,
+   "comarca": "19",
+   "zone": "1718480004300",
+   "qid": "Q7259041",
+   "routes": []
+  },
+  {
+   "slug": "punta-del-curull",
+   "nom": "Punta del Curull",
+   "full": "la Punta del Curull",
+   "alt": 1022,
+   "lat": 41.3553,
+   "lon": 0.9643,
+   "comarca": "18",
+   "zone": "4316870000000",
+   "qid": "Q7260573",
+   "routes": []
+  },
+  {
+   "slug": "roques-de-benet",
+   "nom": "Roques de Benet",
+   "full": "les Roques de Benet",
+   "alt": 1017,
+   "lat": 40.9007,
+   "lon": 0.3266,
+   "comarca": "37",
+   "zone": "4307120000000",
+   "qid": "Q3572470",
+   "routes": []
+  },
+  {
+   "slug": "el-picorandan",
+   "nom": "el Picorandan",
+   "full": "el Picorandan",
+   "alt": 991,
+   "lat": 41.2879,
+   "lon": 1.0172,
+   "comarca": "08",
+   "zone": "4303980000000",
+   "qid": "Q7191062",
+   "routes": [
+    "el-brogit-de-la-vall"
+   ]
+  },
+  {
+   "slug": "montagut",
+   "nom": "Montagut",
+   "full": "el Montagut",
+   "alt": 963,
+   "lat": 41.4069,
+   "lon": 1.4223,
+   "comarca": "01",
+   "zone": "4312050005603",
+   "qid": "Q6904169",
+   "routes": []
+  },
+  {
+   "slug": "creu-de-santos",
+   "nom": "Creu de Santos",
+   "full": "la Creu de Santos",
+   "alt": 942,
+   "lat": 40.9407,
+   "lon": 0.586,
+   "comarca": "09",
+   "zone": "4312120000000",
+   "qid": "Q5184752",
+   "routes": [
+    "balneari-de-cardo-teixeta-de-cosp"
+   ]
+  },
+  {
+   "slug": "l-agullola",
+   "nom": "l'Agullola",
+   "full": "l'Agullola",
+   "alt": 922,
+   "lat": 42.0045,
+   "lon": 2.4829,
+   "comarca": "24",
+   "zone": "0890190002200",
+   "qid": "Q8534972",
+   "routes": [
+    "cc-c-el-cami-it7tr4-el-cami-de-llevant-de-montserrat-a-salses"
+   ]
+  },
+  {
+   "slug": "mola-de-colldejou",
+   "nom": "Mola de Colldejou",
+   "full": "la Mola de Colldejou",
+   "alt": 922,
+   "lat": 41.1075,
+   "lon": 0.874,
+   "comarca": "08",
+   "zone": "4315080004300",
+   "qid": "Q6895629",
+   "routes": [
+    "gr-7-3-variant-gr-7-serra-de-l-argentera-coll-del-guix"
+   ]
+  },
+  {
+   "slug": "miranda-de-llaberia",
+   "nom": "Miranda de Llaberia",
+   "full": "la Miranda de Llaberia",
+   "alt": 919,
+   "lat": 41.0926,
+   "lon": 0.8626,
+   "comarca": "30",
+   "zone": "4315080004300",
+   "qid": "Q6463887",
+   "routes": [
+    "de-la-torre-de-fontaubella-a-llaberia"
+   ]
+  },
+  {
+   "slug": "turo-del-galutxo",
+   "nom": "Turó del Galutxo",
+   "full": "el Turó del Galutxo",
+   "alt": 854,
+   "lat": 41.555,
+   "lon": 1.3808,
+   "comarca": "16",
+   "zone": "4307330004300",
+   "qid": "Q7856611",
+   "routes": []
+  },
+  {
+   "slug": "turo-del-castell",
+   "nom": "Turó del Castell",
+   "full": "el Turó del Castell",
+   "alt": 851,
+   "lat": 41.9831,
+   "lon": 2.3963,
+   "comarca": "24",
+   "zone": "0828020000000",
+   "qid": "Q7856610",
+   "routes": []
+  },
+  {
+   "slug": "turo-de-la-creu-de-gurb",
+   "nom": "Turó de la Creu de Gurb",
+   "full": "el Turó de la Creu de Gurb",
+   "alt": 842,
+   "lat": 41.9521,
+   "lon": 2.2105,
+   "comarca": "24",
+   "zone": "0810000003800",
+   "qid": "Q7856609",
+   "routes": [
+    "pr-c-41-sender-de-gurb"
+   ]
+  },
+  {
+   "slug": "copia-de-palomes",
+   "nom": "Còpia de Palomes",
+   "full": "la Còpia de Palomes",
+   "alt": 835,
+   "lat": 41.6597,
+   "lon": 1.6028,
+   "comarca": "06",
+   "zone": "0818590003800",
+   "qid": "Q17482913",
+   "routes": [
+    "gr-7-catalunya-etapa-11",
+    "s1714e21-senders-del-1714-etapa-21",
+    "pr-c-119-pc-c-119-volta-a-la-conca-d-odena"
+   ]
+  },
+  {
+   "slug": "la-moleta",
+   "nom": "la Moleta",
+   "full": "la Moleta",
+   "alt": 812,
+   "lat": 40.8993,
+   "lon": 0.4179,
+   "comarca": "09",
+   "zone": "4310210000000",
+   "qid": "Q6463934",
+   "routes": []
+  },
+  {
+   "slug": "tossal-gros-de-vallbona",
+   "nom": "Tossal Gros de Vallbona",
+   "full": "el Tossal Gros de Vallbona",
+   "alt": 803,
+   "lat": 41.4689,
+   "lon": 1.1129,
+   "comarca": "38",
+   "zone": "4314600000000",
+   "qid": "Q7827869",
+   "routes": [
+    "gr-171-del-santuari-de-pinos-als-ports"
+   ]
+  },
+  {
+   "slug": "montalt",
+   "nom": "Montalt",
+   "full": "el Montalt",
+   "alt": 766,
+   "lat": 41.0683,
+   "lon": 0.8032,
+   "comarca": "29",
+   "zone": "4315080004300",
+   "qid": "Q6904197",
+   "routes": [
+    "gr-7-catalunya-etapa-19"
+   ]
+  },
+  {
+   "slug": "torreta-de-montsia",
+   "nom": "Torreta de Montsià",
+   "full": "la Torreta de Montsià",
+   "alt": 763,
+   "lat": 40.6136,
+   "lon": 0.5303,
+   "comarca": "22",
+   "zone": "4315670005600",
+   "qid": "Q11952584",
+   "routes": [
+    "mas-de-comu-i-la-torreta",
+    "ermita-del-remei-la-foradada",
+    "pr-c-83-circuit-de-montsia"
+   ]
+  },
+  {
+   "slug": "santa-barbara",
+   "nom": "Santa Bàrbara",
+   "full": "Santa Bàrbara",
+   "alt": 752,
+   "lat": 40.9569,
+   "lon": 0.3383,
+   "comarca": "37",
+   "zone": "4307120000000",
+   "qid": "Q6936983",
+   "routes": []
+  },
+  {
+   "slug": "montau",
+   "nom": "Montau",
+   "full": "el Montau",
+   "alt": 658,
+   "lat": 41.3459,
+   "lon": 1.885,
+   "comarca": "03",
+   "zone": "0802070002200",
+   "qid": "Q6904469",
+   "routes": []
+  },
+  {
+   "slug": "la-foradada",
+   "nom": "la Foradada",
+   "full": "la Foradada",
+   "alt": 655,
+   "lat": 40.6323,
+   "lon": 0.5442,
+   "comarca": "22",
+   "zone": "4315670005600",
+   "qid": "Q6462598",
+   "routes": [
+    "la-furadada-del-montsia",
+    "ermita-del-remei-la-foradada",
+    "pr-c-83-circuit-de-montsia"
+   ]
+  },
+  {
+   "slug": "cingles-de-sant-roc",
+   "nom": "Cingles de Sant Roc",
+   "full": "els Cingles de Sant Roc",
+   "alt": 598,
+   "lat": 42.0175,
+   "lon": 2.6619,
+   "comarca": "19",
+   "zone": "1717290002202",
+   "qid": "Q7419114",
+   "routes": [
+    "el-puig-i-l-ermita-de-sant-roc-de-la-barroca"
+   ]
+  },
+  {
+   "slug": "la-morella",
+   "nom": "la Morella",
+   "full": "la Morella",
+   "alt": 594,
+   "lat": 41.2965,
+   "lon": 1.9155,
+   "comarca": "11",
+   "zone": "0802070003800",
+   "qid": "Q8531595",
+   "routes": [
+    "sl-c-99-de-cal-ganxo-a-la-morella",
+    "gr-92-catalunya-e21"
+   ]
+  },
+  {
+   "slug": "volca-de-la-garrinada",
+   "nom": "Volcà de la Garrinada",
+   "full": "el Volcà de la Garrinada",
+   "alt": 536,
+   "lat": 42.1919,
+   "lon": 2.4952,
+   "comarca": "19",
+   "zone": "1711430000000",
+   "qid": "Q3562714",
+   "routes": []
+  },
+  {
+   "slug": "puig-de-la-mola",
+   "nom": "Puig de la Mola",
+   "full": "el Puig de la Mola",
+   "alt": 534,
+   "lat": 41.3193,
+   "lon": 1.8479,
+   "comarca": "03",
+   "zone": "0814610008100",
+   "qid": "Q7259033",
+   "routes": [
+    "gr-92-3-variant-la-clota-castellet"
+   ]
+  },
+  {
+   "slug": "puig-d-arques",
+   "nom": "Puig d'Arques",
+   "full": "el Puig d'Arques",
+   "alt": 533,
+   "lat": 41.8887,
+   "lon": 2.9943,
+   "comarca": "10",
+   "zone": "1790110107400",
+   "qid": "Q7259025",
+   "routes": [
+    "gr-92-1-variant-palau-sator-tres-camins"
+   ]
+  },
+  {
+   "slug": "volca-del-montsacopa",
+   "nom": "Volcà del Montsacopa",
+   "full": "el Volcà del Montsacopa",
+   "alt": 531,
+   "lat": 42.1879,
+   "lon": 2.4885,
+   "comarca": "19",
+   "zone": "1711430000000",
+   "qid": "Q3562719",
+   "routes": [
+    "cc-c-el-cami-it1tr3-el-cami-capcaler-de-salzes-a-balaguer"
+   ]
+  },
+  {
+   "slug": "tibidabo",
+   "nom": "Tibidabo",
+   "full": "el Tibidabo",
+   "alt": 517,
+   "lat": 41.4225,
+   "lon": 2.1186,
+   "comarca": "13",
+   "zone": "0820550005600",
+   "qid": "Q658271",
+   "routes": [
+    "pr-c-171-barcelona-parc-de-cervantes-barcelona-trinitat-nova"
+   ]
+  },
+  {
+   "slug": "punta-de-montmaneu",
+   "nom": "Punta de Montmaneu",
+   "full": "la Punta de Montmaneu",
+   "alt": 495,
+   "lat": 41.3887,
+   "lon": 0.4014,
+   "comarca": "33",
+   "zone": "2510230000000",
+   "qid": "Q11943937",
+   "routes": []
+  },
+  {
+   "slug": "puntal-dels-escambrons",
+   "nom": "Puntal dels Escambrons",
+   "full": "el Puntal dels Escambrons",
+   "alt": 495,
+   "lat": 41.2758,
+   "lon": 0.4325,
+   "comarca": "30",
+   "zone": "2502080000000",
+   "qid": "Q7152210",
+   "routes": [
+    "gr-99-e37"
+   ]
+  },
+  {
+   "slug": "volca-de-montolivet",
+   "nom": "Volcà de Montolivet",
+   "full": "el Volcà de Montolivet",
+   "alt": 466,
+   "lat": 42.1789,
+   "lon": 2.477,
+   "comarca": "19",
+   "zone": "1711430000000",
+   "qid": "Q3562715",
+   "routes": [
+    "cami-dels-carlins",
+    "cr-vo-cami-ral-de-vic-a-olot"
+   ]
+  }
+ ]
+}
