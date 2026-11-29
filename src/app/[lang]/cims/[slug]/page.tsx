@@ -8,13 +8,14 @@ import { External } from '@/components/External';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import Link from '@/components/Link';
 import { PageHero, Section } from '@/components/PageHero';
+import { RouteCards } from '@/components/RouteCards';
 import { WarningBanner } from '@/components/WarningBanner';
 import { allCims, cimBySlug, cimsNear, siluetaOf } from '@/lib/cims';
 import { aName, comarcaName, deComarca, deName, int, num, placeName } from '@/lib/format';
 import { mapOutline } from '@/lib/map';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
-import { refApart, routeBySlug } from '@/lib/routes';
+import { routeBySlug } from '@/lib/routes';
 import { alternatesFor } from '@/lib/site';
 import { allComarques, locationById } from '@/lib/territory';
 import { groupWarnings, warningsFor } from '@/lib/weather';
@@ -137,16 +138,7 @@ export default async function CimPage({ params }: Params) {
 
       {routes.length > 0 && (
         <Section id="itineraris" title={t('Itineraris que hi passen', 'Rutas que pasan por aquí')}>
-          <div className="card">
-            <ul className="rows">
-              {routes.map((r) => (
-                <li key={r.slug}>
-                  <Link href={`/senderisme/rutes/${r.slug}`}>{[refApart(r), r.name].filter(Boolean).join(' · ')}</Link>
-                  <span className="tnum shrink-0 whitespace-nowrap">{num(r.km, 1)} km</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <RouteCards routes={routes} />
         </Section>
       )}
 

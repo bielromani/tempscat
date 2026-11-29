@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import { axisBySlug, networkLabel, routeHours, variantsOf } from '@/lib/routes';
 import { allComarques } from '@/lib/territory';
 import { mapOutline } from '@/lib/map';
-import { PointsMap } from '@/components/PointsMap';
+import { RouteSpark, netClass } from '@/components/RouteCards';
+import { RoutesMap } from '@/components/RoutesMap';
+import { fitBox, projectToMap } from '@/lib/mercator';
 import { aName, comarcaName, deComarca, deName, int, num, placeName, capFirst, relativeDay, temp } from '@/lib/format';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
@@ -33,12 +35,10 @@ import { alternatesFor } from '@/lib/site';
  * L'ordre no se l'inventa la pàgina: el calcula el build encadenant el final
  * d'una etapa amb el principi de la següent.
  *
- * ## El mapa és de punts d'inici, i no del traçat
+ * ## El mapa és el traçat reduït
  *
- * Dibuixar les 33 etapes voldria dir baixar-ne les 33 geometries —cinc megues
- * per a un dibuix de set-cents píxels— quan el que aquesta pàgina ha de
- * contestar és «per on va, a grans trets». El traçat de debò és a la fitxa de
- * cada etapa, que és on es mira abans de sortir.
+ * El sencer de les 33 etapes són cinc megues. Surt de `routes-mini.json`, que el
+ * porta simplificat; el de debò és a la fitxa de cada etapa.
  */
 
 // Porta la predicció de cada etapa: vegeu `LIVE_PAGES` a `next.config.ts`.
@@ -78,7 +78,12 @@ export default async function EixPage({ params, searchParams }: {
   const t = (ca: string, es: string) => tr(lang, ca, es);
 
   const comarques = new Map(allComarques().map((c) => [c.codi, c.nom]));
-  const geo = mapOutline();
+  const { projection } = mapOutline();
+  const starts = axis.legs.map((r) => projectToMap(r.start.lon, r.start.lat, projection));
+  const fit = fitBox(starts, 0.1, 10);
+  // Mai més estret que tres quarts: un eix nord-sud no ha de ser una tira.
+  const boxW = Math.max(fit.w, fit.h * 0.75);
+  const box = { x: fit.x - (boxW - fit.w) / 2, y: fit.y, w: boxW, h: fit.h };
   const hours = axis.legs.reduce((s, r) => s + routeHours(r), 0);
   /*
    * Les variants pengen del codi, no de cap etapa concreta: «GR 92.1» és una
@@ -200,42 +205,16 @@ export default async function EixPage({ params, searchParams }: {
             mapa amb la llista de sota: sense ell serien vint punts iguals.
           */
           <section className="card" aria-labelledby="h-mapa">
-            <h2 id="h-mapa" className="card-label">{t('On comença cada etapa', 'Dónde empieza cada etapa')}</h2>
-            <PointsMap
-              scale={1.4}
-              outline={geo.features}
-              projection={geo.projection}
-              width={geo.width}
-              height={geo.height}
-              labels={false}
-              values
-              maxHeight={440}
-              ariaLabel={t(
-                `Mapa amb l'inici de les ${axis.legs.length} etapes del ${axis.ref}`,
-                `Mapa con el inicio de las ${axis.legs.length} etapas del ${axis.ref}`,
-              )}
-              points={axis.legs.map((r) => ({
-                key: r.slug,
-                lat: r.start.lat,
-                lon: r.start.lon,
-                fill: 'var(--accent)',
-                ink: 'var(--paper)',
-                value: String(r.leg),
-                r: 13,
-                tip: `${r.leg}. ${r.name} · ${num(r.km, 1)} km`,
-              }))}
-              footer={lang === 'es' ? (
-                <>
-                  El número es la posición de la etapa dentro del eje, y el punto es
-                  donde empieza. El trazado de cada una está en su ficha.
-                </>
-              ) : (
-                <>
-                  El número és la posició de l&apos;etapa dins de l&apos;eix, i el punt és
-                  on comença. El traçat de cada una és a la seva fitxa.
-                </>
-              )}
+            <h2 id="h-mapa" className="card-label">{t('Per on va', 'Por dónde va')}</h2>
+            <RoutesMap
+              routes={axis.legs}
+              box={box}
+              numbers
+              label={t(`Traçat de les ${axis.legs.length} etapes del ${axis.ref}`, `Trazado de las ${axis.legs.length} etapas del ${axis.ref}`)}
             />
+            <p className="source">
+              {t('Els números són on comencen les etapes. Premeu un traçat per obrir-ne la fitxa.', 'Los números son donde empiezan las etapas. Pulse un trazado para abrir su ficha.')}
+            </p>
           </section>
         )}
       />
@@ -296,6 +275,7 @@ export default async function EixPage({ params, searchParams }: {
                           : null,
                       ].filter(Boolean).join(' · ')}
                     </span>
+                    <span className={`route-spark block ${netClass(r)}`}><RouteSpark slug={r.slug} /></span>
                     {wx && (
                       <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[var(--ink-2)]">
                         <WeatherIcon code={wx.code} lang={lang} size={26} />
