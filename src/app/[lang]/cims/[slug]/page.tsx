@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AltitudeWeather } from '@/components/AltitudeWeather';
+import { CimMap } from '@/components/CimMap';
+import { CimPanorama } from '@/components/CimPanorama';
+import { CimSilhouette } from '@/components/CimSilhouette';
 import { External } from '@/components/External';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import Link from '@/components/Link';
 import { PageHero, Section } from '@/components/PageHero';
 import { WarningBanner } from '@/components/WarningBanner';
-import { cimBySlug, cimsNear } from '@/lib/cims';
+import { allCims, cimBySlug, cimsNear, siluetaOf } from '@/lib/cims';
 import { aName, comarcaName, deComarca, deName, int, num, placeName } from '@/lib/format';
+import { mapOutline } from '@/lib/map';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
 import { refApart, routeBySlug } from '@/lib/routes';
@@ -56,6 +60,7 @@ export default async function CimPage({ params }: Params) {
   const warnings = groupWarnings(await warningsFor(base));
   const routes = cim.routes.map((s) => routeBySlug(s)).filter((r) => r != null);
   const near = cimsNear(cim);
+  const silueta = siluetaOf(cim.slug);
   const name = placeName(cim.nom, lang);
 
   const trail = [
@@ -80,6 +85,12 @@ export default async function CimPage({ params }: Params) {
         crumbs={trail}
         eyebrow={comarca ? comarcaName(comarca.nom, lang) : undefined}
         icon="partly-cloudy-day"
+        aside={(
+          <section className="card" aria-labelledby="h-mapa">
+            <h2 id="h-mapa" className="card-label">{t('On és', 'Dónde está')}</h2>
+            <CimMap cim={cim} others={allCims().filter((c) => c.slug !== cim.slug)} projection={mapOutline().projection} lang={lang} />
+          </section>
+        )}
         title={t(`El temps ${aName(cim.full)}`, `El tiempo en ${cim.full}`)}
         lead={lang === 'es' ? (
           <>
@@ -99,6 +110,8 @@ export default async function CimPage({ params }: Params) {
       />
 
       {warnings.length > 0 && <WarningBanner warnings={warnings} lang={lang} />}
+
+      {silueta && <CimPanorama cim={cim} s={silueta} base={base} lang={lang} />}
 
       <AltitudeWeather base={base} altM={cim.alt} lang={lang} />
 
@@ -124,26 +137,33 @@ export default async function CimPage({ params }: Params) {
 
       {routes.length > 0 && (
         <Section id="itineraris" title={t('Itineraris que hi passen', 'Rutas que pasan por aquí')}>
-          <ul className="card rows">
-            {routes.map((r) => (
-              <li key={r.slug}>
-                <Link href={`/senderisme/rutes/${r.slug}`}>{[refApart(r), r.name].filter(Boolean).join(' · ')}</Link>
-                <span className="tnum">{num(r.km, 1)} km</span>
-              </li>
-            ))}
-          </ul>
+          <div className="card">
+            <ul className="rows">
+              {routes.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/senderisme/rutes/${r.slug}`}>{[refApart(r), r.name].filter(Boolean).join(' · ')}</Link>
+                  <span className="tnum shrink-0 whitespace-nowrap">{num(r.km, 1)} km</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       )}
 
       {near.length > 0 && (
         <Section id="propers" title={t('Cims propers', 'Cimas próximas')} action={{ href: '/cims', label: t('Tots els cims', 'Todas las cimas') }}>
-          <ul className="card rows">
-            {near.map(({ cim: c, km }) => (
-              <li key={c.slug}>
-                <Link href={`/cims/${c.slug}`}>{placeName(c.nom, lang)} · {int(c.alt)} m</Link>
-                <span className="tnum">{num(km, 1)} km</span>
-              </li>
-            ))}
+          <ul className="peak-grid">
+            {near.map(({ cim: c, km }) => {
+              const sil = siluetaOf(c.slug);
+              return (
+                <li key={c.slug}>
+                  <Link href={`/cims/${c.slug}`} className="card peak-card">
+                    {sil && <CimSilhouette s={sil} alt={c.alt} />}
+                    <span><b>{placeName(c.nom, lang)}</b><small>{int(c.alt)} m · a {num(km, 1)} km</small></span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </Section>
       )}
