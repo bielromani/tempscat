@@ -69,6 +69,8 @@ export interface RadarNow {
    * HERE_KM a l'últim]`. Zero vol dir cap píxel opac.
    */
   points: Record<string, [number, number]>;
+  /** `[km, rumb]` fins a la pluja més propera, si n'hi ha a menys de 30 km. Vegeu `rain-soon.ts`. */
+  around?: Record<string, [number, number]>;
 }
 
 /**

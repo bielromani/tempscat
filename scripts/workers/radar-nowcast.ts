@@ -39,10 +39,14 @@ import {
 } from '../lib/store.ts';
 import { learnClutter, removeClutter, smallBlobs, type ClutterMap } from '../../src/lib/clutter.ts';
 import { contingency, extrapolate, motion, sampleAt, type Field, type Flow } from '../../src/lib/nowcast.ts';
+import {
+  nearestRain, OPERA_POINTS, seriesOf, shareAt, solidRain, verdictOf, type OperaPoints,
+} from '../../src/lib/rain-soon.ts';
+import { build } from '../lib/paths.ts';
 import { rainColor } from '../../src/lib/radar-now.ts';
 import {
   ATLAS_COLS, ATLAS_FRAMES, ATLAS_ROWS, CALC, DBZ_SCALE, FUTURE_STEPS, MOTIONS, MOTION_EVERY, MOTION_FRAMES,
-  MOTION_PX, OPERA_DIR, OPERA_INDEX, OPERA_SCORES, PAST_STEPS, STEP_S, VIEW, encodeDbz, encodeMotion, pxOf, pyOf,
+  MOTION_PX, OPERA_DIR, OPERA_INDEX, OPERA_SCORES, PAST_STEPS, STEP_S, VIEW, WORLD_PX, encodeDbz, encodeMotion, pxOf, pyOf,
   type MercGrid, type OperaIndex, type OperaScores, type Tally,
 } from '../../src/lib/radar-grid.ts';
 
@@ -75,6 +79,8 @@ interface History {
 }
 
 const N = CALC.w * CALC.h;
+/** Quilòmetres per píxel a la latitud de Catalunya. */
+const KM_PX = (40_075 * Math.cos((41.7 * Math.PI) / 180)) / WORLD_PX;
 
 function packHistory(h: History): Buffer {
   const times = [...h.frames.keys()].sort((a, b) => a - b);
@@ -125,6 +131,10 @@ function save(rel: string, body: Uint8Array) {
   writeFileSync(dest, body);
   markForPublish(rel);
 }
+
+/** Els punts de predicció, amb el seu píxel a la graella de càlcul. */
+const POINTS = (JSON.parse(readFileSync(build('forecast-points.json'), 'utf8')) as Array<{ id: string; lat: number; lon: number }>)
+  .map((p) => ({ id: p.id, x: pxOf(p.lon) - CALC.x0 - 0.5, y: pyOf(p.lat) - CALC.y0 - 0.5 }));
 
 /** Un retall d'un camp de càlcul. */
 function crop(f: Field, g: MercGrid): Field {
@@ -185,14 +195,21 @@ async function motionImage(flows: Flow[]): Promise<Buffer> {
 }
 
 /** L'última imatge ja pintada, per a qui no executa res. */
+/** S'amplia la intensitat i no el color, com al mapa: a la fitxa, un píxel d'un quilòmetre es veuria quadrat. */
+const STILL_SCALE = 3;
+
 async function stillImage(f: Field): Promise<Buffer> {
   const v = crop(f, VIEW);
-  const px = Buffer.alloc(v.d.length * 4);
-  v.d.forEach((dbz, i) => {
-    const [r, g, b, a] = rainColor(dbz);
-    px[i * 4] = r; px[i * 4 + 1] = g; px[i * 4 + 2] = b; px[i * 4 + 3] = a;
-  });
-  return sharp(px, { raw: { width: v.w, height: v.h, channels: 4 } }).png().toBuffer();
+  const w = v.w * STILL_SCALE;
+  const h = v.h * STILL_SCALE;
+  const px = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dbz = sampleAt(v, (x + 0.5) / STILL_SCALE - 0.5, (y + 0.5) / STILL_SCALE - 0.5);
+      px.set(rainColor(dbz), (y * w + x) * 4);
+    }
+  }
+  return sharp(px, { raw: { width: w, height: h, channels: 4 } }).png({ palette: true }).toBuffer();
 }
 
 async function main() {
@@ -283,6 +300,16 @@ async function main() {
   const frames = [...past, ...extrapolate(fields.get(time)!, flowNow, FUTURE_STEPS)];
   if (frames.length !== ATLAS_FRAMES) throw new Error(`l'atles hauria de tenir ${ATLAS_FRAMES} imatges i en té ${frames.length}`);
 
+  // ── El que es diu de cada punt ────────────────────────────────────────────
+  const solid = solidRain(frames[PAST_STEPS]);
+  const points: OperaPoints['points'] = {};
+  for (const p of POINTS) {
+    // El píxel fa un quilòmetre, i una mica més o menys segons la latitud.
+    const series = seriesOf(frames.slice(PAST_STEPS), p.x, p.y);
+    const near = nearestRain(solid, CALC.w, CALC.h, p.x, p.y, KM_PX);
+    if (series || near) points[p.id] = [series, near?.km ?? null, near?.deg ?? null];
+  }
+
   const atlas = await atlasOf(frames);
   save(`${OPERA_DIR}/a/${time}.webp`, atlas);
   save(`${OPERA_DIR}/m/${time}.png`, await motionImage(flows.map((f) => f ?? flowNow ?? still)));
@@ -317,6 +344,29 @@ async function main() {
         add(d.still, key, contingency(stillCrop, o, th, TOLERANCE));
       }
     }
+    /*
+     * I les frases de les fitxes, punt per punt: les que s'haurien dit fa dues
+     * hores i si ha plogut. Un punt on ja plovia no compta: no s'hi anuncia res.
+     */
+    const seen = Array.from({ length: FUTURE_STEPS + 1 }, (_, k) => fields.get(base + k * STEP_S) ?? null);
+    if (seen.every((f) => f)) {
+      const said = [baseField, ...predicted];
+      const phrases = d.phrases ??= {};
+      const caught = d.caught ??= [0, 0];
+      for (const p of POINTS) {
+        const wet = (k: number) => shareAt(seen[k]!, p.x, p.y, 2).share >= 0.4;
+        if (wet(0)) continue;
+        let first = 1;
+        while (first <= FUTURE_STEPS && !wet(first)) first++;
+        const rained = first <= FUTURE_STEPS;
+        const series = seriesOf(said, p.x, p.y);
+        const v = series ? verdictOf(series) : null;
+        if (rained) { caught[0]++; if (v) caught[1]++; }
+        if (!v || v.kind === 'now') continue;
+        const key = `${v.kind}/${v.start <= 6 ? 30 : v.start <= 12 ? 60 : 120}`;
+        add(phrases, key, [1, rained ? 1 : 0, rained && Math.abs(first - v.start) <= 3 ? 1 : 0]);
+      }
+    }
     d.bases++;
     scores.lastBase = base;
     writeSnapshot(OPERA_SCORES, SOURCE, scores, new Date(base * 1000).toISOString());
@@ -325,6 +375,7 @@ async function main() {
   // ── Publicar ──────────────────────────────────────────────────────────────
   const iso = new Date(time * 1000).toISOString();
   const index: OperaIndex = { time, missing };
+  writeSnapshot(OPERA_POINTS, SOURCE, { time, points } satisfies OperaPoints, iso);
   writeSnapshot(OPERA_INDEX, SOURCE, index, iso);
   const dead = history.published.filter((t) => t < time - ALIVE_S);
   history.published = [...history.published.filter((t) => t >= time - ALIVE_S && t !== time), time];

@@ -51,7 +51,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-export default async function MunicipiPage({ params }: { params: Params }) {
+export default async function MunicipiPage({ params, searchParams }: {
+  params: Params; searchParams: Promise<{ futur?: string }>;
+}) {
   const { comarca, municipi } = await params;
   const loc = locationByPath(`/${comarca}/${municipi}`);
   if (!loc || loc.level !== 'municipi') notFound();
@@ -66,7 +68,7 @@ export default async function MunicipiPage({ params }: { params: Params }) {
   const adjacent = neighboursOf(loc.id, 'adjacent').slice(0, 8);
 
   // Totes les lectures alhora, i les mateixes que la fitxa d'un nucli: ver `fichaData()`.
-  const data = await fichaData(loc, lang);
+  const data = await fichaData(loc, lang, (await searchParams).futur === '1');
 
   return (
     <>

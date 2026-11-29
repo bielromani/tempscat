@@ -1,7 +1,7 @@
 import 'server-only';
 import {
   airQualityFor, astronomyFor, currentFor, forecastFor, groupWarnings, historyFor,
-  localNowHour, localToday, rainWarningsOf, warningsFor,
+  localNowHour, localToday, rainNearby, rainWarningsOf, warningsFor,
 } from './weather';
 import { comarcaComparison } from './comparison';
 import { waterNear } from './water';
@@ -40,7 +40,7 @@ import type { Lang } from './lang';
  * guanyés una lectura i l'altra no, la fitxa d'un nucli i la del seu municipi
  * ensenyarien blocs diferents sense que res fallés.
  */
-export async function fichaData(loc: Location, lang: Lang = 'ca') {
+export async function fichaData(loc: Location, lang: Lang = 'ca', preview = false) {
   const [
     current, forecast, history, warnings, air, comparison,
     water, airStation, sea, cameras, resort,
@@ -59,6 +59,7 @@ export async function fichaData(loc: Location, lang: Lang = 'ca') {
   ]);
 
   return {
+    rainNearby: await rainNearby(loc, forecast, preview),
     current,
     forecast,
     history,

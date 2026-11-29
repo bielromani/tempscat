@@ -10,7 +10,7 @@ import { TemperatureLegend } from '@/components/TemperatureMap';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
-import { VIEW, latOf, lonOf } from '@/lib/radar-grid';
+import { NOWCAST_PUBLIC, VIEW, latOf, lonOf } from '@/lib/radar-grid';
 import { rainColor } from '@/lib/radar-now';
 import { MAP_BOX } from '@/lib/webmap';
 import { getLang } from '@/lib/i18n';
@@ -76,13 +76,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 type Params = Promise<{ lloc?: string; avisos?: string; futur?: string }>;
 
-/**
- * La previsió de dues hores, en públic o només amb `?futur=1`.
- *
- * Es queda amagada fins que s'hagi vist encertar amb pluja d'aquí: els
- * resultats són a `opera/encert.json` del magatzem (`radar-nowcast.ts`).
- */
-const NOWCAST_PUBLIC = false;
 
 /**
  * Quant pot distar l'hora del vent de l'última imatge del radar.
