@@ -82,8 +82,14 @@ function soonText(soon: NonNullable<Data['soon']>, lang: Lang): string {
 
 function nearText(d: Data, lang: Lang): string {
   const t = (ca: string, es: string) => tr(lang, ca, es);
+  // El cel d'ara ja diu que plou: el radar de la targeta no ho pot negar.
+  if (d.wetNow) {
+    return d.near && d.near.km <= 4
+      ? t('El radar hi veu pluja.', 'El radar ve lluvia aquí.')
+      : t('Hi acaba de ploure: ara el radar ja no hi veu pluja.', 'Acaba de llover: ahora el radar ya no ve lluvia aquí.');
+  }
   if (d.near) {
-    if (d.near.km <= 2) return t('El radar hi veu pluja.', 'El radar ve lluvia aquí.');
+    if (d.near.km <= 2) return t('El radar veu pluja a tocar, a menys de 2 km.', 'El radar ve lluvia muy cerca, a menos de 2 km.');
     const to = TO[lang][Math.round(d.near.deg / 45) % 8];
     return t(`La pluja més propera és a ${d.near.km} km, ${to}.`, `La lluvia más cercana está a ${d.near.km} km, ${to}.`);
   }
@@ -132,7 +138,12 @@ export function RainNearby({ data, loc, lang }: { data: Data; loc: Location; lan
       <p className="mt-2 text-[17px] font-medium text-[var(--ink)]">
         {data.soon ? soonText(data.soon, lang) : nearText(data, lang)}
       </p>
-      {data.soon && data.soon.kind !== 'now' && data.near && data.near.km > 2 && (
+      {data.soon && data.soon.kind !== 'now' && data.modelDry && (
+        <p className="mt-1 text-[14px] text-[var(--ink-2)]">
+          {t('La predicció no hi posava pluja: ho diu el radar, que la veu venir.', 'La predicción no ponía lluvia: lo dice el radar, que la ve venir.')}
+        </p>
+      )}
+      {data.soon && data.soon.kind !== 'now' && !data.wetNow && data.near && data.near.km > 2 && (
         <p className="mt-1 text-[14px] text-[var(--ink-2)]">{nearText(data, lang)}</p>
       )}
       {!data.soon && data.modelAt && (data.near == null || data.near.km > 2) && (

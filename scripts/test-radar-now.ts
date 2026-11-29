@@ -5,7 +5,7 @@
  *
  * El criteri és a `src/lib/radar-now.ts`.
  */
-import { dbzToMmH, pixelDbz, radarVerdict } from '../src/lib/radar-now.ts';
+import { dbzToMmH, operaVerdict, pixelDbz, radarVerdict } from '../src/lib/radar-now.ts';
 
 let bad = 0;
 const check = (cond: boolean, msg: string) => {
@@ -37,6 +37,16 @@ check(v2?.by === 'radar-wet' && v2.weatherCode === 61 && v2.precipitation > 0, '
 check(radarVerdict(dry, [45, 42])?.weatherCode === 65, '42 dBZ: pluja forta');
 check(radarVerdict({ ...dry, temperature: 0 }, [25, 22])?.weatherCode === 71, 'a 0 °C, neu');
 check(radarVerdict({ ...rain, weatherCode: null }, undefined) === null, 'sense codi, no s\'inventa cap cel');
+
+console.log('\nAmb el radar europeu, el mateix criteri que la targeta');
+const sPlou = '81'.repeat(49);
+const sVe = `${'00'.repeat(6)}${'82'.repeat(43)}`;
+check(operaVerdict(dry, [sPlou, 0, 0])?.by === 'radar-wet', 'plou: el titular ho diu encara que el model no');
+check(operaVerdict(rain, [sPlou, 0, 0]) === null, 'plou i el model ho diu: res a corregir');
+check(operaVerdict(rain, undefined)?.by === 'radar-dry', 'sense pluja a 30 km, no plou');
+check(operaVerdict(rain, [sVe, 4, 90])?.by === 'radar-dry', "«plourà d'aquí a mitja hora» vol dir que ara no plou");
+check(operaVerdict(dry, [sVe, 4, 90]) === null, 'i si el model ja deia sec, es queda igual');
+check(operaVerdict(rain, [null, 1, 90]) === null, "a la vora d'un ruixat, el model");
 
 if (bad) {
   console.error(`\n${bad} errors`);

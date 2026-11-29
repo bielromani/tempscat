@@ -33,7 +33,8 @@ import { WARNING_ZONES_SHARD, type WarningZones } from './warning-zones';
 import { DAILY_BIAS_SHARD, biasCorrectionAt, correctSeries, type DailyBias } from './daily-bias';
 import { NOWCAST_PUBLIC, OPERA_INDEX, OPERA_MAX_AGE_MIN, STEP_S, type OperaIndex } from './radar-grid';
 import { OPERA_POINTS, verdictOf, type OperaPoints, type SoonVerdict } from './rain-soon';
-import { RADAR_NOW_MAX_AGE_MIN, RADAR_NOW_SHARD, radarVerdict, type RadarNow } from './radar-now';
+import { RADAR_NOW_MAX_AGE_MIN, RADAR_NOW_SHARD, operaVerdict, radarVerdict, type RadarNow } from './radar-now';
+import { isWet } from './weather-codes';
 import {
   MODEL_ONLY_WEIGHT, NOW_MAX_AGE_MIN, NOW_SHARD, type NowTemperature,
 } from './now-temperature';
@@ -322,14 +323,15 @@ function fromStored(
 }
 
 
-export async function forecastFor(loc: Location, hours = 336): Promise<LocationForecast | null> {
+export async function forecastFor(loc: Location, hours = 336, preview = false): Promise<LocationForecast | null> {
   if (!loc.forecastPointId || !loc.comarcaCodi) return null;
   // Solo el trozo de su comarca. El punto de un municipio de frontera está
   // duplicado en los dos trozos justamente para que aquí no haya que buscarlo.
-  const [snap, radarNow, bias] = await Promise.all([
+  const [snap, radarNow, bias, opera] = await Promise.all([
     snapshot<ForecastData>(forecastShard(loc.comarcaCodi)),
     snapshot<RadarNow>(RADAR_NOW_SHARD),
     snapshot<DailyBias>(DAILY_BIAS_SHARD),
+    NOWCAST_PUBLIC || preview ? snapshot<OperaPoints>(OPERA_POINTS).catch(() => null) : null,
   ]);
   if (!snap) return null;
   const byModel = snap.data.points[loc.forecastPointId];
@@ -359,14 +361,18 @@ export async function forecastFor(loc: Location, hours = 336): Promise<LocationF
    */
   let nowRadar: LocationForecast['nowRadar'] = null;
   const radarAge = radarNow ? (Date.now() - Date.parse(radarNow.data.at)) / 60_000 : Infinity;
-  if (radarNow && radarAge <= RADAR_NOW_MAX_AGE_MIN) {
+  // Amb la previsió del radar a la vista, mana el mateix radar que la targeta.
+  const o = opera?.data && Date.now() / 1000 - opera.data.time <= OPERA_MAX_AGE_MIN * 60 ? opera.data : null;
+  if (o || (radarNow && radarAge <= RADAR_NOW_MAX_AGE_MIN)) {
     const nowIso = localNowHour();
     const i = hourly.findIndex((h) => h.time.slice(0, 13) === nowIso);
-    const verdict = i >= 0 ? radarVerdict(hourly[i], radarNow.data.points[loc.forecastPointId]) : null;
+    const verdict = i < 0 ? null
+      : o ? operaVerdict(hourly[i], o.points[loc.forecastPointId])
+        : radarVerdict(hourly[i], radarNow!.data.points[loc.forecastPointId]);
     if (verdict) {
       hourly[i] = { ...hourly[i], weatherCode: verdict.weatherCode, precipitation: verdict.precipitation };
       // A l'hora de Madrid, que és com la llegeix la pàgina.
-      const at = new Date(radarNow.data.at).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T');
+      const at = new Date(o ? o.time * 1000 : radarNow!.data.at).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T');
       nowRadar = { by: verdict.by, at };
     }
   }
@@ -951,6 +957,10 @@ export interface RainNearby {
   soon: (Pick<SoonVerdict, 'kind' | 'level'> & { startAt: string; inMin: number; endAt: string | null }) | null;
   /** La primera de les tres hores següents en què la predicció posa pluja. */
   modelAt: string | null;
+  /** Si el cel d'ara de la fitxa és de pluja: el titular i la targeta han de dir el mateix. */
+  wetNow: boolean;
+  /** La predicció no posa pluja ni ara ni a les dues hores següents. */
+  modelDry: boolean;
   preview: boolean;
 }
 
@@ -984,7 +994,10 @@ export async function rainNearby(
   const i = forecast?.hourly.findIndex((h) => h.time.slice(0, 13) === nowIso) ?? -1;
   const modelAt = i < 0 ? null
     : forecast!.hourly.slice(i + 1, i + 1 + MODEL_HOURS).find((h) => (h.precipitation ?? 0) >= MODEL_RAIN_MM)?.time ?? null;
-  const common = { grid: tiles.grid, tiles: tiles.tiles, frameTime: tiles.lastObserved.time, modelAt };
+  const common = { grid: tiles.grid, tiles: tiles.tiles, frameTime: tiles.lastObserved.time, modelAt,
+    wetNow: i >= 0 && isWet(forecast!.hourly[i].weatherCode),
+    modelDry: i >= 0 && forecast!.hourly.slice(i, i + 3).every((h) => (h.precipitation ?? 0) < 0.1),
+  };
 
   const o = opera?.data;
   if (o && (nowS - o.time) / 60 <= OPERA_MAX_AGE_MIN) {
