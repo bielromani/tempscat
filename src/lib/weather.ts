@@ -155,26 +155,6 @@ export type { CurrentConditions, DailyPoint, HourlyPoint, LocationForecast };
  */
 
 /**
- * Una temperatura, portada d'una cota a una altra.
- *
- * El gradient és el mateix que ja fa servir tot el projecte per corregir la
- * lectura d'una estació que és més amunt o més avall del poble: 6,5 °C per
- * quilòmetre, l'atmosfera estàndard.
- *
- * **És una correcció, no una mesura.** En una nit d'inversió tèrmica la vall és
- * més freda que el cim i això la fa anar al revés; per això qualsevol lloc que
- * la faci servir ho ha de dir. La fa servir la fitxa dels itineraris, on la
- * pregunta és quina temperatura hi haurà **a dalt** i el punt de predicció més
- * proper és a la vall.
- */
-export function tempAtAltitude(
-  value: number | null | undefined, fromM: number | null, toM: number | null,
-): number | null {
-  if (value == null || !Number.isFinite(value) || fromM == null || toM == null) return null;
-  return Math.round((value - (toM - fromM) * LAPSE_RATE) * 10) / 10;
-}
-
-/**
  * La temperatura d'ara d'un lloc, de la xifra que el worker d'observació
  * calcula per a cada punt de predicció. El punt té la seva cota i el lloc la
  * seva: entre totes dues hi ha, al 90 % dels llocs, menys de vint metres.
@@ -427,12 +407,14 @@ export async function forecastFor(loc: Location, hours = 336): Promise<LocationF
   const biasCorrection = biasFresh && loc.lat != null && loc.lon != null
     ? biasCorrectionAt(loc.lat, loc.lon, loc.altitud ?? null, bias.data)
     : null;
+  const rawTemps = hourly.map((h) => h.temperature);
   if (biasCorrection) {
     ({ hourly, daily } = correctSeries(hourly, daily, biasCorrection));
   }
 
   return {
     hourly,
+    rawTemps,
     daily,
     models,
     nModels: models.length,

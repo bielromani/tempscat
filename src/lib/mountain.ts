@@ -206,6 +206,7 @@ const FGC_ES: Record<string, string> = {
   'esquí de muntanya': 'esquí de montaña',
   'fora de pista': 'fuera pista',
   raquetes: 'raquetas',
+  'entre poc i mig ennuvolat': 'entre poco nuboso e intervalos nubosos',
   senderisme: 'senderismo',
 };
 

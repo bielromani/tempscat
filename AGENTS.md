@@ -231,6 +231,7 @@ npm run test:warnings     # que la pila d'avisos d'un lloc no perdi mai cap aví
 npm run test:sky          # que el cel del titular digui el temps, i el contrast del text
 npm run cels              # els dotze cels de cop a /__cels.html, per mirar-los de costat
 npm run test:rain         # la pluja dels dos dies que la sèrie diària encara no té
+npm run test:route        # el temps d'un itinerari caminant-lo, i la temperatura a dalt
 npm run test:qc           # quina temperatura es descarta per les veïnes, i sobretot quina no
 npm run test:push         # que al mòbil no arribi cap groc, cap taronja de nit ni cap avís repetit
 npm run test:narrative    # las frases, con perfiles de lluvia sintéticos, y con aviso encima
@@ -1881,3 +1882,22 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   cal que el titular i aquesta targeta no es contradiguin: el cel d'ara surt de RainViewer.
   El contorn s'arrodoneix a una graella i es clava a la vora de la finestra: sense això, la
   targeta pesava 34 kB en gzip; ara, uns 10.
+
+- **Les rutes hora a hora: el temps de cada punt, a l'hora de passar-hi.** (29 de novembre de
+  2026.) La fitxa d'un itinerari diu el punt més fred i el més càlid (altitud, quilòmetre i
+  hora), on i quan comença la pluja, si el que cau és neu, i quin dia i a quina hora convé
+  sortir. Es tria amb un **formulari, mai amb enllaços**: 683 itineraris per 5 dies per 15 hores
+  serien 50.000 adreces per als robots. Els de més de deu hores van per trams d'un dia, i un GR
+  per etapes porta el temps de cada etapa a la pàgina de l'eix. El càlcul és a
+  `src/lib/route-walk.ts` (`npm run test:route`) i les dades les porta `route-weather.ts`.
+  **La temperatura d'un cim no es treu amb 6,5 °C per quilòmetre** (`src/lib/lift-temp.ts`):
+  mesurat amb 17 estacions de més de 1.400 m, 28 dies de novembre, juliol i febrer (30.000
+  hores), s'equivocava d'1,99 °C, i de nit, dos graus cap al fred. Barrejant-hi la isozero,
+  1,35. Els pesos són ajustats amb aquestes mateixes dades. La correcció de les estacions de la
+  vall es va fonent fins a 600 m de desnivell: més amunt ja no és el seu error.
+  **El vent no es puja**: és el de la zona, i la pàgina ho diu. El sentit de la marxa surt de
+  `from`/`to` o de l'ordre de les vies, i es pot girar. La pujada del perfil (`upM`) només
+  serveix per al temps a peu quan OSM no porta el desnivell —mediana 0,98 del d'OSM en 168— i
+  no es publica mai. Els 21 sense perfil no tenen res d'això.
+  `data:routes` hi desa `points` i `zones` (quin lloc fa la predicció de cada tros): **si es
+  refà el territori, s'han de refer les rutes**, o `zones` apuntarà a llocs que ja no hi són.

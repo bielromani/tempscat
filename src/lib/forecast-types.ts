@@ -130,6 +130,8 @@ export interface DailyPoint {
 
 export interface LocationForecast {
   hourly: HourlyPoint[];
+  /** La temperatura de cada hora abans de corregir-la amb les estacions. La necessita `lift-temp.ts`. */
+  rawTemps?: Array<number | null>;
   daily: DailyPoint[];
   models: string[];
   /** Cuántos modelos entran realmente en este punto. */

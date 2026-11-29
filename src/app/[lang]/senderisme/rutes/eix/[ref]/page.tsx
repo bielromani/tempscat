@@ -1,15 +1,21 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
 import { notFound } from 'next/navigation';
-import { allAxes, axisBySlug, networkLabel, variantsOf, walkingHours } from '@/lib/routes';
+import { axisBySlug, networkLabel, routeHours, variantsOf } from '@/lib/routes';
 import { allComarques } from '@/lib/territory';
 import { mapOutline } from '@/lib/map';
 import { PointsMap } from '@/components/PointsMap';
-import { aName, comarcaName, deComarca, deName, int, num, placeName } from '@/lib/format';
+import { aName, comarcaName, deComarca, deName, int, num, placeName, capFirst, relativeDay, temp } from '@/lib/format';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
 import { getLang } from '@/lib/i18n';
 import { tr } from '@/lib/lang';
+import { WeatherIcon } from '@/components/WeatherIcon';
+import { daySpan } from '@/lib/route-walk';
+import { planDays, zoneFor } from '@/lib/route-weather';
+import { localToday } from '@/lib/weather';
+import { msToKmh } from '@/lib/variables';
+import { temperatureColor, temperatureInk } from '@/lib/scales';
 import { alternatesFor } from '@/lib/site';
 
 /**
@@ -35,11 +41,8 @@ import { alternatesFor } from '@/lib/site';
  * cada etapa, que és on es mira abans de sortir.
  */
 
-export const revalidate = 86_400;
-
-export function generateStaticParams() {
-  return allAxes().map((a) => ({ ref: a.slug }));
-}
+// Porta la predicció de cada etapa: vegeu `LIVE_PAGES` a `next.config.ts`.
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(
   { params }: { params: Promise<{ ref: string }> },
@@ -65,7 +68,10 @@ function capital(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-export default async function EixPage({ params }: { params: Promise<{ ref: string }> }) {
+export default async function EixPage({ params, searchParams }: {
+  params: Promise<{ ref: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const axis = axisBySlug((await params).ref);
   if (!axis) notFound();
   const lang = await getLang();
@@ -73,13 +79,29 @@ export default async function EixPage({ params }: { params: Promise<{ ref: strin
 
   const comarques = new Map(allComarques().map((c) => [c.codi, c.nom]));
   const geo = mapOutline();
-  const hours = axis.legs.reduce((s, r) => s + walkingHours(r.km, r.ascentM), 0);
+  const hours = axis.legs.reduce((s, r) => s + routeHours(r), 0);
   /*
    * Les variants pengen del codi, no de cap etapa concreta: «GR 92.1» és una
    * variant del GR 92 sencer. Van aquí i un sol cop — posant-les a la fitxa
    * de cada etapa sortirien trenta-tres vegades les mateixes cinc.
    */
   const variants = variantsOf(axis.ref);
+
+  /*
+   * El dia de cada etapa, al seu punt més alt i al més baix. La predicció és la
+   * del lloc on comença; la fitxa de l'etapa la dona punt per punt.
+   */
+  const days = planDays();
+  const asked = (await searchParams).dia;
+  const day = typeof asked === 'string' && days.includes(asked) ? asked : days[new Date().getUTCHours() >= 10 ? 1 : 0];
+  const today = localToday();
+  const weather = new Map(await Promise.all(axis.legs.map(async (r) => {
+    const z = r.nearest && r.minM != null && r.maxM != null ? await zoneFor(r.nearest.id) : null;
+    return [r.slug, z ? daySpan(z, z, r.minM!, r.maxM!, day) : null] as const;
+  })));
+  const pill = (v: number | null) => v != null && (
+    <span className="temp-pill" style={{ background: temperatureColor(v), color: temperatureInk(v) }}>{temp(v, 0)}</span>
+  );
 
   const first = axis.legs[0];
   const last = axis.legs[axis.legs.length - 1];
@@ -220,6 +242,15 @@ export default async function EixPage({ params }: { params: Promise<{ ref: strin
 
       <Section id="etapes" title={t(`Les ${axis.legs.length} etapes, en ordre`, `Las ${axis.legs.length} etapas, en orden`)}>
         <div className="card">
+          <form action={`/senderisme/rutes/eix/${axis.slug}#etapes`} method="get" className="mb-4 flex flex-wrap items-end gap-3">
+            <label className="text-[14px] text-[var(--ink-2)]">
+              <span className="mb-1 block">{t('El temps de', 'El tiempo de')}</span>
+              <select name="dia" defaultValue={day} className="rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-[15px] text-[var(--ink)]">
+                {days.map((d) => <option key={d} value={d}>{capFirst(relativeDay(d, today, lang))}</option>)}
+              </select>
+            </label>
+            <button type="submit" className="rounded-xl bg-[var(--accent)] px-4 py-2 text-[15px] font-semibold text-[#0b1220]">{t('Mostra', 'Mostrar')}</button>
+          </form>
           {/*
             En dues columnes que es llegeixen de dalt a baix, i no fila a fila:
             l'ordre és el de caminar-les. Per això són columnes de CSS i no la
@@ -241,6 +272,7 @@ export default async function EixPage({ params }: { params: Promise<{ ref: strin
                 següent no és una cosa que es pugui caminar. Posant-les seguides
                 sense dir res, la llista prometria una continuïtat que no hi és.
               */
+              const wx = weather.get(r.slug);
               const breaks = i < axis.legs.length - 1 && !r.linked;
               return (
                 <li key={r.slug} className={breaks ? 'flex-wrap' : undefined}>
@@ -264,6 +296,19 @@ export default async function EixPage({ params }: { params: Promise<{ ref: strin
                           : null,
                       ].filter(Boolean).join(' · ')}
                     </span>
+                    {wx && (
+                      <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[var(--ink-2)]">
+                        <WeatherIcon code={wx.code} lang={lang} size={26} />
+                        <span className="whitespace-nowrap">{pill(wx.min)} {pill(wx.max)}</span>
+                        <span className="tnum">
+                          {[
+                            wx.mm > 0 ? `${num(wx.mm, 1)} mm` : wx.prob >= 20 ? t(`${int(wx.prob)} % de pluja`, `${int(wx.prob)} % de lluvia`) : t('sense pluja', 'sin lluvia'),
+                            wx.snowFrom != null && t(`neu des de ${int(wx.snowFrom)} m`, `nieve desde ${int(wx.snowFrom)} m`),
+                            wx.gust != null && `${int(msToKmh(wx.gust))} km/h`,
+                          ].filter(Boolean).join(' · ')}
+                        </span>
+                      </span>
+                    )}
                   </Link>
                   <span className="row-value">{num(r.km, 1)} km</span>
                   {breaks && (
@@ -286,6 +331,10 @@ export default async function EixPage({ params }: { params: Promise<{ ref: strin
             })}
           </ol>
           <p className="source measure">
+            {t(
+              'La temperatura és la més baixa i la més alta entre les 8 i les 20 h, comptant el punt més alt i el més baix de cada etapa. La ratxa és la de la zona: a les carenes pot ser molt més forta. ',
+              'La temperatura es la más baja y la más alta entre las 8 y las 20 h, contando el punto más alto y el más bajo de cada etapa. La racha es la de la zona: en las crestas puede ser mucho más fuerte. ',
+            )}
             {lang === 'es' ? (
               <>
                 En OpenStreetMap una ruta larga es una relación por etapa, todas con el

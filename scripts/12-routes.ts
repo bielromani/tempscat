@@ -123,6 +123,12 @@ export interface Route {
   maxM: number | null;
   /** Desnivell acumulat, **només si OSM el porta**. Mai calculat. */
   ascentM: number | null;
+  /**
+   * La pujada que surt de sumar el perfil. **No es publica com a desnivell**
+   * —ve d'un model de 57 m—: només serveix per al temps a peu quan OSM no en
+   * porta. Contra els 168 itineraris que sí que en porten, la mediana és 0,98.
+   */
+  upM: number | null;
   /** Circular segons OSM. Null quan no ho diu. */
   roundtrip: boolean | null;
   from: string | null;
@@ -609,6 +615,41 @@ out tags;`;
     return { id: best.l.id, nom: best.l.nom, path: best.l.path, distKm: Math.round(best.d * 10) / 10 };
   };
 
+  /*
+   * El lloc que dona la predicció d'un punt de l'itinerari: el més proper, amb
+   * cent metres de desnivell comptats com un quilòmetre de distància. Només els
+   * que tenen el punt de predicció a la seva cota; un barri fa servir el de la
+   * ciutat.
+   */
+  const candidates = (JSON.parse(readFileSync(build('locations.json'), 'utf8')) as Array<BuildLocation & {
+    altitud: number | null; forecastPointId?: string;
+  }>).filter((l) => l.published && l.forecastPointId && l.level !== 'barri'
+    && l.lat != null && l.lon != null && l.altitud != null);
+  const zoneOf = (lat: number, lon: number, alt: number, keep: string | null): string => {
+    const score = (l: (typeof candidates)[number]) => {
+      const dy = ((l.lat as number) - lat) * 111.2;
+      const dx = ((l.lon as number) - lon) * 111.2 * Math.cos((lat * Math.PI) / 180);
+      return Math.hypot(dx, dy) + Math.abs((l.altitud as number) - alt) / 100;
+    };
+    let best = candidates[0];
+    let bestS = Infinity;
+    let keepS = Infinity;
+    for (const l of candidates) {
+      const s = score(l);
+      if (s < bestS) { bestS = s; best = l; }
+      if (l.id === keep) keepS = s;
+    }
+    // Només es canvia de lloc si l'altre és clarament millor: sense això, entre
+    // dos llocs a la mateixa distància la predicció saltaria d'un a l'altre.
+    return keep != null && keepS < bestS + 1.5 ? keep : best.id;
+  };
+  /** Si un topònim és a prop d'un punt: per saber per quin cap comença l'itinerari. */
+  const isNear = (name: string | null | undefined, p: { lat: number; lon: number }): boolean => {
+    const f = foldPlace(name ?? null);
+    return f !== '' && candidates.some((l) => foldPlace(l.nom) === f
+      && distanceM(p.lat, p.lon, l.lat as number, l.lon as number) < 3_000);
+  };
+
   // ── 4. Cada itinerari ───────────────────────────────────────────────────
   const dem = createDem(DEM_ZOOM);
   const routes: Route[] = [];
@@ -632,6 +673,10 @@ out tags;`;
     osmId: number;
     trace: Array<Array<[number, number]>>;
     profile: Array<[number, number]> | null;
+    /** On cau cada punt del perfil, en el mateix ordre: `[lat, lon]`. */
+    points: Array<[number, number]> | null;
+    /** Quin lloc fa la predicció de cada tros: `[primer punt del perfil, id del lloc]`. */
+    zones: Array<[number, string]> | null;
     profileCovered: number;
   }> = [];
   let done = 0;
@@ -689,6 +734,23 @@ out tags;`;
     const { chain, covered } = stitch(lines);
 
     /*
+     * Per quin cap comença. La cadena surt en el sentit que toca a la costura,
+     * i les hores de pas necessiten el de l'itinerari: el que diuen `from` i
+     * `to` quan se'ls troba a prop dels extrems i, si no, l'ordre de les vies
+     * a la relació, que és el de qui la va mapar.
+     */
+    if (chain.length > 1) {
+      const a = chain[0];
+      const b = chain[chain.length - 1];
+      const fwd = Number(isNear(tags.from, a)) + Number(isNear(tags.to, b));
+      const back = Number(isNear(tags.from, b)) + Number(isNear(tags.to, a));
+      const first = lines[0][0];
+      const dA = distanceM(a.lat, a.lon, first.lat, first.lon);
+      const dB = distanceM(b.lat, b.lon, first.lat, first.lon);
+      if (back > fwd || (back === fwd && dB < dA)) chain.reverse();
+    }
+
+    /*
      * La distància s'acumula sobre **tota** la cadena, no d'una mostra a
      * l'altra.
      *
@@ -698,8 +760,11 @@ out tags;`;
      * dos números.
      */
     let profile: Array<[number, number]> | null = null;
+    let points: Array<[number, number]> | null = null;
+    let zones: Array<[number, string]> | null = null;
     if (covered >= PROFILE_MIN_COVERED && chain.length > 1) {
       const walked: Array<[number, number]> = [];
+      const where: Array<[number, number]> = [];
       let run = 0;
       let since = SAMPLE_M;
       for (let i = 0; i < chain.length; i++) {
@@ -711,11 +776,24 @@ out tags;`;
         // L'últim punt hi entra sempre: és on s'acaba l'itinerari.
         if (since >= SAMPLE_M || i === chain.length - 1) {
           const h = await dem.elevationAt(chain[i].lat, chain[i].lon);
-          if (h != null) walked.push([Math.round(run), Math.max(0, Math.round(h))]);
+          if (h != null) {
+            walked.push([Math.round(run), Math.max(0, Math.round(h))]);
+            where.push([Math.round(chain[i].lat * 1e4) / 1e4, Math.round(chain[i].lon * 1e4) / 1e4]);
+          }
           since = 0;
         }
       }
-      if (walked.length > 3) profile = walked;
+      if (walked.length > 3) {
+        profile = walked;
+        points = where;
+        zones = [];
+        let at: string | null = null;
+        // Es mira cada quilòmetre: entre dos punts de 150 m no canvia el temps.
+        for (let i = 0; i < walked.length; i += 7) {
+          const id = zoneOf(where[i][0], where[i][1], walked[i][1], at);
+          if (id !== at) { zones.push([i, id]); at = id; }
+        }
+      }
     }
 
     /*
@@ -735,6 +813,8 @@ out tags;`;
         Math.round(q.lat * 1e5) / 1e5, Math.round(q.lon * 1e5) / 1e5,
       ] as [number, number])),
       profile,
+      points,
+      zones,
       profileCovered: Math.round(covered * 100) / 100,
     });
 
@@ -772,6 +852,7 @@ out tags;`;
       minM: heights.length ? Math.max(0, Math.round(Math.min(...heights))) : null,
       maxM: heights.length ? Math.round(Math.max(...heights)) : null,
       ascentM: tags.ascent && Number.isFinite(Number(tags.ascent)) ? Math.round(Number(tags.ascent)) : null,
+      upM: profile ? profile.reduce((s, q, i, p) => s + Math.max(0, i ? q[1] - p[i - 1][1] : 0), 0) : null,
       roundtrip: tags.roundtrip === 'yes' ? true : tags.roundtrip === 'no' ? false : null,
       from: tags.from ?? null,
       to: tags.to ?? null,
