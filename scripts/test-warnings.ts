@@ -25,6 +25,7 @@ import {
   type Warning, type WarningLevel,
 } from '../src/lib/warning-stack.ts';
 import { thresholdValue } from '../src/lib/warning-labels.ts';
+import { cleanText, phaseOf, plansForPlace, type CivilPlan } from '../src/lib/civil-plans.ts';
 import { ROOT } from './lib/paths.ts';
 
 let bad = 0;
@@ -215,6 +216,26 @@ if (!existsSync(SNAP)) {
   else ok('a totes mana el més greu');
   ok(`avisos descartats per no dir res de nou: ${caiguts}`);
 }
+
+/*
+ * ── Els plans de Protecció Civil ─────────────────────────────────────────────
+ *
+ * La font no diu on: a la fitxa d'un poble només hi va el que val per al temps
+ * de tot arreu. Un incendi concret o una prealerta, no. Vegeu `civil-plans.ts`.
+ */
+console.log('\n── Plans de Protecció Civil ──');
+const plan = (acronym: string, phase: CivilPlan['phase'], text = ''): CivilPlan => ({ acronym, phase, since: null, text, pdf: null });
+const civilCases: Array<[string, boolean]> = [
+  ["la fase s'entén amb accent", phaseOf('EMERGÈNCIA') === 'emergencia'],
+  ["una fase desconeguda no s'endevina", phaseOf('PREEMERGÈNCIA') === null],
+  ['el text perd el guió penjat', cleanText('Incendi vegetació - ') === 'Incendi vegetació'],
+  ['un INUNCAT en alerta va a la fitxa', plansForPlace([plan('INUNCAT', 'alerta')]).length === 1],
+  ["un INFOCAT no, que és un incendi d'un lloc", plansForPlace([plan('INFOCAT', 'emergencia')]).length === 0],
+  ['una prealerta no activa el pla', plansForPlace([plan('VENTCAT', 'prealerta')]).length === 0],
+  ['el PROCICAT, només si parla del temps', plansForPlace([plan('PROCICAT', 'alerta', 'Fuita de gas'), plan('PROCICAT', 'alerta', 'Onada de calor')]).length === 1],
+  ["l'emergència va davant de l'alerta", plansForPlace([plan('NEUCAT', 'alerta'), plan('INUNCAT', 'emergencia')])[0].acronym === 'INUNCAT'],
+];
+for (const [msg, pass] of civilCases) (pass ? ok : fail)(msg);
 
 if (bad) {
   console.error(`\n${bad} ${bad === 1 ? 'comprovació ha fallat' : 'comprovacions han fallat'}.`);

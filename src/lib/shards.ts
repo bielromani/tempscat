@@ -224,6 +224,7 @@ export const FRESHNESS_SOURCES = [
   'radar',
   'radar-nowcast',
   'aemet-warnings',
+  'civil-plans',
   'sea',
   'forecast-refresh',
   'air-quality',

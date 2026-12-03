@@ -1,4 +1,5 @@
 import { NormalCard } from './NormalCard';
+import { CivilPlans } from './CivilPlans';
 import { notableDayOf } from '@/lib/climate-math';
 import Link from '@/components/Link';
 import { Meteogram } from './Meteogram';
@@ -275,6 +276,9 @@ export function LocationView({
       <div className="ficha-grid">
         <div className="ficha-col">
           {narrative && <Headline narrative={narrative} lang={lang} />}
+
+          {/* Només hi és amb un pla del temps en alerta o emergència. */}
+          <CivilPlans variant="fitxa" lang={lang} />
 
           {rainNearby && <RainNearby data={rainNearby} loc={loc} lang={lang} />}
 
