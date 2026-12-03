@@ -4,6 +4,7 @@ import { WarningBanner } from '@/components/WarningBanner';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
+import { CivilPlans } from '@/components/CivilPlans';
 import { capFirst, comarcaName, dateTimeLong, dayTiny } from '@/lib/format';
 import { phenomenonName, thresholdValue, zoneName } from '@/lib/warning-labels';
 import { LEVEL_RANK, type Warning, type WarningLevel } from '@/lib/warning-stack';
@@ -344,6 +345,14 @@ export default async function AvisosPage() {
           </section>
         ) : undefined}
       />
+
+      {/*
+        * Els plans de Protecció Civil, sempre: «no n'hi ha cap activat» també és
+        * el que ve a buscar qui obre aquesta pàgina un dia de pluja.
+        */}
+      <div className="mt-6">
+        <CivilPlans variant="pagina" lang={lang} />
+      </div>
 
       {/* Les seccions, per saltar-hi. Sense avisos només n'hi ha una, i no cal. */}
       {warnings.length > 0 && (

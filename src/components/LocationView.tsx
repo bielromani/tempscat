@@ -1,3 +1,6 @@
+import { NormalCard } from './NormalCard';
+import { CivilPlans } from './CivilPlans';
+import { notableDayOf } from '@/lib/climate-math';
 import Link from '@/components/Link';
 import { Meteogram } from './Meteogram';
 import { WarningBanner } from './WarningBanner';
@@ -224,6 +227,10 @@ export function LocationView({
   const daily = forecast ? withObservedToday(forecast.daily, today, current) : [];
   const todayPoint = daily.find((d) => d.date === today) ?? null;
   const tomorrowPoint = daily[daily.findIndex((d) => d.date === today) + 1] ?? null;
+  // Si una lectura d'avui o d'ahir se surt del que és normal en aquestes dates. Ver `notableDayOf`.
+  const notable = current?.stationExtremes && history?.station === current.station.codi
+    ? notableDayOf(history.spreads, { day: current.aggregatesDay, ...current.stationExtremes })
+    : null;
 
   return (
     /*
@@ -270,6 +277,9 @@ export function LocationView({
         <div className="ficha-col">
           {narrative && <Headline narrative={narrative} lang={lang} />}
 
+          {/* Només hi és amb un pla del temps en alerta o emergència. */}
+          <CivilPlans variant="fitxa" lang={lang} />
+
           {rainNearby && <RainNearby data={rainNearby} loc={loc} lang={lang} />}
 
           {forecast && forecast.hourly.length > 0 && (
@@ -313,6 +323,8 @@ export function LocationView({
         </div>
 
         <div className="ficha-col">
+          {notable && current && <NormalCard n={notable} stationName={current.station.nom} lang={lang} />}
+
           <DetailTiles
             current={current}
             nowHour={nowHour}

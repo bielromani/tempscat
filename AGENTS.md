@@ -105,6 +105,7 @@ quién hiciera la cuenta. Fuera de ese caso, duplica antes que romper uno de los
 | `src/lib/nowcast.ts` | El moviment de la pluja al radar i la previsió de dues hores |
 | `src/lib/radar-grid.ts` | La graella del radar, l'atles i com es codifica cada byte |
 | `src/lib/clutter.ts` | Quins ecos del radar no són pluja: parcs eòlics i altres punts fixos |
+| `src/lib/civil-plans.ts` | Quins plans de Protecció Civil diuen alguna cosa del temps, i quins van a la fitxa |
 | `src/lib/daily-bias.ts` | La màxima i la mínima previstes, corregides amb l'error del model a les estacions |
 
 ## Dónde viven los datos vivos
@@ -208,6 +209,7 @@ npm run worker:verify     # quant encerta cada model, contra la XEMA · un cop a
 npm run worker:compare    # la temperatura d'ara de les fitxes contra la dels models · un cop al dia
 npm run worker:hora       # la temperatura de les fitxes contra la de yr.no, ara i cada hora de demà · cada hora
 npm run worker:push       # avisos taronja i vermells al mòbil · darrere de worker:warnings, cada 15 min
+npm run worker:plans      # plans de Protecció Civil activats · darrere de worker:warnings, cada 15 min
 npm run worker:google     # Google contra la fitxa, en privat · a camp.yml; `-- --check` prova les claus
 npm run worker:meteocat   # el Meteocat contra la fitxa, en privat · a camp.yml; `-- --dry` en local
 npm run google:encert     # els resultats de Google, en local (llegeix el cubell privat)
@@ -1941,3 +1943,35 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   `/nautica`, l'onada dels tres dies (`SeaSpark`) amb la **mateixa escala a tots els trams**. A
   `/aire`, cada valor contra la guia de l'OMS per a 24 hores, que és l'únic llindar comparable amb
   una mitjana diària; l'ozó no en porta. A `/avisos`, un mapa per dia.
+
+- **Comparat amb el normal: només quan és estrany, i sempre des de quan.** (3 de desembre de
+  2026.) La fitxa porta la targeta `NormalCard` quan la màxima o la mínima de l'estació cau per
+  sota del 20 % o per damunt del 80 % dels mateixos dies (±7) de tots els anys de la sèrie
+  (`daySpreadsOf` a `climate-math.ts`, que fa `worker:history` per als dies d'avui −2 a +4 i
+  desa al tros de l'estació, **no** al monòlit). D'avui només es diu el que ja no pot canviar
+  —una màxima alta, una mínima baixa—; d'ahir, tot. Es compara la lectura **de l'estació**
+  (`stationExtremes`), no la corregida a la cota del poble, i la setmana d'aquest any queda fora
+  dels talls. No toca la predicció. `npm run test:climate`.
+  Els embassaments, contra el mateix dia de cada any des del 2000 (`gn9e-3qhr`, la sèrie diària
+  de l'ACA), a `/aigua` i a la fitxa. **El nom de Sant Ponç no és el mateix a les dues sèries**
+  —a la del dia a dia porta davant «Central - CHS2289»—, i sense treure-ho el total no trobava
+  cap any complet i no sortia, sense cap error. El total només compta un any si hi són tots.
+
+- **Els plans de Protecció Civil: tots a `/avisos`, i a la fitxa només els del temps.** (3 de
+  desembre de 2026.) `worker:plans` (`civil-plans.ts`, un pas d'`avisos.yml`) llegeix
+  `wj9c-j6vf`, que té la llicència oberta de la Generalitat, com la XEMA. **Una llista buida
+  és el cas normal** i es publica igual: és la que fa que l'alerta d'ahir deixi de sortir. La
+  font **no diu on**, així que a la fitxa (`CivilPlans variant="fitxa"`) només hi van
+  l'INUNCAT, el VENTCAT, el NEUCAT i l'ALLAUCAT —i el PROCICAT si el text parla del temps—,
+  en alerta o emergència; un INFOCAT és un incendi concret i a l'altra punta del país
+  semblaria a tocar. El dia que es va fer no hi havia cap pla activat: la forma de les files
+  surt de còpies d'Internet Archive (l'INUNCAT del 2 d'octubre de 2026), i està escrita a
+  `src/lib/civil-plans.ts`. `npm run test:warnings`.
+
+- **L'API de dades té límit: 5 peticions cada 10 minuts per IP.** (3 de desembre de 2026.)
+  Regla del Firewall de Vercel sobre `^/api/(lloc|llocs|punt|ranquings)(/|$)`, amb 429. Un sol
+  client d'Oracle Cloud en feia 3.900 al dia. **`/api/cerca` i `/api/aprop` en queden fora**:
+  les fa servir el web mateix, i el cercador en fa una per tecla. Si una ruta nova de l'API
+  l'ha de fer servir el web, no pot casar amb aquella expressió. Vercel no deixa finestres de
+  més de 600 segons. Al mateix temps, `/cameres/i/` denega `OreaStudio|WordPress`, que
+  enllaçaven les imatges des dels seus webs (unes 1.600 peticions al dia).

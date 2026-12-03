@@ -456,3 +456,185 @@ function min(xs: Array<number | null>) {
   const v = xs.filter((x): x is number => x != null);
   return v.length ? Math.min(...v) : null;
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * Un dia, comparat amb els mateixos dies de tots els anys
+ * ──────────────────────────────────────────────────────────────────────── */
+
+/** Dies a cada costat de la data que entren a la comparació. */
+export const DAY_SPREAD_HALF = 7;
+
+/**
+ * Anys que se li demanen a una estació per dir on queda un dia.
+ *
+ * Amb deu anys, «més calor que el 90 %» és el segon de deu, i això no ho
+ * llegeix ningú així. Amb quinze, la finestra de quinze dies ja dona més de
+ * dos-cents valors.
+ */
+export const DAY_SPREAD_MIN_YEARS = 15;
+
+/** Els talls que es desen: mínim, 5, 10, 20, 80, 90, 95 i màxim. */
+export const SPREAD_CUTS = [0, 5, 10, 20, 80, 90, 95, 100] as const;
+
+export interface DaySpread {
+  /** El dia central, `AAAA-MM-DD`. La finestra és d'aquí menys set a més set. */
+  day: string;
+  /** El primer any que hi entra. */
+  since: number;
+  /** Anys amb algun dia dins de la finestra. */
+  years: number;
+  /** Els talls de `SPREAD_CUTS`, en °C, o null si l'estació no en té prou. */
+  tMax: number[] | null;
+  tMin: number[] | null;
+  /** Quantes màximes i mínimes hi ha entrat. */
+  nMax: number;
+  nMin: number;
+}
+
+const DAY_MS = 86_400_000;
+
+/** Distància en dies de calendari entre dues dates de qualsevol any, sense passar de 183. */
+function calendarGap(a: string, b: string): number {
+  const ta = Date.UTC(2001, Number(a.slice(5, 7)) - 1, Math.min(Number(a.slice(8, 10)), a.slice(5, 7) === '02' ? 28 : 31));
+  const tb = Date.UTC(2001, Number(b.slice(5, 7)) - 1, Math.min(Number(b.slice(8, 10)), b.slice(5, 7) === '02' ? 28 : 31));
+  const d = Math.abs(ta - tb) / DAY_MS;
+  return Math.min(d, 365 - d);
+}
+
+/** El percentil `p` d'una llista ordenada, interpolant entre els dos veïns. */
+function quantile(sorted: number[], p: number): number {
+  const i = (p / 100) * (sorted.length - 1);
+  const lo = Math.floor(i);
+  const hi = Math.ceil(i);
+  return round1(sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo));
+}
+
+/**
+ * Com solen ser les màximes i les mínimes d'aquests dies, per a cada data.
+ *
+ * ## Què entra
+ *
+ * Tots els dies de la sèrie a set dies o menys de la mateixa data del
+ * calendari, de **qualsevol any menys els de la mateixa finestra d'aquest**:
+ * un dia no es compara amb ell mateix ni amb els seus veïns d'aquesta setmana,
+ * que són justament els que es volen situar.
+ *
+ * ## Per què quinze dies i no el dia exacte
+ *
+ * Perquè el 3 de desembre de 38 anys són 38 valors i el percentil 95 és el
+ * segon més alt: un sol dia estrany el mou un grau. Amb quinze dies són més de
+ * cinc-cents, i en quinze dies el clima no canvia prou per barrejar coses
+ * diferents (a l'estiu i a l'hivern, la normal es mou unes dècimes per
+ * setmana).
+ *
+ * Es desen només els talls i no la llista: la fitxa d'un poble llegeix aquest
+ * tros, i amb vuit números per data ja pot dir tot el que dirà.
+ */
+export function daySpreadsOf(
+  maxes: Array<{ day: string; value: number }>,
+  mins: Array<{ day: string; value: number }>,
+  days: string[],
+): DaySpread[] {
+  const pick = (rows: Array<{ day: string; value: number }>, day: string) => {
+    const t = Date.parse(`${day}T12:00:00Z`);
+    return rows.filter((r) =>
+      calendarGap(r.day, day) <= DAY_SPREAD_HALF
+      && Math.abs(Date.parse(`${r.day}T12:00:00Z`) - t) > (DAY_SPREAD_HALF + 1) * DAY_MS);
+  };
+  const cuts = (rows: Array<{ day: string; value: number }>) => {
+    const years = new Set(rows.map((r) => r.day.slice(0, 4))).size;
+    if (years < DAY_SPREAD_MIN_YEARS) return null;
+    const sorted = rows.map((r) => r.value).sort((a, b) => a - b);
+    return SPREAD_CUTS.map((p) => quantile(sorted, p));
+  };
+
+  return days.map((day) => {
+    const mx = pick(maxes, day);
+    const mn = pick(mins, day);
+    const all = [...mx, ...mn];
+    return {
+      day,
+      since: all.length ? Math.min(...all.map((r) => Number(r.day.slice(0, 4)))) : 0,
+      years: new Set(all.map((r) => r.day.slice(0, 4))).size,
+      tMax: cuts(mx),
+      tMin: cuts(mn),
+      nMax: mx.length,
+      nMin: mn.length,
+    };
+  });
+}
+
+export interface SpreadPlace {
+  side: 'high' | 'low';
+  /** El percentatge de dies que queden per l'altra banda: 80, 90, 95, o 100 si és el rècord. */
+  pct: 80 | 90 | 95 | 100;
+}
+
+/**
+ * On queda un valor dins dels talls, si és prou estrany per dir-ho.
+ *
+ * Null entre el 20 i el 80 %: dir cada dia que avui és un dia normal no
+ * aporta res, i la frase es guanya el lloc només quan diu una cosa.
+ * «Més calor que el 90 %» vol dir **estrictament per damunt** del tall.
+ */
+export function placeInSpread(value: number, cuts: number[]): SpreadPlace | null {
+  const [lo, p05, p10, p20, p80, p90, p95, hi] = cuts;
+  if (value > hi) return { side: 'high', pct: 100 };
+  if (value > p95) return { side: 'high', pct: 95 };
+  if (value > p90) return { side: 'high', pct: 90 };
+  if (value > p80) return { side: 'high', pct: 80 };
+  if (value < lo) return { side: 'low', pct: 100 };
+  if (value < p05) return { side: 'low', pct: 95 };
+  if (value < p10) return { side: 'low', pct: 90 };
+  if (value < p20) return { side: 'low', pct: 80 };
+  return null;
+}
+
+export interface NotableDay {
+  which: 'max' | 'min';
+  /** El dia de la lectura, `AAAA-MM-DD`. */
+  day: string;
+  isToday: boolean;
+  value: number;
+  place: SpreadPlace;
+  spread: DaySpread;
+  cuts: number[];
+}
+
+/**
+ * La lectura d'avui o d'ahir que més se surt del normal, si n'hi ha cap.
+ *
+ * ## Què es pot dir d'avui
+ *
+ * D'avui només es tenen els extrems **fins ara**, i això només permet dir el
+ * que ja no pot canviar: una màxima que ja és alta seguirà sent-ho —només pot
+ * pujar— i una mínima que ja és baixa, també. «La mínima d'avui és alta» a
+ * les deu del matí, en canvi, pot ser falsa a les deu del vespre. D'ahir, que
+ * ja està tancat, es pot dir tot.
+ *
+ * Els valors són **els de l'estació**, sense corregir per l'altitud del lloc:
+ * es comparen amb la sèrie d'aquella mateixa estació.
+ */
+export function notableDayOf(
+  spreads: DaySpread[] | undefined,
+  obs: { day: string; todayMax: number | null; todayMin: number | null; yesterdayMax: number | null; yesterdayMin: number | null },
+): NotableDay | null {
+  if (!spreads?.length) return null;
+  const yesterday = new Date(Date.parse(`${obs.day}T12:00:00Z`) - DAY_MS).toISOString().slice(0, 10);
+  const candidates: NotableDay[] = [];
+  const add = (which: 'max' | 'min', day: string, value: number | null, only?: 'high' | 'low') => {
+    const spread = spreads.find((s) => s.day === day);
+    const cuts = spread && (which === 'max' ? spread.tMax : spread.tMin);
+    if (value == null || !spread || !cuts) return;
+    const place = placeInSpread(value, cuts);
+    if (!place || (only && place.side !== only)) return;
+    candidates.push({ which, day, isToday: day === obs.day, value, place, spread, cuts });
+  };
+  add('max', obs.day, obs.todayMax, 'high');
+  add('min', obs.day, obs.todayMin, 'low');
+  add('max', yesterday, obs.yesterdayMax);
+  add('min', yesterday, obs.yesterdayMin);
+  // El més estrany; a igualtat, el d'avui, que és el que es ve a mirar.
+  candidates.sort((a, b) => b.place.pct - a.place.pct || Number(b.isToday) - Number(a.isToday));
+  return candidates[0] ?? null;
+}

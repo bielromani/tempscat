@@ -68,6 +68,13 @@ export interface CurrentConditions {
    * 00:10 trae la lluvia de ayer en `todayPrecip`. Ver `recent-rain.ts`.
    */
   aggregatesDay: string;
+  /**
+   * Els mateixos extrems **tal com els dona l'estació**, sense corregir per
+   * l'altitud del lloc. Són els que es comparen amb la sèrie de l'estació: amb
+   * els corregits, una fitxa 300 m per sobre diria que fa més fred del normal
+   * cada dia de l'any.
+   */
+  stationExtremes?: { todayMax: number | null; todayMin: number | null; yesterdayMax: number | null; yesterdayMin: number | null };
   source: string;
 }
 

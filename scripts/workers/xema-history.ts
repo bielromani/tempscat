@@ -33,7 +33,7 @@ import {
 import { CLIMATE_DIR, climateShard, historyShard } from '../../src/lib/shards.ts';
 import { windCardinal } from '../../src/lib/variables.ts';
 import { dryStreakOf } from '../../src/lib/recent-rain.ts';
-import { PROGRESS_MIN_DAYS, monthProgressOf, rainProgressOf } from '../../src/lib/climate-math.ts';
+import { PROGRESS_MIN_DAYS, daySpreadsOf, monthProgressOf, rainProgressOf, type DaySpread } from '../../src/lib/climate-math.ts';
 import type { MonthProgress, RainProgress, StationMonth } from '../../src/lib/climate-math.ts';
 import type { Station } from '../04-fetch-stations.ts';
 
@@ -238,6 +238,16 @@ export interface StationHistory {
    * `rainProgressOf`.
    */
   rainProgress: RainProgress | null;
+  /**
+   * Com solen ser la màxima i la mínima de cada dia, d'abans-d'ahir a d'aquí a
+   * quatre: el que fa falta perquè la fitxa digui «més calor que el 90 % dels
+   * dies d'aquestes dates» de la lectura d'avui o d'ahir. Set dies i no dos
+   * perquè, si aquest worker s'atura un parell de dies, la fitxa segueixi tenint
+   * la data que li toca. Ver `daySpreadsOf`.
+   *
+   * Opcional perquè els trossos d'abans del 3 de desembre de 2026 no en porten.
+   */
+  spreads?: DaySpread[];
   /** Días consecutivos sin precipitación apreciable hasta hoy. */
   dryStreak: number;
   /** De dónde vienen las rachas. Null si la estación no mide viento. */
@@ -960,6 +970,11 @@ async function main() {
         monthAnomaly: monthMean != null && normal != null ? r1(monthMean - normal) : null,
         monthProgress: progress,
         rainProgress: rain,
+        spreads: daySpreadsOf(
+          series.filter((r) => r.variable === V.tMax),
+          series.filter((r) => r.variable === V.tMin),
+          [-2, -1, 0, 1, 2, 3, 4].map((k) => new Date(Date.parse(`${today}T12:00:00Z`) + k * 86_400_000).toISOString().slice(0, 10)),
+        ),
         dryStreak,
         rose: roseOf(series),
         // El último día **con lectura**, no el último día del calendario: en una
@@ -1085,7 +1100,8 @@ avís: ${failed.length} estacions han fallat i es conserven les anteriors: ${fai
    * para leer diez kilobytes es lo que agoto el almacen el 1 de septiembre de
    * 2026. El porque esta en `src/lib/shards.ts`.
    */
-  writeSnapshot('xema-history', source, valid, dataTs);
+  // Sense els talls de cada dia: les pàgines de país no en diuen res, i són 189 vegades.
+  writeSnapshot('xema-history', source, valid.map((h) => ({ ...h, spreads: undefined })), dataTs);
   for (const h of valid) writeSnapshot(historyShard(h.station), source, h, dataTs);
 
   /*

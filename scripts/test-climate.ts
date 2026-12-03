@@ -2,6 +2,7 @@ import {
   MONTH_MIN_DAYS, PROGRESS_MIN_DAYS, PROGRESS_MIN_YEARS, TREND_MIN_YEARS,
   monthProgressOf, rainProgressOf, rainYearsOf, rankOf, sameMonthAcrossYears, trendOf, yearsOf,
   RAIN_YTD_MIN_DAYS, RAIN_YTD_MIN_YEARS,
+  DAY_SPREAD_MIN_YEARS, daySpreadsOf, notableDayOf, placeInSpread,
 } from '../src/lib/climate-math.ts';
 import type { StationMonth } from '../src/lib/climate-math.ts';
 
@@ -301,6 +302,69 @@ check("si el forat és d'aquest any, no hi ha comparació",
 const tinyHole = ytd(wetYears, '09-05',
   (day, year) => year === 2026 && (day === '2026-05-04' || day === '2026-05-05'));
 check("dos dies perduts no invaliden l'any", rainProgressOf(tinyHole, '2026-09-07')?.precip, 246);
+
+/*
+ * ── Un dia contra els mateixos dies de tots els anys ─────────────────────────
+ *
+ * Una sèrie sintètica: cada dia de cada any, una màxima entre 10 i 19 que
+ * depèn de l'any i del dia, i la mínima, deu graus menys. Així els talls se
+ * saben.
+ */
+console.log('\n── daySpreadsOf ──');
+const synth = (years: number[], extra?: (day: string) => number | null) => {
+  const mx: Array<{ day: string; value: number }> = [];
+  const mn: Array<{ day: string; value: number }> = [];
+  for (const y of years) {
+    for (let t = Date.UTC(y, 0, 1); t < Date.UTC(y + 1, 0, 1); t += 86_400_000) {
+      const day = new Date(t).toISOString().slice(0, 10);
+      const v = extra?.(day) ?? 10 + ((y * 7 + Number(day.slice(8, 10))) % 10);
+      mx.push({ day, value: v });
+      mn.push({ day, value: v - 10 });
+    }
+  }
+  return { mx, mn };
+};
+const years30 = Array.from({ length: 30 }, (_, i) => 1996 + i);
+const s30 = synth(years30);
+const [sp] = daySpreadsOf(s30.mx, s30.mn, ['2026-12-03']);
+check('la finestra comença el primer any de la sèrie', sp.since, 1996);
+check('i compta trenta anys', sp.years, 30);
+check('el tall de dalt és el màxim de la sèrie', sp.tMax?.[7], 19);
+check('i la mínima va deu graus per sota', sp.tMin?.[0], 0);
+
+const few = synth(years30.slice(0, DAY_SPREAD_MIN_YEARS - 1));
+check(`amb menys de ${DAY_SPREAD_MIN_YEARS} anys no es diu res`,
+  daySpreadsOf(few.mx, few.mn, ['2026-12-03'])[0].tMax, null);
+
+// Un dia no es compara amb ell mateix: un 40 de fa tres dies no entra als talls d'avui.
+const withNow = synth([...years30, 2026], (day) => (day === '2026-11-30' ? 40 : null));
+check("la setmana d'aquest any no entra a la seva pròpia comparació",
+  daySpreadsOf(withNow.mx, withNow.mn, ['2026-12-03'])[0].tMax?.[7], 19);
+// I la finestra travessa el canvi d'any.
+check('el 2 de gener té veïns del desembre',
+  daySpreadsOf(s30.mx, s30.mn, ['2027-01-02'])[0].nMax > 14 * 30, true);
+
+console.log('\n── placeInSpread ──');
+const cuts = [0, 5, 10, 20, 80, 90, 95, 100];
+check('entre el 20 i el 80 no es diu res', placeInSpread(50, cuts), null);
+check('just al tall del 90 encara no', placeInSpread(90, cuts), { side: 'high', pct: 80 });
+check('per damunt del màxim és el rècord', placeInSpread(101, cuts), { side: 'high', pct: 100 });
+check('per sota del 5 %', placeInSpread(4, cuts), { side: 'low', pct: 95 });
+
+/*
+ * D'avui només es diu el que ja no pot canviar: una màxima alta i una mínima
+ * baixa. Una mínima d'avui alta a les deu del matí pot ser falsa a la nit.
+ */
+console.log('\n── notableDayOf ──');
+const spreads = daySpreadsOf(s30.mx, s30.mn, ['2026-12-02', '2026-12-03']);
+const obs = (o: Partial<{ todayMax: number; todayMin: number; yesterdayMax: number; yesterdayMin: number }>) =>
+  ({ day: '2026-12-03', todayMax: null, todayMin: null, yesterdayMax: null, yesterdayMin: null, ...o });
+check("una mínima d'avui alta no es diu", notableDayOf(spreads, obs({ todayMin: 30 })), null);
+check("una màxima d'avui baixa tampoc", notableDayOf(spreads, obs({ todayMax: 0 })), null);
+check("una màxima d'avui alta sí", notableDayOf(spreads, obs({ todayMax: 25 }))?.place, { side: 'high', pct: 100 });
+check("d'ahir es diu tot, també una mínima alta",
+  notableDayOf(spreads, obs({ yesterdayMin: 30 }))?.day, '2026-12-02');
+check('sense talls no hi ha frase', notableDayOf(undefined, obs({ todayMax: 25 })), null);
 
 console.log(fails ? `\n${fails} comprovacions han fallat` : '\nTot correcte');
 process.exit(fails ? 1 : 0);

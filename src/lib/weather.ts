@@ -7,7 +7,7 @@ import {
 import { moonPhase, nextMoonEvents, sunTimes } from './astronomy';
 import { airCellKey } from './air-grid';
 import { aqiWithNo2, correctNo2, no2Correction, no2SubIndex, type No2Correction, type No2Donor } from './air-correction';
-import type { MonthProgress, RainProgress } from './climate-math';
+import type { DaySpread, MonthProgress, RainProgress } from './climate-math';
 import { windShard, type WindIndex } from './wind';
 import {
   aggregateDaily, mergeHourly, type PointForecast, type StoredDaily,
@@ -211,6 +211,12 @@ export async function currentFor(loc: Location): Promise<CurrentConditions | nul
     yesterdayMax: adjust(obs.yesterday?.tMax ?? null, dAlt),
     yesterdayMin: adjust(obs.yesterday?.tMin ?? null, dAlt),
     yesterdayPrecip: obs.yesterday?.precip ?? null,
+    stationExtremes: {
+      todayMax: obs.today?.tMax ?? null,
+      todayMin: obs.today?.tMin ?? null,
+      yesterdayMax: obs.yesterday?.tMax ?? null,
+      yesterdayMin: obs.yesterday?.tMin ?? null,
+    },
     // El worker calcula la mitjanit en començar i escriu la instantània uns
     // segons després: la data d'escriptura és la del dia que ha agregat.
     aggregatesDay: madridDay(snap.fetchedAt),
@@ -625,6 +631,8 @@ export interface StationHistory {
    * publicat abans que el camp existís.
    */
   rainProgress?: RainProgress | null;
+  /** Com solen ser la màxima i la mínima d'aquests dies. Ver `daySpreadsOf`. */
+  spreads?: DaySpread[];
   dryStreak: number;
   /** De dónde vienen las rachas. Null si la estación no mide viento. */
   rose: WindRose | null;

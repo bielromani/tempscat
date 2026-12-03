@@ -49,6 +49,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - run: npm run worker:warnings
+      # Els plans de Protecció Civil (INUNCAT, VENTCAT…), en un pas a part: no
+      # porten clau, i si fallen els avisos de l'AEMET ja s'han publicat igual.
+      # Quins surten on, a `src/lib/civil-plans.ts`.
+      - run: npm run worker:plans
+        if: always()
       # Els avisos al mòbil, en un pas a part i després: si fallen, la franja
       # d'avisos de les fitxes ja s'ha publicat igual. Sense les claus no fan res
       # i surten bé. Les regles de què s'envia són a `src/lib/push-alerts.ts`.

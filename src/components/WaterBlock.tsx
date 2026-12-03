@@ -1,6 +1,6 @@
 import Link from '@/components/Link';
 import { dateFull, deName, num, signed } from '@/lib/format';
-import { droughtLevel, gaugeName, reservoirColor, reservoirTitle, type WaterNearby } from '@/lib/water';
+import { droughtLevel, gaugeName, reservoirColor, reservoirTitle, sameDayText, type WaterNearby } from '@/lib/water';
 import { sourceText } from '@/lib/sea';
 import { getLang } from '@/lib/i18n';
 import { tr, type Lang } from '@/lib/lang';
@@ -88,6 +88,10 @@ export async function WaterBlock({ water, nom, lang: given }: { water: WaterNear
               a <span className="tnum">{num(reservoir.distKm, 0)} km</span>{' '}
               {deName(nom, lang)}
             </p>
+            {reservoir.sameDay && (() => {
+              const { rank, extreme } = sameDayText(reservoir.sameDay, lang);
+              return <p className="mt-1.5 text-xs leading-snug text-[var(--muted)]">{rank}. {extreme}</p>;
+            })()}
           </div>
         )}
 
