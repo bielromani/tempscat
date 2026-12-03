@@ -1941,3 +1941,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   `/nautica`, l'onada dels tres dies (`SeaSpark`) amb la **mateixa escala a tots els trams**. A
   `/aire`, cada valor contra la guia de l'OMS per a 24 hores, que és l'únic llindar comparable amb
   una mitjana diària; l'ozó no en porta. A `/avisos`, un mapa per dia.
+
+- **Comparat amb el normal: només quan és estrany, i sempre des de quan.** (3 de desembre de
+  2026.) La fitxa porta la targeta `NormalCard` quan la màxima o la mínima de l'estació cau per
+  sota del 20 % o per damunt del 80 % dels mateixos dies (±7) de tots els anys de la sèrie
+  (`daySpreadsOf` a `climate-math.ts`, que fa `worker:history` per als dies d'avui −2 a +4 i
+  desa al tros de l'estació, **no** al monòlit). D'avui només es diu el que ja no pot canviar
+  —una màxima alta, una mínima baixa—; d'ahir, tot. Es compara la lectura **de l'estació**
+  (`stationExtremes`), no la corregida a la cota del poble, i la setmana d'aquest any queda fora
+  dels talls. No toca la predicció. `npm run test:climate`.
+  Els embassaments, contra el mateix dia de cada any des del 2000 (`gn9e-3qhr`, la sèrie diària
+  de l'ACA), a `/aigua` i a la fitxa. **El nom de Sant Ponç no és el mateix a les dues sèries**
+  —a la del dia a dia porta davant «Central - CHS2289»—, i sense treure-ho el total no trobava
+  cap any complet i no sortia, sense cap error. El total només compta un any si hi són tots.

@@ -41,6 +41,21 @@ import {
 const RESERVOIRS = 'vjx7-6kcp';
 const RIVERS = '3yr3-vq6y';
 const DROUGHT = 'i5n8-43cw';
+/** La sèrie diària dels embassaments, des del 2000: un valor per dia i embassament. */
+const RESERVOIR_DAILY = 'gn9e-3qhr';
+
+/** Com està un embassament comparat amb el mateix dia de tots els anys. */
+export interface SameDay {
+  /** El dia del calendari que es compara, `MM-DD`. */
+  md: string;
+  since: number;
+  /** Anys passats amb dada aquell dia. */
+  years: number;
+  /** En quants d'aquests anys n'hi havia menys que ara. */
+  lower: number;
+  driest: { year: number; pct: number };
+  fullest: { year: number; pct: number };
+}
 
 interface Row { [k: string]: string }
 
@@ -56,6 +71,8 @@ export interface Reservoir {
   levelM: number | null;
   /** El mismo porcentaje hace 30 días, para poder decir si sube o baja. */
   pct30d: number | null;
+  /** El mateix dia dels anys passats. Opcional: els fitxers d'abans del 3 de desembre de 2026 no en porten. */
+  sameDay?: SameDay | null;
   at: string;
 }
 
@@ -94,6 +111,11 @@ export interface WaterData {
     /** Cuántos municipios hay en cada estado, para el resumen. */
     counts: Record<string, number>;
   };
+  /**
+   * Tots els embassaments junts —les conques internes que gestiona l'ACA—, en
+   * volum i no en mitjana de percentatges: Susqueda pesa cent vegades Foix.
+   */
+  total?: { pct: number; volumeHm3: number; capacityHm3: number; sameDay: SameDay | null } | null;
 }
 
 const num = (v: string | undefined) => (v == null || v === '' ? null : Number(v));
@@ -164,6 +186,7 @@ async function main() {
     }
   }
 
+  let total: WaterData['total'] = null;
   const reservoirs: Reservoir[] = [...pct.keys()].map((code) => {
     const p = pct.get(code)!;
     const { lat, lon } = utm31ToLatLon(Number(p.utm_x), Number(p.utm_y));
@@ -180,6 +203,82 @@ async function main() {
       at: stamp(p),
     };
   }).sort((a, b) => (b.volumeHm3 ?? 0) - (a.volumeHm3 ?? 0));
+
+  /*
+   * ── El mateix dia, els altres anys ───────────────────────────────────────
+   *
+   * Un 63 % no diu si és molt o poc: a Darnius, un desembre normal és un 70 i
+   * el del 2023 va ser un 20. Es demana la sèrie diària del mateix dia del
+   * calendari de cada any des del 2000 —una fila per embassament i any, unes
+   * dues-centes— i es compta en quants n'hi havia menys.
+   *
+   * El dia exacte i no una finestra: un embassament no canvia de nivell d'un
+   * dia per l'altre com una temperatura, i amb un valor per any la frase és
+   * «més ple que en 20 dels 26 anys», que s'entén sense percentils.
+   */
+  const refDay = reservoirs.map((r) => r.at.slice(0, 10)).sort().at(-1);
+  if (refDay) {
+    const md = refDay.slice(5, 10) === '02-29' ? '02-28' : refDay.slice(5, 10);
+    const thisYear = Number(refDay.slice(0, 4));
+    const dates = Array.from({ length: thisYear - 2000 }, (_, i) => `'${2000 + i}-${md}T00:00:00.000'`);
+    const past = await soql<Row>(RESERVOIR_DAILY, {
+      select: 'dia,estaci,percentatge_volum_embassat,volum_embassat',
+      where: `dia in(${dates.join(',')})`,
+      limit: 5_000,
+    });
+    calls++;
+    const sameDayOf = (now: number, rows: Array<{ year: number; pct: number }>): SameDay | null => {
+      if (rows.length < 10) return null;
+      const sorted = [...rows].sort((a, b) => a.pct - b.pct);
+      return {
+        md,
+        since: Math.min(...rows.map((r) => r.year)),
+        years: rows.length,
+        lower: rows.filter((r) => r.pct < now).length,
+        driest: sorted[0],
+        fullest: sorted[sorted.length - 1],
+      };
+    };
+    /*
+     * Els noms de les dues sèries són els mateixos, menys el de Sant Ponç, que
+     * a la del dia a dia de vegades porta davant el codi de la central
+     * («Central - CHS2289 Embassament de Sant Ponç…»). Sense treure'l, Sant Ponç
+     * no trobaria cap any, i el total cap any complet.
+     */
+    const bare = (n: string) => n.replace(/^Central - \S+ /, '');
+    for (const x of past) x.estaci = bare(x.estaci);
+    for (const r of reservoirs) {
+      if (r.pct == null) continue;
+      const rows = past
+        .filter((x) => x.estaci === bare(r.name) && num(x.percentatge_volum_embassat) != null)
+        .map((x) => ({ year: Number(x.dia.slice(0, 4)), pct: num(x.percentatge_volum_embassat)! }));
+      r.sameDay = sameDayOf(r.pct, rows);
+    }
+
+    /*
+     * I el total, en volum. Un any entra només si porta **tots** els
+     * embassaments d'ara: sense Susqueda, qualsevol any semblaria sec.
+     */
+    const counted = reservoirs.filter((r) => r.pct != null && r.pct > 0 && r.volumeHm3 != null);
+    const capacity = (vol: number, pct: number) => (vol * 100) / pct;
+    if (counted.length) {
+      const capNow = counted.reduce((a, r) => a + capacity(r.volumeHm3!, r.pct!), 0);
+      const volNow = counted.reduce((a, r) => a + r.volumeHm3!, 0);
+      const caps = new Map(counted.map((r) => [bare(r.name), capacity(r.volumeHm3!, r.pct!)]));
+      const byYear = new Map<number, Map<string, number>>();
+      for (const x of past) {
+        const v = num(x.volum_embassat);
+        if (v == null || !caps.has(x.estaci)) continue;
+        const y = Number(x.dia.slice(0, 4));
+        byYear.set(y, (byYear.get(y) ?? new Map()).set(x.estaci, v));
+      }
+      const years = [...byYear]
+        .filter(([, m]) => m.size === caps.size)
+        .map(([year, m]) => ({ year, pct: r1(([...m.values()].reduce((a, v) => a + v, 0) / capNow) * 100)! }));
+      const pctNow = r1((volNow / capNow) * 100)!;
+      total = { pct: pctNow, volumeHm3: r1(volNow)!, capacityHm3: r1(capNow)!, sameDay: sameDayOf(pctNow, years) };
+    }
+  }
 
   // ── Aforos de río ─────────────────────────────────────────────────────────
   const riverRows = await soql<Row>(RIVERS, {
@@ -290,6 +389,7 @@ async function main() {
     reservoirs,
     rivers,
     drought: { byMunicipality, lastChange, counts },
+    total,
   };
 
   const newest = reservoirs[0]?.at ?? null;

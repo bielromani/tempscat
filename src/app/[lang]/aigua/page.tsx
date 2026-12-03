@@ -5,7 +5,7 @@ import { PointsMap } from '@/components/PointsMap';
 import { mapOutline } from '@/lib/map';
 import { capFirst, dateFull, dateLong, deName, hourSpoken, int, num, placeName, signed } from '@/lib/format';
 import {
-  basinName, deBasin, droughtLevel, droughtSummary, gaugeName, reservoirColor, reservoirName, reservoirs, riverGauges,
+  basinName, deBasin, droughtLevel, droughtSummary, gaugeName, reservoirColor, reservoirName, reservoirs, riverGauges, sameDayText,
   type Reservoir, type RiverGauge,
 } from '@/lib/water';
 import { sourceText } from '@/lib/sea';
@@ -102,6 +102,14 @@ function ReservoirCard({ r, lang }: { r: Reservoir; lang: Lang }) {
           </span>
         )}
       </p>
+      {r.sameDay && (() => {
+        const { rank, extreme } = sameDayText(r.sameDay, lang);
+        return (
+          <p className="mt-1.5 text-[12.5px] leading-snug text-[var(--muted)]">
+            {rank}. {extreme}
+          </p>
+        );
+      })()}
     </li>
   );
 }
@@ -187,6 +195,7 @@ export default async function AiguaPage({ searchParams }: { searchParams: Params
   const capOf = (r: Reservoir) => (r.volumeHm3 ?? 0) / Math.max(0.01, (r.pct ?? 100) / 100);
   const bySize = [...res.list].sort((a, b) => capOf(b) - capOf(a));
 
+  const totalText = res.total ? sameDayText(res.total, lang) : null;
   const fullest = [...withPct].sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0))[0];
   const emptiest = [...withPct].sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0))[0];
 
@@ -240,12 +249,14 @@ export default async function AiguaPage({ searchParams }: { searchParams: Params
               Las cuencas internas están al{' '}
               <strong className="tnum">{num(overall, 1)} %</strong>, con{' '}
               <span className="tnum">{num(total, 1)} hm³</span> embalsados.
+              {totalText && <> {totalText.rank}. {totalText.extreme}</>}
             </>
           ) : (
             <>
               Les conques internes estan al{' '}
               <strong className="tnum">{num(overall, 1)} %</strong>, amb{' '}
               <span className="tnum">{num(total, 1)} hm³</span> embassats.
+              {totalText && <> {totalText.rank}. {totalText.extreme}</>}
             </>
           )
         )}

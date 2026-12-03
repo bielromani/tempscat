@@ -2,7 +2,7 @@ import 'server-only';
 import { snapshot } from './cache-store';
 import type { Location } from './territory';
 import type { Lang } from './lang';
-import { deName, placeName } from './format';
+import { deName, num, placeName } from './format';
 
 /**
  * Embalses, aforos de río y estado de sequía.
@@ -24,6 +24,50 @@ export interface Reservoir {
   levelM: number | null;
   pct30d: number | null;
   at: string;
+  /** El mateix dia de l'any, des del 2000. Sense deu anys de sèrie, null. */
+  sameDay?: SameDay | null;
+}
+
+/**
+ * El percentatge d'avui contra el del mateix dia de cada any des del 2000, de la
+ * sèrie diària de l'ACA. `lower` és quants d'aquells anys n'hi havia menys.
+ */
+export interface SameDay {
+  md: string;
+  since: number;
+  years: number;
+  lower: number;
+  driest: { year: number; pct: number };
+  fullest: { year: number; pct: number };
+}
+
+/**
+ * La frase: «més aigua que en 19 dels 26 anys des de 2000 per aquestes dates»,
+ * i l'any que fa de contrapès —el més sec si n'hi ha més, el més ple si n'hi ha
+ * menys—, perquè «19 de 26» sol no diu si la diferència és d'un punt o de setanta.
+ */
+export function sameDayText(s: SameDay, lang: Lang): { rank: string; extreme: string } {
+  const t = (ca: string, es: string) => (lang === 'es' ? es : ca);
+  const more = s.lower >= s.years / 2;
+  const rank = s.lower === s.years
+    ? t(`És el nivell més alt d'aquestes dates des de ${s.since}`,
+      `Es el nivel más alto de estas fechas desde ${s.since}`)
+    : s.lower === 0
+      ? t(`És el nivell més baix d'aquestes dates des de ${s.since}`,
+        `Es el nivel más bajo de estas fechas desde ${s.since}`)
+      : more
+        ? t(`Hi ha més aigua que en ${s.lower} dels ${s.years} anys des de ${s.since} per aquestes dates`,
+          `Hay más agua que en ${s.lower} de los ${s.years} años desde ${s.since} por estas fechas`)
+        : t(`Hi ha menys aigua que en ${s.years - s.lower} dels ${s.years} anys des de ${s.since} per aquestes dates`,
+          `Hay menos agua que en ${s.years - s.lower} de los ${s.years} años desde ${s.since} por estas fechas`);
+  // Amb un rècord, el que diu alguna cosa és el rècord d'abans, no l'altre extrem.
+  const record = s.lower === 0 || s.lower === s.years;
+  const e = record ? (s.lower === 0 ? s.driest : s.fullest) : more ? s.driest : s.fullest;
+  const pct = num(e.pct, 1);
+  const extreme = record
+    ? t(`Fins ara ho era el del ${e.year}, amb un ${pct} %.`, `Hasta ahora lo era el de ${e.year}, con un ${pct} %.`)
+    : t(`El ${e.year}, el mateix dia, era al ${pct} %.`, `En ${e.year}, el mismo día, estaba al ${pct} %.`);
+  return { rank, extreme };
 }
 
 export interface RiverGauge {
@@ -47,6 +91,7 @@ export interface DroughtEntry {
 
 interface WaterData {
   reservoirs: Reservoir[];
+  total?: { pct: number; volumeHm3: number; capacityHm3: number; sameDay: SameDay | null } | null;
   rivers: RiverGauge[];
   drought: {
     byMunicipality: Record<string, DroughtEntry>;
@@ -55,9 +100,11 @@ interface WaterData {
   };
 }
 
-export async function reservoirs(): Promise<{ list: Reservoir[]; source: string; at: string | null } | null> {
+export async function reservoirs(): Promise<{ list: Reservoir[]; total: SameDay | null; source: string; at: string | null } | null> {
   const snap = await snapshot<WaterData>('water');
-  return snap ? { list: snap.data.reservoirs, source: snap.source, at: snap.dataTs } : null;
+  return snap
+    ? { list: snap.data.reservoirs, total: snap.data.total?.sameDay ?? null, source: snap.source, at: snap.dataTs }
+    : null;
 }
 
 export async function riverGauges(): Promise<RiverGauge[]> {

@@ -1644,6 +1644,16 @@ a.peak-card { padding: 0; overflow: hidden; display: flex; flex-direction: colum
 .avis-maps p > span { display: flex; align-items: center; gap: 6px; }
 .avis-maps i { width: 9px; height: 9px; border-radius: 50%; }
 
+/* Una lectura comparada amb els mateixos dies de tots els anys. */
+.normal-card .normal-lead { margin: 6px 0 10px; font-size: 16px; line-height: 1.45; }
+.normal-card svg { display: block; width: 100%; height: auto; overflow: visible; }
+.normal-card .all { fill: oklch(100% 0 0 / 0.08); }
+.normal-card .mid { fill: oklch(100% 0 0 / 0.16); }
+.normal-card .core { fill: oklch(100% 0 0 / 0.34); }
+.normal-card circle { stroke: var(--paper); stroke-width: 3; }
+.normal-card text { font-size: 11px; fill: var(--muted); }
+.normal-card text.tag { fill: var(--ink-2); font-size: 11.5px; }
+
 /* Files dins d'una targeta: el nom a l'esquerra, la xifra a la dreta. */
 .rows { padding: 0; list-style: none; }
 .rows > li {
