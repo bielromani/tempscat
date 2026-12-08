@@ -1,6 +1,6 @@
 import type { NotableDay } from '@/lib/climate-math';
 import { DAY_SPREAD_HALF } from '@/lib/climate-math';
-import { dateShort, int, num } from '@/lib/format';
+import { dateShort, deName, int, num } from '@/lib/format';
 import { tr, type Lang } from '@/lib/lang';
 import { temperatureColor } from '@/lib/scales';
 
@@ -74,8 +74,8 @@ export function NormalCard({ n, stationName, lang }: { n: NotableDay; stationNam
       </svg>
       <p className="source">
         {t(
-          `${isMax ? 'Màxima' : 'Mínima'} mesurada a l'estació de ${stationName}, comparada amb les ${int(count)} ${what} ${fromTo(n.day, lang)} de ${spread.years} anys. La franja clara és on cauen sis de cada deu.`,
-          `${isMax ? 'Máxima' : 'Mínima'} medida en la estación de ${stationName}, comparada con las ${int(count)} ${what} ${fromTo(n.day, lang)} de ${spread.years} años. La franja clara es donde caen seis de cada diez.`,
+          `${isMax ? 'Màxima' : 'Mínima'} mesurada a l'estació ${deName(stationName)}, comparada amb les ${int(count)} ${what} ${fromTo(n.day, lang)} de ${spread.years} anys. La franja clara és on cauen sis de cada deu.`,
+          `${isMax ? 'Máxima' : 'Mínima'} medida en la estación ${deName(stationName, 'es')}, comparada con las ${int(count)} ${what} ${fromTo(n.day, lang)} de ${spread.years} años. La franja clara es donde caen seis de cada diez.`,
         )}
       </p>
     </section>
