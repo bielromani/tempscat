@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { build } from './paths.ts';
 import { fetchJson, fetchWithRetry, sleep } from './http.ts';
 import type { QuotaGuard } from './store.ts';
-import { aggregateDaily, mergeHourly, type PointForecast } from '../../src/lib/forecast-merge.ts';
+import { aggregateDaily, mergeHourly, type PointForecast, type StoredDaily } from '../../src/lib/forecast-merge.ts';
 import { LAPSE_RATE } from '../../src/lib/variables.ts';
 import { biasCorrectionAt, correctSeries, type DailyBias } from '../../src/lib/daily-bias.ts';
 
@@ -193,14 +193,24 @@ export function yrnoAt(series: YrStep[], ms: number): number | null {
  * magatzem amb `server-only`; les funcions que fan la feina són les mateixes.
  * El fan servir la comparació diària i la de Google: amb dues còpies, un dia
  * cadascuna mesuraria una fitxa diferent.
+ *
+ * Els dies que no caben a les 120 hores surten del resum diari que desa el
+ * worker de predicció (`stored`), amb la mateixa correcció de cota, com fa
+ * `fromStored()` a la pàgina. Sense, la sèrie s'acaba on s'acaben les hores.
+ * `today` diu a quina antelació és cada dia, per a la correcció de les
+ * estacions.
  */
+/** Un dia de la fitxa: el de les hores porta més camps, el del resum només aquests. */
+export interface FitxaDay { date: string; tMax: number | null; tMin: number | null }
+
 export function fitxaSeries(
   town: Town,
   stationCodi: string,
   byModel: Record<string, PointForecast>,
   times: string[],
   bias: DailyBias | null,
-): { hourly: ReturnType<typeof mergeHourly>; daily: ReturnType<typeof aggregateDaily> } | null {
+  opts: { stored?: StoredDaily; today?: string } = {},
+): { hourly: ReturnType<typeof mergeHourly>; daily: FitxaDay[] } | null {
   const models = Object.keys(byModel);
   if (!models.length) return null;
   const modelElev = byModel[models[0]].modelElevation;
@@ -208,10 +218,22 @@ export function fitxaSeries(
   let hourly = mergeHourly(byModel, times, {
     tempCorrection: -dAlt * LAPSE_RATE, lat: town.lat, lon: town.lon,
   });
-  let daily = aggregateDaily(hourly, { lat: town.lat, lon: town.lon });
+  let daily: FitxaDay[] = aggregateDaily(hourly, { lat: town.lat, lon: town.lon });
+  if (opts.stored) {
+    // L'últim dia de les hores està tallat: el seu, del resum, com la pàgina.
+    const lastLoaded = daily.at(-1)?.date;
+    daily = daily.filter((d) => d.date !== lastLoaded);
+    const have = new Set(daily.map((d) => d.date));
+    const cota = (v: number | null) => (v == null ? null : Math.round((v - dAlt * LAPSE_RATE) * 10) / 10);
+    opts.stored.date.forEach((date, i) => {
+      if (have.has(date)) return;
+      daily.push({ date, tMax: cota(opts.stored!.tMax[i]), tMin: cota(opts.stored!.tMin[i]) });
+    });
+    daily.sort((a, b) => a.date.localeCompare(b.date));
+  }
   const others = bias ? { ...bias, stations: bias.stations.filter((b) => b.codi !== stationCodi) } : null;
   const corr = others ? biasCorrectionAt(town.lat, town.lon, town.altitud ?? null, others) : null;
-  if (corr) ({ hourly, daily } = correctSeries(hourly, daily, corr));
+  if (corr) ({ hourly, daily } = correctSeries(hourly, daily, corr, opts.today));
   return { hourly, daily };
 }
 

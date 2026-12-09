@@ -6,7 +6,7 @@
 import { fitxaSeries, type HeadToHead } from './head-to-head.ts';
 import { fetchJson } from './http.ts';
 import { pullSnapshot } from './store.ts';
-import type { PointForecast } from '../../src/lib/forecast-merge.ts';
+import type { PointForecast, StoredDaily } from '../../src/lib/forecast-merge.ts';
 import { DAILY_BIAS_SHARD, type DailyBias } from '../../src/lib/daily-bias.ts';
 import { madridToUtc } from '../../src/lib/format.ts';
 import { FORECAST_INDEX, forecastShard, type ForecastIndex } from '../../src/lib/shards.ts';
@@ -14,7 +14,7 @@ import { FORECAST_INDEX, forecastShard, type ForecastIndex } from '../../src/lib
 const XEMA = 'https://analisi.transparenciacatalunya.cat/resource/nzvn-apee.json';
 
 interface ShardPoint { [model: string]: PointForecast }
-interface ForecastShardData { points: Record<string, ShardPoint> }
+interface ForecastShardData { points: Record<string, ShardPoint>; daily?: Record<string, StoredDaily> }
 
 export function plusDays(iso: string, n: number): string {
   return new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -37,18 +37,27 @@ export async function fitxes(pairs: HeadToHead[]): Promise<Map<string, ReturnTyp
   if (!index) throw new Error('no hi ha índex de predicció');
   const wanted = new Set(pairs.map((p) => p.town.forecastPointId!));
   const found = new Map<string, ShardPoint>();
+  const stored = new Map<string, StoredDaily>();
   for (const c of index.data.comarques) {
     const shard = await pullSnapshot<ForecastShardData>(forecastShard(c.codi));
     for (const [id, models] of Object.entries(shard?.data.points ?? {})) {
-      if (wanted.has(id) && !found.has(id)) found.set(id, models);
+      if (!wanted.has(id) || found.has(id)) continue;
+      found.set(id, models);
+      const d = shard?.data.daily?.[id];
+      if (d) stored.set(id, d);
     }
   }
+  const today = localNow().date;
   let bias: DailyBias | null = null;
   try { bias = (await pullSnapshot<DailyBias>(DAILY_BIAS_SHARD))?.data ?? null; } catch { bias = null; }
   const out = new Map<string, ReturnType<typeof fitxaSeries>>();
   for (const p of pairs) {
     const byModel = found.get(p.town.forecastPointId!);
-    if (byModel) out.set(p.station.codi, fitxaSeries(p.town, p.station.codi, byModel, index.data.times, bias));
+    if (byModel) {
+      out.set(p.station.codi, fitxaSeries(p.town, p.station.codi, byModel, index.data.times, bias, {
+        stored: stored.get(p.town.forecastPointId!), today,
+      }));
+    }
   }
   return out;
 }

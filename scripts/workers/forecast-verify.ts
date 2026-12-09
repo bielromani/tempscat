@@ -82,7 +82,7 @@ import {
 import {
   DAILY_LIMITS, QuotaGuard, publish, pullSnapshot, recordFreshness, reportFailure, syncState, writeSnapshot,
 } from '../lib/store.ts';
-import { aggregateDaily, mergeHourly, type PointForecast } from '../../src/lib/forecast-merge.ts';
+import { aggregateDaily, mergeHourly, type PointForecast, type StoredDaily } from '../../src/lib/forecast-merge.ts';
 import { LAPSE_RATE } from '../../src/lib/variables.ts';
 import {
   BIAS_MIN_DAYS, BIAS_WINDOW_DAYS, DAILY_BIAS_SHARD,
@@ -133,7 +133,7 @@ const AEMET_BUDGET_MS = 30 * 60_000;
 
 interface Point { id: string; lat: number; lon: number; altitud: number; tier: string }
 interface ShardPoint { [model: string]: PointForecast }
-interface ForecastShardData { times?: string[]; points: Record<string, ShardPoint> }
+interface ForecastShardData { times?: string[]; points: Record<string, ShardPoint>; daily?: Record<string, StoredDaily> }
 interface Observation {
   station: string;
   yesterday?: { tMax: number | null; tMin: number | null; precip: number | null };
@@ -326,6 +326,10 @@ async function main() {
       `Error del model a les estacions, del ${bias.from} al ${bias.to}: ${used.length} estacions`
       + ` · màxima ${mean('tMax').toFixed(2)} °C · mínima ${mean('tMin').toFixed(2)} °C`,
     );
+    for (const lead of LEADS.slice(1)) {
+      const ls = bias.stations.map((b) => b.leads?.[String(lead)]?.tMax).filter((v): v is number => v != null);
+      if (ls.length) console.log(`  a ${lead} dies, màxima ${(ls.reduce((a, b) => a + b, 0) / ls.length).toFixed(2)} °C · ${ls.length} estacions`);
+    }
   } catch (err) {
     console.warn(`No s'ha pogut calcular l'error de les estacions: ${(err as Error).message}`);
   }
@@ -347,12 +351,17 @@ async function main() {
   const townPoints = new Set(headToHead.map((h) => h.town.forecastPointId!));
   const found = new Map<string, ShardPoint>();
   const foundTown = new Map<string, ShardPoint>();
+  const townDaily = new Map<string, StoredDaily>();
   for (const c of index.data.comarques) {
     const shard = await pullSnapshot<ForecastShardData>(forecastShard(c.codi));
     if (!shard) continue;
     for (const [id, models] of Object.entries(shard.data.points)) {
       if (byId.has(id) && !found.has(id)) found.set(id, models);
-      if (townPoints.has(id) && !foundTown.has(id)) foundTown.set(id, models);
+      if (townPoints.has(id) && !foundTown.has(id)) {
+        foundTown.set(id, models);
+        const d = shard.data.daily?.[id];
+        if (d) townDaily.set(id, d);
+      }
     }
   }
   console.log(`Punts amb predicció: ${found.size} de ${byId.size}`);
@@ -415,7 +424,7 @@ async function main() {
   }
 
   // ── 2b. El que diu aquest web i el que diuen els altres, del mateix poble ──
-  const h2h = await captureHeadToHead(headToHead, foundTown, times, today, quota, bias);
+  const h2h = await captureHeadToHead(headToHead, foundTown, townDaily, times, today, quota, bias);
   for (const lead of LEADS) {
     for (const [codi, bySource] of Object.entries(h2h.daily[String(lead)] ?? {})) {
       Object.assign((captured[String(lead)][codi] ??= {}), bySource);
@@ -468,10 +477,11 @@ async function main() {
 
   const lines: string[] = [];
   for (const [rival, vars] of Object.entries(scores.duels ?? {})) {
-    const t = vars.tMax?.['1'];
-    if (t && t.ours.n) {
+    for (const lead of LEADS) {
+      const t = vars.tMax?.[String(lead)];
+      if (!t || !t.ours.n) continue;
       lines.push(
-        `  fitxa contra ${rival.padEnd(15)} tMax a 1 dia: ${(t.ours.sumAbs / t.ours.n).toFixed(2)}`
+        `  fitxa contra ${rival.padEnd(15)} tMax a ${lead === 1 ? '1 dia' : `${lead} dies`}: ${(t.ours.sumAbs / t.ours.n).toFixed(2)}`
         + ` contra ${(t.theirs.sumAbs / t.theirs.n).toFixed(2)} °C · ${t.ours.n} comparacions`,
       );
     }
@@ -557,33 +567,52 @@ async function dailyBias(stations: Station[], today: string, quota: QuotaGuard):
   }
   if (!truth.size) throw new Error(`la sèrie diària de la XEMA no té res del ${from} al ${to}`);
 
-  const sums = new Map<string, { sx: number; nx: number; sn: number; nn: number; days: number }>();
+  /*
+   * Per estació i per antelació: el model no s'equivoca igual a un dia que a
+   * tres (vegeu «Cada antelació, el seu error» a `daily-bias.ts`). Només les
+   * antelacions on hi ha `best_match`, que són les que caben a les 120 hores;
+   * més enllà, la pàgina fa servir l'última.
+   */
+  type Acc = { sx: number; nx: number; sn: number; nn: number; days: number };
+  const sums = new Map<string, Map<string, Acc>>();
   for (let day = from; day <= to; day = plusDays(day, 1)) {
     const pending = (await pullSnapshot<Pending>(pendingShard(day)))?.data;
-    const lead1 = pending?.byLead['1']?.stations;
-    if (!lead1) continue;
-    for (const [codi, byModel] of Object.entries(lead1)) {
-      const said = byModel.best_match;
-      const got = truth.get(`${codi}|${day}`);
-      if (!said || !got) continue;
-      const acc = sums.get(codi) ?? { sx: 0, nx: 0, sn: 0, nn: 0, days: 0 };
-      let any = false;
-      if (said.tMax != null && got.tMax != null) { acc.sx += said.tMax - got.tMax; acc.nx++; any = true; }
-      if (said.tMin != null && got.tMin != null) { acc.sn += said.tMin - got.tMin; acc.nn++; any = true; }
-      if (any) acc.days++;
-      sums.set(codi, acc);
+    for (const [lead, entry] of Object.entries(pending?.byLead ?? {})) {
+      for (const [codi, byModel] of Object.entries(entry.stations)) {
+        const said = byModel.best_match;
+        const got = truth.get(`${codi}|${day}`);
+        if (!said || !got) continue;
+        const byLead = sums.get(codi) ?? sums.set(codi, new Map()).get(codi)!;
+        const acc = byLead.get(lead) ?? { sx: 0, nx: 0, sn: 0, nn: 0, days: 0 };
+        let any = false;
+        if (said.tMax != null && got.tMax != null) { acc.sx += said.tMax - got.tMax; acc.nx++; any = true; }
+        if (said.tMin != null && got.tMin != null) { acc.sn += said.tMin - got.tMin; acc.nn++; any = true; }
+        if (any) acc.days++;
+        byLead.set(lead, acc);
+      }
     }
   }
 
+  const mean = (s: number, n: number) => (n >= BIAS_MIN_DAYS ? Math.round((s / n) * 100) / 100 : null);
   const byCodi = new Map(stations.map((s) => [s.codi, s]));
   const out: BiasStation[] = [];
-  for (const [codi, a] of sums) {
+  for (const [codi, byLead] of sums) {
     const s = byCodi.get(codi);
-    if (!s || s.altitud == null) continue;
-    const tMax = a.nx >= BIAS_MIN_DAYS ? Math.round((a.sx / a.nx) * 100) / 100 : null;
-    const tMin = a.nn >= BIAS_MIN_DAYS ? Math.round((a.sn / a.nn) * 100) / 100 : null;
+    const a = byLead.get('1');
+    if (!s || s.altitud == null || !a) continue;
+    const tMax = mean(a.sx, a.nx);
+    const tMin = mean(a.sn, a.nn);
     if (tMax == null && tMin == null) continue;
-    out.push({ codi, nom: s.nom, lat: s.lat, lon: s.lon, alt: s.altitud, tMax, tMin, n: a.days });
+    const leads: NonNullable<BiasStation['leads']> = {};
+    for (const [lead, l] of byLead) {
+      if (lead === '1') continue;
+      const v = { tMax: mean(l.sx, l.nx), tMin: mean(l.sn, l.nn) };
+      if (v.tMax != null || v.tMin != null) leads[lead] = v;
+    }
+    out.push({
+      codi, nom: s.nom, lat: s.lat, lon: s.lon, alt: s.altitud, tMax, tMin, n: a.days,
+      ...(Object.keys(leads).length ? { leads } : {}),
+    });
   }
   if (!out.length) throw new Error("cap estació amb prou dies per calcular-ne l'error");
   out.sort((a, b) => a.codi.localeCompare(b.codi));
@@ -608,6 +637,7 @@ async function dailyBias(stations: Station[], today: string, quota: QuotaGuard):
 async function captureHeadToHead(
   pairs: HeadToHead[],
   points: Map<string, ShardPoint>,
+  storedDaily: Map<string, StoredDaily>,
   times: string[],
   today: string,
   quota: QuotaGuard,
@@ -656,7 +686,9 @@ async function captureHeadToHead(
   for (const { station, town, ine } of pairs) {
     const byModel = points.get(town.forecastPointId!);
     if (!byModel) continue;
-    const fitxa = fitxaSeries(town, station.codi, byModel, times, bias);
+    const fitxa = fitxaSeries(town, station.codi, byModel, times, bias, {
+      stored: storedDaily.get(town.forecastPointId!), today,
+    });
     if (!fitxa) continue;
     const { hourly, daily } = fitxa;
 

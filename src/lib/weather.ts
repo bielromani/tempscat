@@ -421,7 +421,7 @@ export async function forecastFor(loc: Location, hours = 336, preview = false): 
     : null;
   const rawTemps = hourly.map((h) => h.temperature);
   if (biasCorrection) {
-    ({ hourly, daily } = correctSeries(hourly, daily, biasCorrection));
+    ({ hourly, daily } = correctSeries(hourly, daily, biasCorrection, today));
   }
 
   return {
