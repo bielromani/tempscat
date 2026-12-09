@@ -48,11 +48,16 @@ export function scoresShard(): string {
 /**
  * Dies d'antelació que es guarden.
  *
- * Tres, i no set: l'objectiu és ponderar el consens de les properes hores, i
- * el pes d'un model a set dies vista no el decidirà cap número que puguem
- * acumular en dos mesos. Cada dia de més multiplica el que s'escriu.
+ * Eren tres fins al 9 de desembre de 2026, i n'eren tres perquè l'objectiu era
+ * ponderar els models. Ara són set perquè la fitxa ensenya catorze dies i es
+ * compara amb l'AEMET, yr.no i OpenWeather: sense desar el que deia a quatre,
+ * cinc o set dies vista, no hi ha manera de saber si hi guanya o hi perd.
+ *
+ * Els models per separat només arriben fins on arriben les 120 hores de la
+ * sèrie horària (un dia sencer ha de tenir 20 hores), així que de quatre dies
+ * enllà només hi ha la fitxa —que surt del resum diari— i els rivals.
  */
-export const LEADS = [1, 2, 3] as const;
+export const LEADS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 /** Les tres coses que es comproven. Mesurables totes tres a la XEMA. */
 export const VERIFY_VARS = ['tMax', 'tMin', 'precip'] as const;

@@ -5,7 +5,7 @@
  *
  * El càlcul és a `src/lib/daily-bias.ts`.
  */
-import { biasCorrectionAt, correctSeries, type DailyBias } from '../src/lib/daily-bias.ts';
+import { biasCorrectionAt, correctSeries, correctionForLead, type DailyBias } from '../src/lib/daily-bias.ts';
 
 let bad = 0;
 const check = (cond: boolean, msg: string) => {
@@ -44,6 +44,29 @@ check(Math.max(...temps) === 16 && Math.min(...temps) === 3.5, 'l\'hora més cal
 check(out.hourly[2].temperature! > 8 - 1.5 && out.hourly[2].temperature! < 8 + 1, 'les del mig, entremig');
 check(out.hourly[4].apparent === out.hourly[4].temperature! - 1, 'la sensació es mou amb la temperatura');
 check(correctSeries([{ time: '2026-11-24T00:00', temperature: null }], daily, corr).hourly[0].temperature === null, 'una hora sense dada es queda sense dada');
+
+console.log('\nCada antelació, el seu error');
+const leadBias: DailyBias = {
+  from: '2026-10-25', to: '2026-11-23',
+  stations: [
+    { codi: 'A', nom: 'Prop', lat: 41.40, lon: 2.15, alt: 50, tMax: -1, tMin: 1, n: 30,
+      leads: { '2': { tMax: -1.5, tMin: 1 }, '3': { tMax: -2, tMin: null } } },
+    { codi: 'E', nom: 'Sense antelacions', lat: 41.40, lon: 2.16, alt: 50, tMax: -1, tMin: 1, n: 30 },
+  ],
+};
+const lc = biasCorrectionAt(41.40, 2.155, 50, leadBias)!;
+check(lc.leads?.['2'] != null && lc.leads['3'] != null, 'la correcció porta les antelacions que hi ha');
+check(lc.leads!['3'].tMax > lc.leads!['2'].tMax && lc.leads!['2'].tMax > lc.tMax, 'com més error a més dies, més correcció');
+check(lc.leads!['3'].tMax < 2, "l'estació sense antelacions hi entra amb el seu error d'un dia");
+check(lc.leads!['3'].tMin === lc.tMin, "una antelació sense mínima fa servir la mínima d'un dia");
+check(correctionForLead(lc, 0) === lc && correctionForLead(lc, 1) === lc, "avui i demà, la d'un dia");
+check(correctionForLead(lc, 6) === lc.leads!['3'], "més enllà de l'última antelació, la de l'última");
+const days = ['2026-11-24', '2026-11-25', '2026-11-27', '2026-11-30'].map((date) => ({ date, tMax: 10, tMin: 5 }));
+const ld = correctSeries([], days, lc, '2026-11-24').daily;
+check(ld[0].tMax === 10 + lc.tMax && ld[1].tMax === 10 + lc.tMax, "avui i demà es corregeixen amb l'error d'un dia");
+check(ld[2].tMax === Math.round((10 + lc.leads!['3'].tMax) * 10) / 10 && ld[3].tMax === ld[2].tMax, 'a tres dies i més, amb el de tres');
+check(correctSeries([], days, lc).daily.every((d) => d.tMax === 10 + lc.tMax), "sense avui, tots amb el d'un dia");
+check(biasCorrectionAt(41.39, 2.17, 30, bias)!.leads === undefined, 'un fitxer sense antelacions dona la correcció de sempre');
 
 if (bad) {
   console.error(`\n${bad} errors`);

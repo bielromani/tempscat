@@ -22,6 +22,33 @@
  * **tots** els dies de la predicció, i les hores es mouen d'acord perquè la
  * taula horària no contradigui la llista de dies.
  *
+ * ## Cada antelació, el seu error
+ *
+ * (9 de desembre de 2026.) Al principi l'error era només el de la predicció
+ * d'un dia abans, i es restava igual a tots els dies. Però el model no
+ * s'equivoca igual a tres dies vista: del 26 de novembre al 6 de desembre, la
+ * màxima de `best_match` sortia −0,72 °C baixa a un dia i −0,91 a tres, i la
+ * fitxa corregida es quedava −0,31 baixa a tres dies, perdent amb l'AEMET
+ * (1,42 contra 1,34) quan a un dia li guanyava (0,99 contra 1,20). Ara cada
+ * estació porta també l'error a 2, 3… dies (`leads`), i cada dia de la
+ * predicció es corregeix amb el de la seva antelació (`correctionForLead`).
+ * Avui i demà fan servir el d'un dia; més enllà de l'última antelació mesurada,
+ * el de l'última. Una estació sense prou dies a una antelació hi entra amb el
+ * seu error d'un dia, que és millor que no entrar-hi.
+ *
+ * Rejugat del 26 de novembre al 6 de desembre deixant cada estació fora, contra
+ * les 1.471 comparacions amb l'AEMET de cada casella:
+ *
+ *                       abans   ara    AEMET
+ *     màxima a 2 dies   1,20    1,19   1,26
+ *     màxima a 3 dies   1,42    1,38   1,33
+ *     mínima a 2 dies   1,75    1,74   1,78
+ *     mínima a 3 dies   1,93    1,91   1,85
+ *
+ * El que això **no** arregla: a tres dies el model de partida perd els models
+ * d'alta resolució i empitjora més que el de l'AEMET (1,20 → 1,56 contra
+ * 1,20 → 1,34). Una correcció del biaix no hi afegeix detall.
+ *
  * L'error és el de `best_match` a l'estació, i no el de la fitxa: el de
  * `best_match` es desa des del setembre a 166 estacions, i té el mateix biaix
  * que la fitxa (−1,08 i +1,30 °C contra −1,18 i +1,38).
@@ -77,6 +104,11 @@ export interface BiasStation {
   tMin: number | null;
   /** Dies amb dada. */
   n: number;
+  /**
+   * El mateix error a més dies vista, per antelació (`'2'`, `'3'`…). `tMax` i
+   * `tMin` de l'arrel són els d'un dia. Absent en fitxers d'abans.
+   */
+  leads?: Record<string, { tMax: number | null; tMin: number | null }>;
 }
 
 export interface DailyBias {
@@ -93,6 +125,22 @@ export interface BiasCorrection {
   /** L'estació que més hi pesa, per dir-ho a la pàgina. */
   nearest: { nom: string; km: number };
   stations: number;
+  /** La correcció a 2, 3… dies vista. `tMax` i `tMin` són la d'un dia. */
+  leads?: Record<string, { tMax: number; tMin: number }>;
+}
+
+/**
+ * La correcció d'un dia que és a `lead` dies d'avui: avui i demà, la d'un dia;
+ * més enllà de l'última antelació mesurada, la de l'última.
+ */
+export function correctionForLead(c: BiasCorrection, lead: number): { tMax: number; tMin: number } {
+  let best: { tMax: number; tMin: number } = c;
+  let bestLead = 1;
+  for (const [k, v] of Object.entries(c.leads ?? {})) {
+    const l = Number(k);
+    if (l <= lead && l > bestLead) { best = v; bestLead = l; }
+  }
+  return best;
 }
 
 function km(aLat: number, aLon: number, bLat: number, bLon: number): number {
@@ -110,6 +158,8 @@ export function biasCorrectionAt(
 ): BiasCorrection | null {
   let wMax = 0, sMax = 0, wMin = 0, sMin = 0, n = 0;
   let best: { nom: string; km: number; w: number } | null = null;
+  const leadKeys = [...new Set(bias.stations.flatMap((s) => Object.keys(s.leads ?? {})))];
+  const byLead = new Map(leadKeys.map((k) => [k, { wMax: 0, sMax: 0, wMin: 0, sMin: 0 }]));
   for (const s of bias.stations) {
     const d = km(lat, lon, s.lat, s.lon);
     if (d > BIAS_RANGE_KM) continue;
@@ -118,6 +168,13 @@ export function biasCorrectionAt(
     let used = false;
     if (s.tMax != null) { wMax += w; sMax += w * s.tMax; used = true; }
     if (s.tMin != null) { wMin += w; sMin += w * s.tMin; used = true; }
+    // A més dies vista, el de la seva antelació; si no en té prou, el d'un dia.
+    for (const [k, a] of byLead) {
+      const vx = s.leads?.[k]?.tMax ?? s.tMax;
+      const vn = s.leads?.[k]?.tMin ?? s.tMin;
+      if (vx != null) { a.wMax += w; a.sMax += w * vx; }
+      if (vn != null) { a.wMin += w; a.sMin += w * vn; }
+    }
     if (!used) continue;
     n++;
     if (!best || w > best.w) best = { nom: s.nom, km: d, w };
@@ -125,11 +182,16 @@ export function biasCorrectionAt(
   if (!best) return null;
   // L'error és previst − mesurat: la correcció és el contrari.
   const round = (v: number) => Math.round(v * 10) / 10;
+  const leads: Record<string, { tMax: number; tMin: number }> = {};
+  for (const [k, a] of byLead) {
+    leads[k] = { tMax: round(-(a.sMax / (a.wMax + BIAS_EPS))), tMin: round(-(a.sMin / (a.wMin + BIAS_EPS))) };
+  }
   return {
     tMax: round(-(sMax / (wMax + BIAS_EPS))),
     tMin: round(-(sMin / (wMin + BIAS_EPS))),
     nearest: { nom: best.nom, km: Math.round(best.km * 10) / 10 },
     stations: n,
+    ...(leadKeys.length ? { leads } : {}),
   };
 }
 
@@ -142,7 +204,7 @@ export function biasCorrectionAt(
  * màxima; les del mig, la proporció. Movent-les totes igual, la taula horària
  * diria una màxima i la llista de dies una altra.
  */
-export function hourShift(t: number, dayMin: number, dayMax: number, c: BiasCorrection): number {
+export function hourShift(t: number, dayMin: number, dayMax: number, c: { tMax: number; tMin: number }): number {
   if (!(dayMax > dayMin)) return (c.tMax + c.tMin) / 2;
   const f = Math.min(1, Math.max(0, (t - dayMin) / (dayMax - dayMin)));
   return c.tMin + (c.tMax - c.tMin) * f;
@@ -152,11 +214,24 @@ export function hourShift(t: number, dayMin: number, dayMax: number, c: BiasCorr
  * La sèrie horària i la diària d'un lloc, corregides. Les hores i els dies van
  * pel dia local que porta la clau (`AAAA-MM-DD…`), que és com els agrupa
  * `aggregateDaily`.
+ *
+ * `today` és el dia local d'avui, i és el que diu a quina antelació és cada
+ * dia. Sense, tots es corregeixen amb l'error d'un dia.
  */
 export function correctSeries<
   H extends { time: string; temperature: number | null; apparent?: number | null },
   D extends { date: string; tMax: number | null; tMin: number | null },
->(hourly: H[], daily: D[], c: BiasCorrection): { hourly: H[]; daily: D[] } {
+>(hourly: H[], daily: D[], c: BiasCorrection, today?: string): { hourly: H[]; daily: D[] } {
+  const memo = new Map<string, { tMax: number; tMin: number }>();
+  const forDay = (day: string) => {
+    let v = memo.get(day);
+    if (!v) {
+      const lead = today ? Math.round((Date.parse(`${day}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86_400_000) : 1;
+      v = correctionForLead(c, lead);
+      memo.set(day, v);
+    }
+    return v;
+  };
   const span = new Map<string, { lo: number; hi: number }>();
   for (const h of hourly) {
     if (h.temperature == null) continue;
@@ -170,17 +245,20 @@ export function correctSeries<
     hourly: hourly.map((h) => {
       const s = span.get(h.time.slice(0, 10));
       if (h.temperature == null || !s) return h;
-      const d = hourShift(h.temperature, s.lo, s.hi, c);
+      const d = hourShift(h.temperature, s.lo, s.hi, forDay(h.time.slice(0, 10)));
       return {
         ...h,
         temperature: round(h.temperature + d),
         ...(h.apparent != null ? { apparent: round(h.apparent + d) } : {}),
       };
     }),
-    daily: daily.map((d) => ({
-      ...d,
-      tMax: d.tMax != null ? round(d.tMax + c.tMax) : null,
-      tMin: d.tMin != null ? round(d.tMin + c.tMin) : null,
-    })),
+    daily: daily.map((d) => {
+      const k = forDay(d.date);
+      return {
+        ...d,
+        tMax: d.tMax != null ? round(d.tMax + k.tMax) : null,
+        tMin: d.tMin != null ? round(d.tMin + k.tMin) : null,
+      };
+    }),
   };
 }
