@@ -36,7 +36,7 @@ import { OPERA_POINTS, verdictOf, type OperaPoints, type SoonVerdict } from './r
 import { RADAR_NOW_MAX_AGE_MIN, RADAR_NOW_SHARD, operaVerdict, radarVerdict, type RadarNow } from './radar-now';
 import { isWet } from './weather-codes';
 import {
-  MODEL_ONLY_WEIGHT, NOW_MAX_AGE_MIN, NOW_SHARD, type NowTemperature,
+  MODEL_ONLY_WEIGHT, NOW_MAX_AGE_MIN, NOW_SHARD, fadeNow, type NowTemperature,
 } from './now-temperature';
 import { COMPARE_SHARD, type CompareScores } from './temperature-compare';
 
@@ -333,11 +333,13 @@ export async function forecastFor(loc: Location, hours = 336, preview = false): 
   if (!loc.forecastPointId || !loc.comarcaCodi) return null;
   // Solo el trozo de su comarca. El punto de un municipio de frontera está
   // duplicado en los dos trozos justamente para que aquí no haya que buscarlo.
-  const [snap, radarNow, bias, opera] = await Promise.all([
+  const [snap, radarNow, bias, opera, now] = await Promise.all([
     snapshot<ForecastData>(forecastShard(loc.comarcaCodi)),
     snapshot<RadarNow>(RADAR_NOW_SHARD),
     snapshot<DailyBias>(DAILY_BIAS_SHARD),
     NOWCAST_PUBLIC || preview ? snapshot<OperaPoints>(OPERA_POINTS).catch(() => null) : null,
+    // Sense la temperatura d'ara, les hores es queden com les dona la predicció.
+    estimateFor(loc).catch(() => null),
   ]);
   if (!snap) return null;
   const byModel = snap.data.points[loc.forecastPointId];
@@ -422,6 +424,15 @@ export async function forecastFor(loc: Location, hours = 336, preview = false): 
   const rawTemps = hourly.map((h) => h.temperature);
   if (biasCorrection) {
     ({ hourly, daily } = correctSeries(hourly, daily, biasCorrection, today));
+  }
+  /*
+   * I les hores que vénen, enganxades a la temperatura d'ara: la correcció de
+   * les estacions s'hi va esvaint. Les xifres són a `fadeNow()`. Si no hi ha
+   * cap estació a prop, «ara» és el model sol i no corregeix res.
+   */
+  if (now && !now.modelOnly) {
+    const at = new Date(now.at).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T').slice(0, 16);
+    ({ hourly, daily } = fadeNow(hourly, daily, { t: now.t, at }));
   }
 
   return {

@@ -1984,6 +1984,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   diuen el mateix** (`weather-codes.ts`). **El final d'un avís és el de l'últim fitxer de
   l'AEMET**, que n'emet un per dia (`endLabel`). Davant d'un número, `deNumber()`: «d'1,2 m».
   I `/sitemap.xml` no pot ser una ruta: xoca amb `sitemap.ts` i el web sencer dona 500; l'índex
-  viu a `/sitemap-index.xml` i s'hi arriba amb una reescriptura. Queda pendent el salt entre la
-  temperatura d'ara, corregida amb les estacions, i la primera hora de la predicció, que no ho
-  és: Esterri deia 8,4° ara i 5° al cap de mitja hora.
+  viu a `/sitemap-index.xml` i s'hi arriba amb una reescriptura.
+
+- **Les hores que vénen parteixen de la temperatura d'ara.** (11 de desembre de 2026.) «Ara» va
+  corregida amb les lectures d'ara i les hores següents, només amb l'error mitjà de trenta dies:
+  Esterri deia 8,4° i, al cap de mitja hora, 5. `fadeNow()` (`now-temperature.ts`) hi suma la
+  diferència i l'esvaeix en vuit hores, o en cinc si se surt entre les 8 i les 14 h, perquè la
+  inversió del matí es trenca: amb vuit a tot arreu, la màxima d'avui empitjorava. Mesurat amb
+  185 estacions, deixant cada una fora, tardor i estiu: l'error a una hora, 1,31 → 1,14 i 1,30 →
+  1,19 °C; a partir de sis, igual. La màxima i la mínima dels dies es mouen amb les seves hores.
+  Sense cap estació a prop no es toca res. `npm run test:bias`.
