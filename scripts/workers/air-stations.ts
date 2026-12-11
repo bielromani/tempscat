@@ -236,7 +236,8 @@ async function main() {
 
     stations.push({
       code,
-      name: r.nom_estacio ?? code,
+      // La font escriu «Amposta(Cementiri)», sense espai abans del parèntesi.
+      name: (r.nom_estacio ?? code).replace(/(\S)\(/g, '$1 (').trim(),
       municipality: r.municipi ?? '',
       comarca: r.nom_comarca ?? '',
       lat: Number(r.latitud),

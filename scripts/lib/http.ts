@@ -87,7 +87,9 @@ export async function fetchWithRetry(url: string, opts: FetchOptions = {}): Prom
       lastError = err;
     }
   }
-  throw new Error(`Fallo tras ${retries + 1} intentos: ${safeUrl(url).slice(0, 150)}…\n  ${String(lastError)}`);
+  // Sense la consulta: el missatge acaba a `/estat`, que és públic, i el camí
+  // ja diu quina font era.
+  throw new Error(`Ha fallat després de ${retries + 1} intents: ${safeUrl(url).split('?')[0]}\n  ${String(lastError)}`);
 }
 
 export async function fetchJson<T>(url: string, opts?: FetchOptions): Promise<T> {

@@ -78,6 +78,37 @@ export function planWhat(acronym: string, lang: 'ca' | 'es'): string | null {
   return WHAT[acronym.toUpperCase()]?.[lang] ?? null;
 }
 
+const SMP_WHAT: Record<string, { ca: string; es: string }> = {
+  vent: { ca: 'vent', es: 'viento' },
+  pluja: { ca: 'pluja', es: 'lluvia' },
+  neu: { ca: 'neu', es: 'nieve' },
+  calor: { ca: 'calor', es: 'calor' },
+  fred: { ca: 'fred', es: 'frío' },
+  mar: { ca: 'estat de la mar', es: 'estado del mar' },
+};
+const MONTHS_CA = ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de juny', 'de juliol', "d'agost", 'de setembre', "d'octubre", 'de novembre', 'de desembre'];
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/**
+ * El text del CECAT en paraules, quan és el codi d'un avís del Meteocat.
+ *
+ * La font sovint porta només «SMP Vent 2/6 dia 11/12»: la situació
+ * meteorològica de perill (SMP) del Meteocat, el fenomen, el grau sobre sis i
+ * el dia. Escrit tal qual, a la fitxa d'un poble es llegia com a jerga. Si el
+ * text no té aquesta forma, es torna tal com ve: no s'endevina res.
+ */
+export function planTextHuman(text: string, lang: 'ca' | 'es'): string {
+  const m = /^\s*SMP\s+(\p{L}+)\s+(\d)\s*\/\s*6\s+dia\s+(\d{1,2})\/(\d{1,2})\s*\.?\s*$/iu.exec(text);
+  if (!m) return text;
+  const what = SMP_WHAT[m[1].toLowerCase()];
+  const day = Number(m[3]);
+  const month = Number(m[4]);
+  if (!what || month < 1 || month > 12) return text;
+  return lang === 'es'
+    ? `Por un aviso de situación meteorológica de peligro del Meteocat por ${what.es}, de grado ${m[2]} sobre 6, para el ${day} de ${MONTHS_ES[month - 1]}.`
+    : `Per un avís de situació meteorològica de perill del Meteocat per ${what.ca}, de grau ${m[2]} sobre 6, per al ${day} ${MONTHS_CA[month - 1]}.`;
+}
+
 export function phaseName(p: CivilPhase, lang: 'ca' | 'es'): string {
   if (p !== 'emergencia') return p;
   return lang === 'es' ? 'emergencia' : 'emergència';

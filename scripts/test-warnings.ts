@@ -25,7 +25,7 @@ import {
   type Warning, type WarningLevel,
 } from '../src/lib/warning-stack.ts';
 import { thresholdValue } from '../src/lib/warning-labels.ts';
-import { cleanText, phaseOf, plansForPlace, type CivilPlan } from '../src/lib/civil-plans.ts';
+import { cleanText, phaseOf, planTextHuman, plansForPlace, type CivilPlan } from '../src/lib/civil-plans.ts';
 import { ROOT } from './lib/paths.ts';
 
 let bad = 0;
@@ -234,6 +234,9 @@ const civilCases: Array<[string, boolean]> = [
   ['una prealerta no activa el pla', plansForPlace([plan('VENTCAT', 'prealerta')]).length === 0],
   ['el PROCICAT, només si parla del temps', plansForPlace([plan('PROCICAT', 'alerta', 'Fuita de gas'), plan('PROCICAT', 'alerta', 'Onada de calor')]).length === 1],
   ["l'emergència va davant de l'alerta", plansForPlace([plan('NEUCAT', 'alerta'), plan('INUNCAT', 'emergencia')])[0].acronym === 'INUNCAT'],
+  ['el codi SMP es diu amb paraules', planTextHuman('SMP Vent 2/6 dia 11/12', 'ca') === 'Per un avís de situació meteorològica de perill del Meteocat per vent, de grau 2 sobre 6, per al 11 de desembre.'],
+  ['un text que no és un codi queda igual', planTextHuman('Onada de calor al Pirineu', 'ca') === 'Onada de calor al Pirineu'],
+  ["un fenomen que no coneixem no s'inventa", planTextHuman('SMP Boira 2/6 dia 11/12', 'es') === 'SMP Boira 2/6 dia 11/12'],
 ];
 for (const [msg, pass] of civilCases) (pass ? ok : fail)(msg);
 

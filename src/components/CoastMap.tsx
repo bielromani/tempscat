@@ -1,4 +1,4 @@
-import { int, num } from '@/lib/format';
+import { deNumber, int, num } from '@/lib/format';
 import { gustColor, temperatureColor, waveColor } from '@/lib/scales';
 import { projectToMap, type MapProjection } from '@/lib/mercator';
 import type { MapFeature } from '@/lib/map';
@@ -209,7 +209,7 @@ export function CoastMap({
           const tip = [
             p.near,
             p.sst != null && `${num(p.sst, 1)} °C`,
-            p.wave != null && (lang === 'es' ? `ola de ${num(p.wave, 1)} m` : `onada de ${num(p.wave, 1)} m`),
+            p.wave != null && (lang === 'es' ? `ola de ${num(p.wave, 1)} m` : `onada ${deNumber(num(p.wave, 1))} m`),
             p.wind && `${t('ratxa', 'racha')} ${int(p.wind.gust)} km/h`,
             style && `bandera ${style.label.toLowerCase()}`,
           ].filter(Boolean).join(' · ');

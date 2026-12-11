@@ -151,7 +151,7 @@ export async function ogImage({ kicker, title, subtitle, lang = 'ca' }: OgCard):
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, opacity: 0.92 }}>
-          <span>{tr(lang, 'Hora a hora i a 14 dies, amb l’estació més propera', 'Hora a hora y a 14 días, con la estación más cercana')}</span>
+          <span>{tr(lang, 'Hora a hora i a 14 dies, corregit amb les estacions', 'Hora a hora y a 14 días, corregido con las estaciones')}</span>
           <span style={{ fontWeight: 800 }}>{tr(lang, 'tempscat.cat', 'es.tempscat.cat')}</span>
         </div>
       </div>

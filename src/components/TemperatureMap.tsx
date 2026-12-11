@@ -191,17 +191,19 @@ export function TemperatureMap({
       {!compact && lang === 'es' && (
       <figcaption className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
         Cada comarca lleva la <strong className="font-medium text-[var(--ink-2)]">mediana
-        de sus municipios</strong>, con la observación de cada uno corregida por el
-        desnivel hasta su estación. {data.withData} de {comarques.length} tienen
-        suficiente; las rayadas, no.
+        de sus municipios</strong>, cada uno con el modelo corregido con las
+        estaciones de alrededor.
+        {data.withData < comarques.length && <> {data.withData} de {comarques.length} tienen
+        suficiente; las rayadas, no.</>}
       </figcaption>
       )}
       {!compact && lang !== 'es' && (
       <figcaption className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
         Cada comarca porta la <strong className="font-medium text-[var(--ink-2)]">mediana
-        dels seus municipis</strong>, amb l&apos;observació de cadascun corregida pel
-        desnivell fins a la seva estació. {data.withData} de {comarques.length} en
-        tenen prou; les ratllades, no.
+        dels seus municipis</strong>, cadascun amb el model corregit amb les
+        estacions del voltant.
+        {data.withData < comarques.length && <> {data.withData} de {comarques.length} en
+        tenen prou; les ratllades, no.</>}
       </figcaption>
       )}
     </figure>

@@ -44,10 +44,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr(lang, 'Mapa de temperatures de Catalunya, comarca a comarca', 'Mapa de temperaturas de Cataluña, comarca a comarca'),
     description: tr(lang,
-      'Quina temperatura fa ara a cada comarca de Catalunya, mesurada per les '
-      + 'estacions del Meteocat i corregida per l’altitud de cada municipi.',
-      'Qué temperatura hace ahora en cada comarca de Cataluña, medida por las '
-      + 'estaciones del Meteocat y corregida por la altitud de cada municipio.'),
+      'Quina temperatura fa ara a cada comarca de Catalunya: la de cada municipi, '
+      + 'del model corregit amb les estacions del Meteocat del voltant.',
+      'Qué temperatura hace ahora en cada comarca de Cataluña: la de cada municipio, '
+      + 'del modelo corregido con las estaciones del Meteocat de alrededor.'),
     alternates: alternatesFor('/mapa'),
   };
 }

@@ -29,7 +29,7 @@ import { tr, type Lang } from '@/lib/lang';
 import { pushAlertsAvailable } from '@/lib/push-available';
 import { gaugeName } from '@/lib/water';
 import {
-  aName, comarcaName, deComarca, deName, int, monthName, num, placeName, signed,
+  aName, comarcaName, deComarca, deName, deNumber, int, monthName, num, placeName, signed,
 } from '@/lib/format';
 import { localClockHour, localNowHour, localToday } from '@/lib/weather';
 import type {
@@ -169,14 +169,29 @@ interface Props {
  *
  * Només si l'agregat és d'avui: passada la mitjanit, la instantània pot portar
  * encara els extrems del dia anterior.
+ *
+ * I de la predicció, **només les hores que queden**. Malgrat de Mar deia
+ * «Mín. 5°» al vespre amb «aquesta matinada, la mínima ha estat de 6,2 °C» just
+ * a sota: el 5 era el que el model posava a les set del matí, una hora que ja
+ * havia passat i que l'estació ja havia mesurat. On l'estació mesura, el que ja
+ * ha passat ho diu ella; el model només pot afegir les hores que vénen. Sense
+ * `hourly`, o sense lectura d'una de les dues, el dia del model sencer.
  */
-export function withObservedToday(daily: DailyPoint[], today: string, current: CurrentConditions | null): DailyPoint[] {
+export function withObservedToday(
+  daily: DailyPoint[], today: string, current: CurrentConditions | null,
+  rest?: { hourly: Array<{ time: string; temperature: number | null }>; nowIso: string },
+): DailyPoint[] {
   if (!current || current.aggregatesDay !== today) return daily;
   const t = current.temperatureAdjusted;
+  const left = rest?.hourly
+    .filter((h) => h.time.slice(0, 10) === today && h.time.slice(0, 13) >= rest.nowIso && h.temperature != null)
+    .map((h) => h.temperature as number) ?? [];
   return daily.map((d) => {
     if (d.date !== today) return d;
-    const maxs = [d.tMax, current.todayMax, t].filter((v): v is number => v != null);
-    const mins = [d.tMin, current.todayMin, t].filter((v): v is number => v != null);
+    const fMax = current.todayMax != null && left.length ? Math.max(...left) : d.tMax;
+    const fMin = current.todayMin != null && left.length ? Math.min(...left) : d.tMin;
+    const maxs = [fMax, current.todayMax, t].filter((v): v is number => v != null);
+    const mins = [fMin, current.todayMin, t].filter((v): v is number => v != null);
     return {
       ...d,
       tMax: maxs.length ? Math.max(...maxs) : null,
@@ -224,7 +239,7 @@ export function LocationView({
   // La comarca se nombra con su artículo: és «l'Alt Camp», no «Alt Camp».
   const comarcaLabel = comarcaName(comarca.nom, lang);
   const nowHour = forecast?.hourly.find((h) => h.time.slice(0, 13) === nowIso) ?? forecast?.hourly[0] ?? null;
-  const daily = forecast ? withObservedToday(forecast.daily, today, current) : [];
+  const daily = forecast ? withObservedToday(forecast.daily, today, current, { hourly: forecast.hourly, nowIso }) : [];
   const todayPoint = daily.find((d) => d.date === today) ?? null;
   const tomorrowPoint = daily[daily.findIndex((d) => d.date === today) + 1] ?? null;
   // Si una lectura d'avui o d'ahir se surt del que és normal en aquestes dates. Ver `notableDayOf`.
@@ -480,7 +495,7 @@ export function LocationView({
             title={t('El mar i les platges', 'El mar y las playas')}
             summary={joinBits([
               sea.now?.sst != null && `${t('Aigua a', 'Agua a')} ${num(sea.now.sst, 1)} °C`,
-              sea.now?.waveHeight != null && `${t('onada de', 'olas de')} ${num(sea.now.waveHeight, 1)} m`,
+              sea.now?.waveHeight != null && t(`onada ${deNumber(num(sea.now.waveHeight, 1))} m`, `olas de ${num(sea.now.waveHeight, 1)} m`),
             ]) || undefined}
           >
             <SeaBlock sea={sea} nom={loc.nom} lang={lang} />

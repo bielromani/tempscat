@@ -356,9 +356,9 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
             ) : null}
             {lang === 'es' ? (
             <p className="mt-2">
-              La temperatura de cada municipio, corregida por la altitud desde
-              la estación del Meteocat que le corresponde. Los que no salen pintados no
-              tienen ninguna lo bastante cerca.
+              La temperatura de cada municipio: el modelo corregido con las
+              estaciones del Meteocat de alrededor. Los que no salen pintados no
+              tienen dato.
               {temps.min != null && temps.max != null ? (
                 <>
                   {' '}Ahora hay{' '}
@@ -369,9 +369,9 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
             </p>
             ) : (
             <p className="mt-2">
-              La temperatura de cada municipi, corregida per l’altitud des de
-              l’estació del Meteocat que li toca. Els que no surten pintats no en
-              tenen cap prou a prop.
+              La temperatura de cada municipi: el model corregit amb les
+              estacions del Meteocat del voltant. Els que no surten pintats no
+              en tenen dada.
               {temps.min != null && temps.max != null ? (
                 <>
                   {' '}Ara hi ha{' '}

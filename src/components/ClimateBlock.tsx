@@ -247,6 +247,9 @@ export function ClimateBlock({
   const t = (ca: string, es: string) => tr(lang, ca, es);
   const es = lang === 'es';
   const { records, counters, normals, monthAnomaly, monthProgress } = history;
+  // Amb decimal per sota de 10: 0,4 mm arrodonits eren «0 mm» al costat del
+  // comptador que deia un dia de pluja aquest mes.
+  const monthRain = counters.precip.month < 10 ? num(counters.precip.month, 1) : int(counters.precip.month);
   const dryStreak = dryStreakNow ?? history.dryStreak;
   const normal = normals.find((n) => n.month === month);
   const monthName = es ? monthNameOf(month, lang) : MONTHS[month - 1];
@@ -490,7 +493,7 @@ export function ClimateBlock({
                       ? `en el único día ${deMonth} que ya tiene la serie `
                       : `en los ${monthDays.length} días ${deMonth} que ya tiene la serie `)
                     + `han caído `
-                    + `${int(counters.precip.month)} mm.`
+                    + `${monthRain} mm.`
                   : ` caer ${int(normal.precip)} mm en todo el mes; ${deMonth} `
                     + 'la serie todavía no tiene ningún día.')
               )}
@@ -528,7 +531,7 @@ export function ClimateBlock({
                       ? `de l'únic dia ${deMonth} que la sèrie ja té, `
                       : `dels ${monthDays.length} dies ${deMonth} que la sèrie ja té, `)
                     + `n'han caigut `
-                    + `${int(counters.precip.month)} mm.`
+                    + `${monthRain} mm.`
                   : ` sol ploure ${int(normal.precip)} mm en tot el mes; ${deMonth} `
                     + 'la sèrie encara no en té cap dia.')
               )}

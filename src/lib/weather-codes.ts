@@ -11,6 +11,12 @@
  *
  * En castellano, las mismas distinciones: «llovizna» no es «lluvia débil» y
  * «chubascos» no es «lluvia». Se leen con `codeLabel()` y `codeLong()`.
+ *
+ * **La corta y la larga dicen lo mismo con más o menos palabras, nunca otra
+ * cosa.** Hasta el 11 de diciembre de 2026 el código 2 era «Mig ennuvolat» en
+ * la tabla e «Intervals de núvols» en el titular, y el 3, «Ennuvolat» y «Cel
+ * cobert»: una misma ficha nombraba la misma hora de tres maneras. Y «plugim
+ * moderat» se leía como un contrasentido: el plugim es, por definición, flojo.
  */
 
 import type { Lang } from './lang.ts';
@@ -39,14 +45,14 @@ export interface WeatherCode {
 const CODES: WeatherCode[] = [
   { code: 0, group: 'clear', ca: 'Serè', caLong: 'Cel serè', es: 'Despejado', esLong: 'Cielo despejado', en: 'Clear sky', severity: 0 },
   { code: 1, group: 'clear', ca: 'Poc ennuvolat', caLong: 'Cel poc ennuvolat', es: 'Poco nuboso', esLong: 'Cielo poco nuboso', en: 'Mainly clear', severity: 0 },
-  { code: 2, group: 'partly', ca: 'Mig ennuvolat', caLong: 'Intervals de núvols', es: 'Nubes y claros', esLong: 'Intervalos nubosos', en: 'Partly cloudy', severity: 1 },
-  { code: 3, group: 'cloudy', ca: 'Ennuvolat', caLong: 'Cel cobert', es: 'Nuboso', esLong: 'Cielo cubierto', en: 'Overcast', severity: 1 },
+  { code: 2, group: 'partly', ca: 'Mig ennuvolat', caLong: 'Cel mig ennuvolat', es: 'Intervalos nubosos', esLong: 'Intervalos nubosos', en: 'Partly cloudy', severity: 1 },
+  { code: 3, group: 'cloudy', ca: 'Cobert', caLong: 'Cel cobert', es: 'Cubierto', esLong: 'Cielo cubierto', en: 'Overcast', severity: 1 },
 
   { code: 45, group: 'fog', ca: 'Boira', caLong: 'Boira', es: 'Niebla', esLong: 'Niebla', en: 'Fog', severity: 2 },
   { code: 48, group: 'fog', ca: 'Boira gebradora', caLong: 'Boira que diposita gebre', es: 'Niebla engelante', esLong: 'Niebla que deposita escarcha', en: 'Depositing rime fog', severity: 3 },
 
   { code: 51, group: 'drizzle', ca: 'Plugim', caLong: 'Plugim feble', es: 'Llovizna', esLong: 'Llovizna débil', en: 'Light drizzle', severity: 1 },
-  { code: 53, group: 'drizzle', ca: 'Plugim', caLong: 'Plugim moderat', es: 'Llovizna', esLong: 'Llovizna moderada', en: 'Moderate drizzle', severity: 2 },
+  { code: 53, group: 'drizzle', ca: 'Plugim', caLong: 'Plugim', es: 'Llovizna', esLong: 'Llovizna', en: 'Moderate drizzle', severity: 2 },
   { code: 55, group: 'drizzle', ca: 'Plugim intens', caLong: 'Plugim intens', es: 'Llovizna intensa', esLong: 'Llovizna intensa', en: 'Dense drizzle', severity: 2 },
   { code: 56, group: 'freezing', ca: 'Plugim gelant', caLong: 'Plugim que es gela en tocar terra', es: 'Llovizna engelante', esLong: 'Llovizna que se hiela al tocar el suelo', en: 'Freezing drizzle', severity: 4 },
   { code: 57, group: 'freezing', ca: 'Plugim gelant', caLong: 'Plugim gelant intens', es: 'Llovizna engelante', esLong: 'Llovizna engelante intensa', en: 'Dense freezing drizzle', severity: 4 },

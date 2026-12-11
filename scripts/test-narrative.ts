@@ -447,7 +447,7 @@ for (const cas of AVISOS) {
   expect('describeMunicipi', m.startsWith('El núcleo de El Pont de Vilomara está a 220 m de altitud, en un término municipal de 23,4 km².'), m);
   noCatalan('describeMunicipi', m);
   const meta = metaDescription(mun, comarca, 'es');
-  expect('metaDescription', meta === 'El tiempo en El Pont de Vilomara, Bages (220 m): predicción hora a hora, 14 días y observación real de la estación más cercana.', meta);
+  expect('metaDescription', meta === 'El tiempo en El Pont de Vilomara, Bages (220 m): predicción hora a hora, 14 días y la temperatura actual corregida con las estaciones.', meta);
 }
 
 if (bad) {
