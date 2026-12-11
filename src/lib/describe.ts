@@ -314,10 +314,10 @@ export function metaDescription(loc: Location, comarca: Comarca, lang: Lang = 'c
   const alt = loc.altitud != null ? ` (${int(loc.altitud)} m)` : '';
   if (lang === 'es') {
     const es = `El tiempo ${aName(loc.nom, lang)}, ${comarca.nom}${alt}: predicción hora a hora, `
-      + '14 días y observación real de la estación más cercana.';
+      + '14 días y la temperatura actual corregida con las estaciones.';
     return es.length > 158 ? `${es.slice(0, 155)}…` : es;
   }
   const base = `El temps ${aName(loc.nom)}, ${comarca.nom}${alt}: predicció hora a hora, `
-    + `14 dies i observació real de l'estació més propera.`;
+    + `14 dies i la temperatura d'ara corregida amb les estacions.`;
   return base.length > 158 ? `${base.slice(0, 155)}…` : base;
 }

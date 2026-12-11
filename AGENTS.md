@@ -1975,3 +1975,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   l'ha de fer servir el web, no pot casar amb aquella expressió. Vercel no deixa finestres de
   més de 600 segons. Al mateix temps, `/cameres/i/` denega `OreaStudio|WordPress`, que
   enllaçaven les imatges des dels seus webs (unes 1.600 peticions al dia).
+
+- **Una revisió feta des de fora, sense context, va trobar el que les proves no miren.** (11 de
+  desembre de 2026.) Coses que cal recordar: **la màxima i la mínima d'avui surten del que
+  l'estació ja ha mesurat més les hores que queden**, no del dia sencer del model
+  (`withObservedToday`, amb `hourly`): a les vuit del vespre, Malgrat deia «Mín. 5°» per una
+  hora del matí que ja havia passat amb 6,2. **L'etiqueta curta i la llarga d'un codi de temps
+  diuen el mateix** (`weather-codes.ts`). **El final d'un avís és el de l'últim fitxer de
+  l'AEMET**, que n'emet un per dia (`endLabel`). Davant d'un número, `deNumber()`: «d'1,2 m».
+  I `/sitemap.xml` no pot ser una ruta: xoca amb `sitemap.ts` i el web sencer dona 500; l'índex
+  viu a `/sitemap-index.xml` i s'hi arriba amb una reescriptura. Queda pendent el salt entre la
+  temperatura d'ara, corregida amb les estacions, i la primera hora de la predicció, que no ho
+  és: Esterri deia 8,4° ara i 5° al cap de mitja hora.

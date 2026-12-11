@@ -482,7 +482,7 @@ export function widgetTitle(loc: Location, lang: Lang): string {
 export function renderWidget(loc: Location, raw: WidgetData, o: WidgetOptions): string {
   const d = o.demo ? withDemo(raw) : raw;
   const todayIso = localToday();
-  const daily = d.forecast ? withObservedToday(d.forecast.daily, todayIso, d.current).filter((x) => x.date >= todayIso) : [];
+  const daily = d.forecast ? withObservedToday(d.forecast.daily, todayIso, d.current, { hourly: d.forecast.hourly, nowIso: localNowHour() }).filter((x) => x.date >= todayIso) : [];
   const allowed = piecesFor(loc, d);
   const opts: WidgetOptions = {
     ...o,

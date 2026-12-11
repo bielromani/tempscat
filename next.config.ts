@@ -188,7 +188,10 @@ const nextConfig: NextConfig = {
    */
   async rewrites() {
     return {
-      beforeFiles: [],
+      // `/sitemap.xml` ja és de la convenció de `sitemap.ts`, que amb
+      // `generateSitemaps()` hi dona un 404 i no deixa posar-hi cap ruta: l'índex
+      // viu a una altra adreça i s'hi arriba abans.
+      beforeFiles: [{ source: '/sitemap.xml', destination: '/sitemap-index.xml' }],
       /*
        * ── L'idioma surt del domini ──────────────────────────────────────────
        *

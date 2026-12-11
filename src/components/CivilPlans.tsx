@@ -1,6 +1,6 @@
 import { External } from './External';
 import { civilPlans } from '@/lib/civil';
-import { PHASE_RANK, phaseName, planWhat, plansForPlace, type CivilPlan } from '@/lib/civil-plans';
+import { PHASE_RANK, phaseName, planTextHuman, planWhat, plansForPlace, type CivilPlan } from '@/lib/civil-plans';
 import { dateTimeLong, deWord } from '@/lib/format';
 import { tr, type Lang } from '@/lib/lang';
 
@@ -19,7 +19,11 @@ function PlanItem({ p, lang }: { p: CivilPlan; lang: Lang }) {
         <strong>{p.acronym}</strong>
         {what && <span className="pc-what">{t(`pla ${deWord(what)}`, `plan de ${what}`)}</span>}
       </p>
-      {p.text && <p className="pc-text" lang="ca">{p.text}</p>}
+      {p.text && (() => {
+        const human = planTextHuman(p.text, lang);
+        // Traduït, en l'idioma de la pàgina; tal com ve, en català.
+        return <p className="pc-text" lang={human !== p.text ? lang : 'ca'}>{human}</p>;
+      })()}
       <p className="pc-foot">
         {p.since && <span>{t('Des de', 'Desde el')} {dateTimeLong(local(p.since), lang)}</span>}
         {p.pdf && (

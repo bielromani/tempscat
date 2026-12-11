@@ -289,6 +289,14 @@ export function fromDirection(cardinal: string, lang: Lang = 'ca'): string {
   return `${directionPrep(cardinal, lang)}${cardinal}`;
 }
 
+/**
+ * «de» davant d'un número ja escrit: «d'1,2», «d'11», però «de 2» i «de 100».
+ * S'apostrofa davant del so «u» d'«un» i d'«onze».
+ */
+export function deNumber(written: string): string {
+  return /^1{1,2}(?![\d.])/.test(written) ? `d'${written}` : `de ${written}`;
+}
+
 /** Només la preposició, per quan el rumb va marcat a part: «de l'» o «del ». En castellà, sempre «del ». */
 export function directionPrep(cardinal: string, lang: Lang = 'ca'): string {
   if (lang === 'es') return 'del ';

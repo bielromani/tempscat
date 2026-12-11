@@ -58,8 +58,8 @@ export async function generateMetadata(): Promise<Metadata> {
     template: '%s',
   },
   description: tr(lang,
-    'El temps a cada poble de Catalunya: l’observació de l’estació més propera, corregida per l’altitud, i la predicció hora a hora i a catorze dies.',
-    'El tiempo en cada pueblo de Cataluña: la observación de la estación más cercana, corregida por la altitud, y la predicción hora a hora y a catorce días.'),
+    'El temps a cada poble de Catalunya: la temperatura d’ara, del model corregit amb les estacions de la XEMA, i la predicció hora a hora i a catorze dies.',
+    'El tiempo en cada pueblo de Cataluña: la temperatura actual, del modelo corregido con las estaciones de la XEMA, y la predicción hora a hora y a catorce días.'),
   alternates: alternatesFor('/'),
   openGraph: { locale: OG_LOCALE[lang], type: 'website', siteName: 'TempsCat' },
   // La imatge gran en compartir: la fan els `opengraph-image.tsx` (vegeu `src/lib/og.tsx`).

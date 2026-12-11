@@ -127,7 +127,7 @@ export async function CimPanorama({ cim, s, base, lang }: {
       </svg>
       <p className="source">
         {t(
-          `La silueta real, vista des del ${ca} i estirada cap amunt: vuit quilòmetres d'ample, del model d'elevació de Copernicus. La temperatura a cada alçada és una correcció d'altura.`,
+          `La silueta real, vista des ${/^[aeiou]/.test(ca) ? "de l'" : 'del '}${ca} i estirada cap amunt: vuit quilòmetres d'ample, del model d'elevació de Copernicus. La temperatura a cada alçada és una correcció d'altura.`,
           `La silueta real, vista desde el ${es} y estirada hacia arriba: ocho kilómetros de ancho, del modelo de elevación de Copernicus. La temperatura a cada altura es una corrección de altura.`,
         )}
         {freezing != null && (freezing < hi

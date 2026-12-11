@@ -64,6 +64,14 @@ function dayLabel(iso: string, lang: Lang): string {
   return lang === 'es' ? `${DIAS[p.weekday]} ${p.d} ${MESES[p.m - 1]}` : `${DIES[p.weekday]} ${p.d} ${MESOS[p.m - 1]}`;
 }
 
+/**
+ * El final d'un avís, com el diu `whenLine`: «ds. 12 de desembre, 24:00». Per a
+ * la targeta de `/mar`, que ha de dir la mateixa hora que `/avisos`.
+ */
+export function endLabel(iso: string, lang: Lang = 'ca'): string {
+  return `${dayLabel(iso, lang)}, ${endParts(iso).hhmm}`;
+}
+
 /** «dc. 2» — para la lista de días de un grupo, donde el mes ya se ha dicho. */
 export function dayShort(iso: string, lang: Lang = 'ca'): string {
   const p = parts(iso);

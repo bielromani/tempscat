@@ -15,7 +15,7 @@ import { getLang } from '@/lib/i18n';
 import { tr, type Lang } from '@/lib/lang';
 import { WeatherIcon } from '@/components/WeatherIcon';
 import { withObservedToday } from '@/components/LocationView';
-import { localToday } from '@/lib/weather';
+import { localNowHour, localToday } from '@/lib/weather';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
 import { alternatesFor } from '@/lib/site';
@@ -104,11 +104,15 @@ export default async function ComarcaPage({ params }: { params: Params }) {
   // La màxima d'avui és, com a mínim, la que ja ha fet: a dalt la pàgina diu la
   // mesurada, i la taula no la pot contradir. La mateixa regla que la fitxa.
   const currentOf = new Map(rows.map((r) => [r.m.id, r.current]));
-  const forecasts = (await Promise.all(forecastPlaces.map(async (m) => ({
-    m,
-    days: withObservedToday((await forecastFor(m))?.daily ?? [], today, currentOf.get(m.id) ?? null)
-      .filter((d) => d.date >= today).slice(0, FORECAST_DAYS),
-  })))).filter((f) => f.days.length === FORECAST_DAYS);
+  const nowIso = localNowHour();
+  const forecasts = (await Promise.all(forecastPlaces.map(async (m) => {
+    const f = await forecastFor(m);
+    return {
+      m,
+      days: withObservedToday(f?.daily ?? [], today, currentOf.get(m.id) ?? null, f ? { hourly: f.hourly, nowIso } : undefined)
+        .filter((d) => d.date >= today).slice(0, FORECAST_DAYS),
+    };
+  }))).filter((f) => f.days.length === FORECAST_DAYS);
   const forecastDates = forecasts[0]?.days.map((d) => d.date) ?? [];
 
   const trail = [

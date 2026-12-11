@@ -751,7 +751,10 @@ export function dayNotes(hourly: HourlyPoint[], nowHour: string, today: string, 
    * els 0 °C es notin com 14 °C», que es una frase imposible. Lo detectó el test
    * con un perfil sintético mal formado, que es exactamente para lo que sirve.
    */
-  const gaps = next24
+  // Sense l'hora en curs: aquella ja la diu el titular, amb la temperatura
+  // corregida amb les estacions. Esterri d'Àneu deia «8,4°» a dalt i, a sota,
+  // «els 5 °C cap a les 20 h es notin com 1 °C» a les 20.36 h.
+  const gaps = next24.slice(1)
     .map((h) => (h.apparent != null && h.temperature != null
       ? { h, gap: h.apparent - h.temperature, t: h.temperature } : null))
     .filter((x): x is { h: HourlyPoint; gap: number; t: number } => x != null)
@@ -935,7 +938,7 @@ function yesterdayPhrase(
     const diff = Math.round((todayMax - current.yesterdayMax) * 10) / 10;
     parts.push(Math.abs(diff) < 1
       ? `Una màxima pràcticament igual que la d'ahir (${num(current.yesterdayMax, 1)} °C).`
-      : `Una màxima ${Math.abs(Math.round(diff))} graus ${diff > 0 ? 'més alta' : 'més baixa'} `
+      : `Una màxima ${Math.abs(Math.round(diff))} ${Math.abs(Math.round(diff)) === 1 ? 'grau' : 'graus'} ${diff > 0 ? 'més alta' : 'més baixa'} `
         + `que la d'ahir, que va arribar als ${num(current.yesterdayMax, 1)} °C.`);
   }
 

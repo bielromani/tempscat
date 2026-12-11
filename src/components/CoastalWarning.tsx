@@ -1,5 +1,5 @@
 import Link from '@/components/Link';
-import { dateTimeLong } from '@/lib/format';
+import { endLabel } from '@/lib/warning-when';
 import { phenomenonName, zoneName } from '@/lib/warning-labels';
 import type { Warning } from '@/lib/warning-stack';
 import { tr, type Lang } from '@/lib/lang';
@@ -25,11 +25,14 @@ export function CoastalWarning({ warnings, lang }: { warnings: Warning[]; lang: 
   const worst = coastal.reduce((a, w) => (RANK.indexOf(w.level) > RANK.indexOf(a.level) ? w : a));
   const zones = [...new Set(coastal.flatMap((w) => w.zones.map((z) => zoneName(z, lang))))];
   const level = worst.level as keyof typeof CAP;
-  // L'hora de l'AEMET ve en UTC: es diu en hora de Madrid.
-  const until = dateTimeLong(
-    new Date(worst.expires).toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).replace(' ', 'T'),
-    lang,
-  );
+  /*
+   * Fins quan: el final de l'últim, no el del més alt. L'AEMET emet un fitxer
+   * per dia, així que un avís de dos dies són dos avisos, i agafant el primer la
+   * targeta deia «fins divendres a les 23.59» mentre `/avisos` deia «fins
+   * dissabte a les 24:00» del mateix avís.
+   */
+  const lastEnd = coastal.reduce((a, w) => (Date.parse(w.expires) > Date.parse(a) ? w.expires : a), worst.expires);
+  const until = endLabel(lastEnd, lang);
 
   return (
     <Link
