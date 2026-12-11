@@ -91,8 +91,8 @@ import {
 import { instantOf } from '../../src/lib/format.ts';
 import { FORECAST_INDEX, forecastShard, type ForecastIndex } from '../../src/lib/shards.ts';
 import {
-  LEADS, OURS, RIVALS, VERIFY_VARS, aheadShard, emptyScores, pendingShard, scoresShard,
-  type AheadCapture, type Pending, type Predicted, type Rival, type Scores, type Tally,
+  LEADS, OURS, RIVALS, VERIFY_VARS, aheadShard, emptyScores, pendingShard, rivalsShard, rivalsWindow, scoresShard,
+  type AheadCapture, type Pending, type Predicted, type Rival, type RivalsWindow, type Scores, type Tally,
 } from '../../src/lib/verify.ts';
 
 /**
@@ -318,7 +318,10 @@ async function main() {
    */
   let bias: DailyBias | null = null;
   try {
-    bias = await dailyBias(stations, today, quota);
+    const month = await dailyBias(stations, today, quota);
+    bias = month.bias;
+    // De la mateixa lectura, l'encert que ensenya `/dades/encert`.
+    if (month.rivals) writeSnapshot(rivalsShard(), 'Meteocat XEMA + AEMET + MET Norway + OpenWeather', month.rivals, month.rivals.to);
     writeSnapshot(DAILY_BIAS_SHARD, 'Open-Meteo + Meteocat XEMA', bias, bias.to);
     const used = bias.stations.filter((b) => b.tMax != null);
     const mean = (k: 'tMax' | 'tMin') => used.reduce((a, b) => a + (b[k] ?? 0), 0) / Math.max(1, used.length);
@@ -543,7 +546,9 @@ async function main() {
  * calcular cada vegada a partir del que ja hi ha desat: no hi ha cap estat que
  * es pugui quedar a mitges.
  */
-async function dailyBias(stations: Station[], today: string, quota: QuotaGuard): Promise<DailyBias> {
+async function dailyBias(
+  stations: Station[], today: string, quota: QuotaGuard,
+): Promise<{ bias: DailyBias; rivals: RivalsWindow | null }> {
   const to = plusDays(today, -2);
   const from = plusDays(to, -(BIAS_WINDOW_DAYS - 1));
 
@@ -575,8 +580,10 @@ async function dailyBias(stations: Station[], today: string, quota: QuotaGuard):
    */
   type Acc = { sx: number; nx: number; sn: number; nn: number; days: number };
   const sums = new Map<string, Map<string, Acc>>();
+  const days: Array<{ day: string; pending: Pending }> = [];
   for (let day = from; day <= to; day = plusDays(day, 1)) {
     const pending = (await pullSnapshot<Pending>(pendingShard(day)))?.data;
+    if (pending) days.push({ day, pending });
     for (const [lead, entry] of Object.entries(pending?.byLead ?? {})) {
       for (const [codi, byModel] of Object.entries(entry.stations)) {
         const said = byModel.best_match;
@@ -616,7 +623,10 @@ async function dailyBias(stations: Station[], today: string, quota: QuotaGuard):
   }
   if (!out.length) throw new Error("cap estació amb prou dies per calcular-ne l'error");
   out.sort((a, b) => a.codi.localeCompare(b.codi));
-  return { from, to, stations: out };
+  return {
+    bias: { from, to, stations: out },
+    rivals: rivalsWindow(days, (codi, day) => truth.get(`${codi}|${day}`)),
+  };
 }
 
 /**

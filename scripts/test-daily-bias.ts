@@ -7,6 +7,7 @@
  */
 import { biasCorrectionAt, correctSeries, correctionForLead, type DailyBias } from '../src/lib/daily-bias.ts';
 import { fadeNow } from '../src/lib/now-temperature.ts';
+import { rivalsWindow } from '../src/lib/verify.ts';
 
 let bad = 0;
 const check = (cond: boolean, msg: string) => {
@@ -85,6 +86,25 @@ check(fadeNow(series, two, { t: 12, at: '2026-12-13T10:00' }).hourly === series,
 const ramp = series.map((h, k) => ({ ...h, temperature: k }));
 check(fadeNow(ramp, two, { t: 20.5, at: '2026-12-11T20:30' }).hourly.every((h, k) => h.temperature === k), 'a mitja hora es compara amb el model de mitja hora');
 check(fadeNow(series.map((h) => ({ ...h, temperature: null })), two, { t: 12, at: '2026-12-11T20:00' }).hourly[20].temperature === null, 'sense dada, es queda sense dada');
+console.log('\nLa fitxa contra els altres');
+const said = (tMax: number | null, tMin: number | null = 5) => ({ tMax, tMin, precip: 0 });
+const dayOf = (k: number, extra: Record<string, ReturnType<typeof said>> = {}) => ({
+  day: `2026-12-0${k}`,
+  pending: { target: `2026-12-0${k}`, byLead: { 1: { issued: '', stations: {
+    A: { tempscat: said(11), aemet: said(13), yrno: said(10), ...extra },
+    B: { tempscat: said(20), aemet: said(null), yrno: said(10), ...extra },
+  } } } },
+});
+const five = [1, 2, 3, 4, 5].map((k) => dayOf(k, k === 5 ? { openweather: said(10) } : {}));
+const win = rivalsWindow(five, () => ({ tMax: 10, tMin: 5 }))!;
+check(win.rivals.join() === 'aemet,yrno', 'una font amb un dia de cinc encara no es compara');
+check(win.vars.tMax['1'].n === 5, "un cas sense l'AEMET no compta per a ningú");
+check(win.vars.tMax['1'].by.tempscat.sumAbs === 5 && win.vars.tMax['1'].by.aemet.sumAbs === 15, "cada font, amb el seu error");
+check(win.vars.tMax['1'].by.tempscat.close === 5 && win.vars.tMax['1'].by.aemet.close === 0, 'i quantes vegades és a dos graus');
+check(win.vars.tMin['1'].n === 10, 'la mínima té els seus propis casos');
+check(win.from === '2026-12-01' && win.to === '2026-12-05' && win.stations === 2, 'diu de quins dies i de quantes estacions');
+check(rivalsWindow(five, () => undefined) === null, 'sense mesures no hi ha res');
+check(rivalsWindow([], () => undefined) === null, 'sense dies, tampoc');
 
 if (bad) {
   console.error(`\n${bad} errors`);

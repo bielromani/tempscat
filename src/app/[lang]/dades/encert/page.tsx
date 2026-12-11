@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from '@/components/Link';
-import { temperatureCompare } from '@/lib/weather';
+import { rivalsScores, temperatureCompare } from '@/lib/weather';
 import { stationByCodi } from '@/lib/territory';
 import { dateShort, int, num } from '@/lib/format';
 import {
@@ -12,6 +12,7 @@ import {
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 import { PageHero, Section } from '@/components/PageHero';
 import { Fold } from '@/components/Fold';
+import { RivalsScores } from '@/components/RivalsScores';
 import { getLang } from '@/lib/i18n';
 import { tr, type Lang } from '@/lib/lang';
 import { alternatesFor } from '@/lib/site';
@@ -28,10 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr(lang, 'Com encerta la temperatura', 'Cómo acierta la temperatura'),
     description: tr(lang,
-      "L'error de la temperatura d'ara d'aquest web i el dels models meteorològics, "
-      + 'mesurat hora a hora contra les estacions de la XEMA.',
-      'El error de la temperatura actual de esta web y el de los modelos meteorológicos, '
-      + 'medido hora a hora contra las estaciones de la XEMA.'),
+      "L'error de la temperatura d'ara i de la màxima i la mínima previstes, comparat amb "
+      + "el dels models, l'AEMET i yr.no, contra les estacions de la XEMA.",
+      'El error de la temperatura actual y de la máxima y la mínima previstas, comparado con '
+      + 'el de los modelos, la AEMET y yr.no, contra las estaciones de la XEMA.'),
     alternates: alternatesFor('/dades/encert'),
   };
 }
@@ -74,7 +75,7 @@ export default async function EncertPage() {
   const lang = await getLang();
   const t = (ca: string, es: string) => tr(lang, ca, es);
   const trail = trailOf(lang);
-  const cmp = await temperatureCompare();
+  const [cmp, rivals] = await Promise.all([temperatureCompare(), rivalsScores()]);
 
   if (!cmp) {
     return (
@@ -193,7 +194,13 @@ export default async function EncertPage() {
         )}
       />
 
-      <Section id="fonts" title={t('Totes les fonts', 'Todas las fuentes')}>
+      {rivals && (
+        <Section id="previsio" title={t('La màxima i la mínima dels dies que vénen', 'La máxima y la mínima de los próximos días')}>
+          <RivalsScores data={rivals} lang={lang} />
+        </Section>
+      )}
+
+      <Section id="fonts" title={t("La temperatura d'ara, contra els models", 'La temperatura actual, contra los modelos')}>
         <div className="card">
           <div className="scroll-x">
             <table className="data-table">
@@ -321,6 +328,14 @@ export default async function EncertPage() {
               alguno de estos modelos.
             </p>
             <p>
+              La máxima y la mínima se comparan de otra manera: cada mañana se guarda lo que
+              dicen la ficha, la AEMET y los demás de los días siguientes, en los pueblos
+              que tienen una estación de la XEMA, y cuando el día ha pasado se contrasta con lo
+              que ha medido esa estación. La ficha que se compara va corregida sin
+              contar con la estación del propio pueblo. Esa corrección se aplica desde el 25 de
+              noviembre de 2026; la de cada antelación, desde el 9 de diciembre.
+            </p>
+            <p>
               Cuándo se actualizó por última vez está en{' '}
               <Link href="/estat">el estado de los datos</Link>.
             </p>
@@ -353,6 +368,14 @@ export default async function EncertPage() {
             mediana, i la d&apos;un poble queda més a prop. Les aplicacions comercials no
             publiquen què deien hores enrere i no es poden mesurar així; la majoria fan
             servir algun d&apos;aquests models.
+          </p>
+          <p>
+            La màxima i la mínima es comparen d&apos;una altra manera: cada matí es desa el que
+            diuen la fitxa, l&apos;AEMET i els altres dels dies següents, als pobles que
+            tenen una estació de la XEMA, i quan el dia ha passat es contrasta amb el que ha
+            mesurat aquella estació. La fitxa que es compara va corregida sense comptar amb
+            l&apos;estació del mateix poble. Aquesta correcció s&apos;aplica des del 25 de
+            novembre de 2026; la de cada antelació, des del 9 de desembre.
           </p>
           <p>
             Quan es va posar al dia per última vegada és a{' '}
