@@ -155,12 +155,18 @@ export default async function AvisLegal() {
             </li>
           </ul>
           <p>
-            El que el lloc hi afegeix —la correcció per altitud, els resums, les
-            frases i el disseny— es pot reutilitzar amb llicència{' '}
-            <strong>CC BY 4.0</strong>, citant tempscat.cat i les fonts originals. Les
-            condicions del feed en JSON i CSV són a{' '}
+            <strong>Les dades que dona l&apos;API</strong>, en JSON i CSV, es poden
+            reutilitzar amb llicència <strong>CC BY 4.0</strong>, citant tempscat.cat i
+            les fonts originals. Les condicions són a{' '}
             <Link href="/dades#condicions">Dades obertes</Link>. Els itineraris en
-            queden fora: per la llicència ODbL, no es distribueixen pel feed.
+            queden fora: per la llicència ODbL, no s&apos;hi distribueixen.
+          </p>
+          <p>
+            <strong>La resta del lloc</strong> —el disseny, els textos, els gràfics, la
+            marca TempsCat i el codi— té tots els drets reservats i no es pot copiar ni
+            tornar a publicar sense permís. Sí que podeu enllaçar qualsevol pàgina,
+            citar-la dient d&apos;on ve i posar el{' '}
+            <Link href="/widget">widget</Link> al vostre web.
           </p>
         </div>
       </Section>
@@ -305,12 +311,18 @@ function AvisoLegal() {
             </li>
           </ul>
           <p>
-            Lo que el sitio añade —la corrección por altitud, los resúmenes, las
-            frases y el diseño— se puede reutilizar con licencia{' '}
-            <strong>CC BY 4.0</strong>, citando tempscat.cat y las fuentes originales. Las
-            condiciones del feed en JSON y CSV están en{' '}
+            <strong>Los datos que da la API</strong>, en JSON y CSV, se pueden
+            reutilizar con licencia <strong>CC BY 4.0</strong>, citando tempscat.cat y
+            las fuentes originales. Las condiciones están en{' '}
             <Link href="/dades#condicions">Datos abiertos</Link>. Las rutas
-            quedan fuera: por la licencia ODbL, no se distribuyen por el feed.
+            quedan fuera: por la licencia ODbL, no se distribuyen en ella.
+          </p>
+          <p>
+            <strong>El resto del sitio</strong> —el diseño, los textos, los gráficos, la
+            marca TempsCat y el código— tiene todos los derechos reservados y no se puede
+            copiar ni volver a publicar sin permiso. Sí puede enlazar cualquier página,
+            citarla diciendo de dónde viene y poner el{' '}
+            <Link href="/widget">widget</Link> en su web.
           </p>
         </div>
       </Section>
