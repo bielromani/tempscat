@@ -1995,6 +1995,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   1,19 °C; a partir de sis, igual. La màxima i la mínima dels dies es mouen amb les seves hores.
   Sense cap estació a prop no es toca res. `npm run test:bias`.
 
+- **Les hores amb minuts van amb dos punts als dos idiomes**, i en una frase surten de
+  `hourSpoken()`: «les 17:54 h». (12 de desembre de 2026.) Amb el punt, la mateixa fitxa deia
+  «17.54 h» i «17:54». I **no hi ha `og:url` a posta**: qui comparteix llegeix la canònica, que
+  hi és a totes les pàgines, i posar un `openGraph` a una pàgina substitueix el del layout
+  sencer, amb el risc de deixar-la sense la imatge que hereta.
+
 - **L'encert de la previsió és públic, i la finestra no es tria.** (11 de desembre de 2026.)
   `/dades/encert` ensenya l'error de la màxima i la mínima de la fitxa, l'AEMET i yr.no a un, dos
   i tres dies: els **últims trenta dies** i només els casos on hi ha totes les fonts

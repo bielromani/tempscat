@@ -1,7 +1,7 @@
 import {
   airName, airShort, aqiAdvice, aqiBand, aqiLabel, pollenLevelName, pollenUnit, POLLEN_COLORS,
 } from '@/lib/air-variables';
-import { dateTiny, hour, num, relativeDayTiny } from '@/lib/format';
+import { dateTiny, hour, hourSpoken, num, relativeDayTiny } from '@/lib/format';
 import type { AirQuality as AirQualityData } from '@/lib/weather';
 import { sourceText } from '@/lib/sea';
 import { getLang } from '@/lib/i18n';
@@ -134,8 +134,8 @@ export async function AirQuality({ air, today, lang: given }: Props) {
                         className="tnum rounded px-1.5 py-0.5 font-semibold"
                         style={{ background: b.color, color: b.ink }}
                         title={t(
-                          `Màxim de l'índex el ${dateTiny(d.date)}, cap a ${hour(d.maxHour)}`,
-                          `Máximo del índice el ${dateTiny(d.date, lang)}, hacia las ${hour(d.maxHour)}`,
+                          `Màxim de l'índex el ${dateTiny(d.date)}, cap a ${hourSpoken(d.maxHour)}`,
+                          `Máximo del índice el ${dateTiny(d.date, lang)}, hacia ${hourSpoken(d.maxHour, 'es')}`,
                         )}
                       >
                         {d.max}
@@ -194,7 +194,7 @@ export async function AirQuality({ air, today, lang: given }: Props) {
               lo que el modelo se ha equivocado los últimos 30 días en las estaciones de la XVPCA de
               alrededor; la que más pesa es {air.no2Corrected.nearest.name}, a{' '}
               {num(air.no2Corrected.nearest.km, 0)} km. El resto de contaminantes son los de la celda.
-              Dato de las {hour(air.observedAt)}.
+              Dato de {hourSpoken(air.observedAt, 'es')}.
             </>
           ) : (
             <>
@@ -202,20 +202,20 @@ export async function AirQuality({ air, today, lang: given }: Props) {
               diòxid de nitrogen —i amb ell l&apos;índex— va corregit per a aquest punt amb el que el
               model s&apos;ha equivocat els últims 30 dies a les estacions de la XVPCA del voltant; la
               que més hi pesa és {air.no2Corrected.nearest.name}, a {num(air.no2Corrected.nearest.km, 0)} km.
-              La resta de contaminants són els de la cel·la. Dada de les {hour(air.observedAt)}.
+              La resta de contaminants són els de la cel·la. Dada de {hourSpoken(air.observedAt)}.
             </>
           )
         ) : lang === 'es' ? (
           <>
             {sourceText(air.source, lang)}. Es un modelo, no una estación: el valor corresponde a una
             celda de {air.cellKm} km de lado, que es la resolución real de CAMS, y
-            no a esta calle en concreto. Dato de las {hour(air.observedAt)}.
+            no a esta calle en concreto. Dato de {hourSpoken(air.observedAt, 'es')}.
           </>
         ) : (
           <>
             {air.source}. És un model, no una estació: el valor correspon a una
             cel·la de {air.cellKm} km de costat, que és la resolució real de CAMS, i
-            no a aquest carrer en concret. Dada de les {hour(air.observedAt)}.
+            no a aquest carrer en concret. Dada de {hourSpoken(air.observedAt)}.
           </>
         )}
       </p>

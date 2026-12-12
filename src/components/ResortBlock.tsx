@@ -135,15 +135,13 @@ export async function ResortBlock({
             <p className="mt-1.5 text-[13px] text-[var(--muted)]">
               {/*
                 FGC no en declara el format i fora de temporada ve buit. Si és
-                una data ISO, en castellà s'escriu com les altres dates; si és
-                text, passa per la mateixa taula que la resta de camps d'FGC.
-                El català el segueix ensenyant tal com arriba.
+                una data ISO s'escriu com les altres dates —en català sortia
+                «2026-12-06T17:00:00+00:00»—; si és text, passa per la mateixa
+                taula que la resta de camps d'FGC.
               */}
-              Última nevada: {lang === 'es'
-                ? (/^\d{4}-\d{2}-\d{2}/.test(resort.lastSnowfall)
-                  ? dateFull(resort.lastSnowfall.slice(0, 10), lang)
-                  : fgcText(resort.lastSnowfall, lang))
-                : resort.lastSnowfall}
+              Última nevada: {/^\d{4}-\d{2}-\d{2}/.test(resort.lastSnowfall)
+                ? dateFull(resort.lastSnowfall.slice(0, 10), lang)
+                : fgcText(resort.lastSnowfall, lang)}
               {resort.lastSnowfallCm != null && `, ${int(resort.lastSnowfallCm)} cm`}
             </p>
           )}
