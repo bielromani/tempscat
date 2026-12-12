@@ -1,21 +1,44 @@
-MIT License
+Copyright (c) 2026 Biel Romaní. Tots els drets reservats.
 
-Copyright (c) 2026 Biel Romaní
+Aquest repositori es pot consultar, però no és programari de codi obert. Sense
+permís previ i per escrit del titular no es pot copiar, modificar, distribuir,
+publicar, llicenciar, vendre ni fer servir, sencer o en part, el codi, els
+textos, la documentació ni el disseny que conté, tret del que permeti la llei o
+les condicions de la plataforma que l'allotja.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+El programari es dona tal com és, sense cap garantia.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+VERSIONS ANTERIORS
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Les versions publicades en aquest repositori amb la llicència MIT, entre l'1 de
+setembre i el 12 de desembre de 2026, es continuen regint per aquella llicència.
+Els canvis posteriors, no.
+
+MATERIAL DE TERCERS
+
+Aquesta llicència no s'aplica al material de tercers, que manté la seva:
+
+  · Meteocons, de Bas Milius (public/icons/w i public/icons/w-anim): llicència MIT.
+  · La lletra Inter (assets/fonts): SIL Open Font License 1.1, a assets/fonts/OFL.txt.
+  · Les dades, de les fonts que cita el README: cadascuna, amb la seva llicència.
+    Els itineraris i els barris d'OpenStreetMap (data/build/routes*,
+    data/build/barris.json) són de © col·laboradors d'OpenStreetMap, amb ODbL.
+
+--------------------------------------------------------------------------------
+
+Copyright (c) 2026 Biel Romaní. All rights reserved.
+
+This repository may be viewed, but it is not open source software. Without prior
+written permission from the copyright holder, no part of its code, texts,
+documentation or design may be copied, modified, distributed, published,
+sublicensed, sold or used, except as permitted by law or by the terms of the
+platform that hosts it.
+
+The software is provided "as is", without warranty of any kind.
+
+Versions published in this repository under the MIT License, between 1 September
+and 12 December 2026, remain under that license. Later changes do not.
+
+Third-party material keeps its own license: Meteocons by Bas Milius (MIT), the
+Inter typeface (SIL Open Font License 1.1) and the data from the sources cited in
+the README, including OpenStreetMap data (© OpenStreetMap contributors, ODbL).

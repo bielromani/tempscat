@@ -155,7 +155,7 @@ Un tast, perquè es vegi de quina mena són:
 
 ## Llicència
 
-El codi, [MIT](LICENSE).
+El codi, els textos i el disseny, © 2026 Biel Romaní, [tots els drets reservats](LICENSE).
 
 **Les dades no.** Són de les fonts citades a dalt i mantenen cadascuna la seva
 llicència: si en reutilitzes cap, l'atribució és d'elles i no d'aquest
