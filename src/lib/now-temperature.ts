@@ -275,3 +275,83 @@ export function driftedResidual(d: StationDrift | undefined, residual: number, r
   const hod = new Date(atMs).getUTCHours();
   return residual + (d.sum[hod] / (d.n[hod] + DRIFT_PRIOR)) * hours;
 }
+
+/* ── La correcció d'ara, a les hores que vénen ─────────────────────────────
+ *
+ * La temperatura d'ara surt del model i de les estacions de fa una hora; les
+ * hores de la predicció, del model i de l'error mitjà de trenta dies. Una al
+ * costat de l'altra feien un salt: a Esterri, 8,4 °C ara i 5 al cap de mitja
+ * hora. I la correcció d'ara encara val una estona: el que el model s'equivoca
+ * a les vuit del vespre s'assembla al que s'equivoca a les nou.
+ *
+ * Mesurat l'11 de desembre de 2026 amb les prediccions d'abans d'Open-Meteo i
+ * 185 estacions, deixant cada una fora, dos mesos de tardor i dos d'estiu:
+ *
+ *     hores vista      1           2           3           4           6
+ *     tardor       1,31→1,14   1,31→1,20   1,31→1,24   1,31→1,27   1,31→1,30
+ *     estiu        1,30→1,19   1,30→1,24   1,30→1,27   1,30→1,29   1,30→1,30
+ *
+ * Sortint de 8 a 14 h s'acaba abans: la inversió del matí es trenca i el
+ * residu de les nou ja no diu res de la una. Amb vuit hores a totes hores, la
+ * màxima d'avui vista des de les 10 h empitjorava (0,89→0,95). Una corba per a
+ * cada hora del dia, treta de la tardor, no millorava res a l'estiu.
+ */
+const FADE_HOURS = 8;
+const FADE_HOURS_MORNING = 5;
+
+/** Quina part de la correcció d'ara val al cap de `ahead` hores, sortint a l'hora local `hour`. */
+export function fadeWeight(ahead: number, hour: number): number {
+  const span = hour >= 8 && hour < 14 ? FADE_HOURS_MORNING : FADE_HOURS;
+  return Math.max(0, 1 - Math.max(0, ahead) / span) ** 1.5;
+}
+
+/**
+ * La sèrie horària i la diària, amb la diferència entre la temperatura d'ara i
+ * la que hi posaven les hores esvaint-se. `at` és l'hora local de l'estimació,
+ * `AAAA-MM-DDTHH:MM`, en el mateix rellotge que les hores de la sèrie.
+ *
+ * Les hores que ja han passat no es toquen. La màxima i la mínima d'un dia es
+ * mouen el mateix que es mou l'extrem de les seves hores: així la mínima de
+ * demà, vista a les onze de la nit, no contradiu la columna de les set.
+ */
+export function fadeNow<
+  H extends { time: string; temperature: number | null; apparent?: number | null },
+  D extends { date: string; tMax: number | null; tMin: number | null },
+>(hourly: H[], daily: D[], now: { t: number; at: string }): { hourly: H[]; daily: D[] } {
+  const i = hourly.findIndex((h) => h.time.slice(0, 13) === now.at.slice(0, 13));
+  const here = i < 0 ? null : hourly[i].temperature;
+  if (here == null) return { hourly, daily };
+  const f = Number(now.at.slice(14, 16)) / 60;
+  const next = hourly[i + 1]?.temperature;
+  const gap = now.t - (next == null ? here : here + (next - here) * f);
+  const hour = Number(now.at.slice(11, 13));
+  const round = (v: number) => Math.round(v * 10) / 10;
+
+  const out = hourly.map((h, k) => {
+    const w = k < i ? 0 : fadeWeight(k - i - f, hour);
+    if (w === 0 || h.temperature == null) return h;
+    return {
+      ...h,
+      temperature: round(h.temperature + gap * w),
+      ...(h.apparent != null ? { apparent: round(h.apparent + gap * w) } : {}),
+    };
+  });
+
+  const extremes = (hs: H[], day: string) => {
+    const ts = hs.filter((h) => h.time.slice(0, 10) === day && h.temperature != null).map((h) => h.temperature as number);
+    return ts.length ? { max: Math.max(...ts), min: Math.min(...ts) } : null;
+  };
+  return {
+    hourly: out,
+    daily: daily.map((d) => {
+      const a = extremes(hourly, d.date);
+      const b = extremes(out, d.date);
+      if (!a || !b || (a.max === b.max && a.min === b.min)) return d;
+      return {
+        ...d,
+        tMax: d.tMax != null ? round(d.tMax + b.max - a.max) : null,
+        tMin: d.tMin != null ? round(d.tMin + b.min - a.min) : null,
+      };
+    }),
+  };
+}

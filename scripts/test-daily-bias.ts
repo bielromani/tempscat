@@ -6,6 +6,7 @@
  * El càlcul és a `src/lib/daily-bias.ts`.
  */
 import { biasCorrectionAt, correctSeries, correctionForLead, type DailyBias } from '../src/lib/daily-bias.ts';
+import { fadeNow } from '../src/lib/now-temperature.ts';
 
 let bad = 0;
 const check = (cond: boolean, msg: string) => {
@@ -67,6 +68,23 @@ check(ld[0].tMax === 10 + lc.tMax && ld[1].tMax === 10 + lc.tMax, "avui i demà 
 check(ld[2].tMax === Math.round((10 + lc.leads!['3'].tMax) * 10) / 10 && ld[3].tMax === ld[2].tMax, 'a tres dies i més, amb el de tres');
 check(correctSeries([], days, lc).daily.every((d) => d.tMax === 10 + lc.tMax), "sense avui, tots amb el d'un dia");
 check(biasCorrectionAt(41.39, 2.17, 30, bias)!.leads === undefined, 'un fitxer sense antelacions dona la correcció de sempre');
+
+console.log("\nLa correcció d'ara, a les hores que vénen");
+const series = Array.from({ length: 48 }, (_, k) => ({
+  time: `2026-12-${k < 24 ? 11 : 12}T${String(k % 24).padStart(2, '0')}:00`, temperature: 10 as number | null, apparent: 9,
+}));
+const two = [{ date: '2026-12-11', tMax: 10, tMin: 10 }, { date: '2026-12-12', tMax: 10, tMin: 10 }];
+const fd = fadeNow(series, two, { t: 12, at: '2026-12-11T20:00' });
+check(fd.hourly[19] === series[19], 'les hores que ja han passat no es toquen');
+check(fd.hourly[20].temperature === 12 && fd.hourly[20].apparent === 11, "l'hora d'ara és la temperatura d'ara");
+check(fd.hourly[21].temperature! < 12 && fd.hourly[22].temperature! < fd.hourly[21].temperature!, "i s'esvaeix");
+check(fd.hourly[28].temperature === 10 && fd.hourly[40].temperature === 10, 'al cap de vuit hores no en queda res');
+check(fd.daily[0].tMax === 12 && fd.daily[0].tMin === 10, "l'extrem del dia es mou amb les seves hores");
+check(fadeNow(series, two, { t: 12, at: '2026-12-11T10:00' }).hourly[15].temperature === 10, "al matí s'acaba al cap de cinc");
+check(fadeNow(series, two, { t: 12, at: '2026-12-13T10:00' }).hourly === series, 'fora de la sèrie no toca res');
+const ramp = series.map((h, k) => ({ ...h, temperature: k }));
+check(fadeNow(ramp, two, { t: 20.5, at: '2026-12-11T20:30' }).hourly.every((h, k) => h.temperature === k), 'a mitja hora es compara amb el model de mitja hora');
+check(fadeNow(series.map((h) => ({ ...h, temperature: null })), two, { t: 12, at: '2026-12-11T20:00' }).hourly[20].temperature === null, 'sense dada, es queda sense dada');
 
 if (bad) {
   console.error(`\n${bad} errors`);

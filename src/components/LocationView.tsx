@@ -667,8 +667,8 @@ export function LocationView({
       {forecast?.biasCorrection && (
         <p className="mt-10 text-xs leading-relaxed text-[var(--muted)]">
           {t(
-            `La màxima i la mínima de cada dia, i les hores amb elles, van corregides amb el que el model s'ha equivocat els últims 30 dies, a la mateixa antelació, a les estacions de la XEMA del voltant; la que més hi pesa és ${forecast.biasCorrection.nearest.nom}, a ${num(forecast.biasCorrection.nearest.km, 0)} km. ${biasNow(forecast.biasCorrection, 'ca')}`,
-            `La máxima y la mínima de cada día, y las horas con ellas, están corregidas con lo que el modelo se ha equivocado los últimos 30 días, con la misma antelación, en las estaciones de la XEMA de alrededor; la que más pesa es ${forecast.biasCorrection.nearest.nom}, a ${num(forecast.biasCorrection.nearest.km, 0)} km. ${biasNow(forecast.biasCorrection, 'es')}`,
+            `La màxima i la mínima de cada dia, i les hores amb elles, van corregides amb el que el model s'ha equivocat els últims 30 dies, a la mateixa antelació, a les estacions de la XEMA del voltant; la que més hi pesa és ${forecast.biasCorrection.nearest.nom}, a ${num(forecast.biasCorrection.nearest.km, 0)} km. ${biasNow(forecast.biasCorrection, 'ca')} Les pròximes hores parteixen, a més, de la temperatura d'ara.`,
+            `La máxima y la mínima de cada día, y las horas con ellas, están corregidas con lo que el modelo se ha equivocado los últimos 30 días, con la misma antelación, en las estaciones de la XEMA de alrededor; la que más pesa es ${forecast.biasCorrection.nearest.nom}, a ${num(forecast.biasCorrection.nearest.km, 0)} km. ${biasNow(forecast.biasCorrection, 'es')} Las próximas horas parten, además, de la temperatura de ahora.`,
           )}{' '}
           <Link href="/dades/encert" className="underline decoration-1 underline-offset-2">
             {t('Quant encerta', 'Cuánto acierta')}
