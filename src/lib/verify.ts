@@ -171,6 +171,84 @@ export function bias(t: Tally | undefined): number | null {
  */
 export const MIN_DAYS = 60;
 
+// ── La fitxa contra els altres, els últims trenta dies ────────────────────
+
+/** El que ensenya `/dades/encert`: la màxima i la mínima, per antelació. */
+export function rivalsShard(): string {
+  return `${VERIFY_DIR}/rivals`;
+}
+
+/** Una font amb menys d'aquesta part dels dies no es compara encara. */
+const RIVAL_MIN_SHARE = 0.8;
+/** A quants graus es dona per encertada, per a qui no llegeix errors mitjans. */
+export const CLOSE_C = 2;
+
+export interface WindowTally { sumAbs: number; sumError: number; close: number }
+
+export interface RivalsWindow {
+  from: string;
+  to: string;
+  /** Les fonts comparades, sense aquest web. */
+  rivals: Rival[];
+  /** Estacions que hi tenen alguna comparació. */
+  stations: number;
+  /** Variable → antelació → les comparacions, les mateixes per a tothom. */
+  vars: Record<'tMax' | 'tMin', Record<string, { n: number; days: number; by: Record<string, WindowTally> }>>;
+}
+
+/**
+ * La comparació d'una finestra de dies, feta de zero cada vegada.
+ *
+ * `Scores.duels` acumula des del primer dia, i barreja els mètodes que la
+ * fitxa ha anat tenint. Aquí la finestra és mòbil i no es tria: els últims
+ * trenta dies, siguin bons o dolents. I **cada cas compta per a totes les
+ * fonts o per a cap**: així la xifra de la fitxa és una sola i es pot posar al
+ * costat de les altres. Una font que encara no té prou dies no hi entra, en
+ * comptes de retallar els de les altres.
+ */
+export function rivalsWindow(
+  days: ReadonlyArray<{ day: string; pending: Pending }>,
+  truth: (codi: string, day: string) => { tMax?: number | null; tMin?: number | null } | undefined,
+): RivalsWindow | null {
+  if (!days.length) return null;
+  const has = (r: string) => days.filter(({ pending }) =>
+    Object.values(pending.byLead['1']?.stations ?? {}).some((m) => m[r] && m[OURS])).length;
+  const oursDays = has(OURS);
+  const rivals = (Object.keys(RIVALS) as Rival[]).filter((r) => oursDays > 0 && has(r) >= oursDays * RIVAL_MIN_SHARE);
+  if (!rivals.length) return null;
+
+  const all = [OURS, ...rivals];
+  const vars: RivalsWindow['vars'] = { tMax: {}, tMin: {} };
+  const stations = new Set<string>();
+  const used = new Set<string>();
+  for (const { day, pending } of days) {
+    for (const [lead, entry] of Object.entries(pending.byLead)) {
+      for (const v of ['tMax', 'tMin'] as const) {
+        let any = false;
+        for (const [codi, byModel] of Object.entries(entry.stations)) {
+          const got = truth(codi, day)?.[v];
+          if (got == null || all.some((s) => byModel[s]?.[v] == null)) continue;
+          const cell = (vars[v][lead] ??= {
+            n: 0, days: 0, by: Object.fromEntries(all.map((s) => [s, { sumAbs: 0, sumError: 0, close: 0 }])),
+          });
+          cell.n++;
+          for (const s of all) {
+            const err = byModel[s][v]! - got;
+            cell.by[s].sumAbs += Math.abs(err);
+            cell.by[s].sumError += err;
+            if (Math.abs(err) <= CLOSE_C) cell.by[s].close++;
+          }
+          stations.add(codi);
+          any = true;
+        }
+        if (any) { vars[v][lead].days++; used.add(day); }
+      }
+    }
+  }
+  const sorted = [...used].sort();
+  return sorted.length ? { from: sorted[0], to: sorted.at(-1)!, rivals, stations: stations.size, vars } : null;
+}
+
 // ── Hora a hora, contra yr.no ─────────────────────────────────────────────
 
 /**

@@ -39,6 +39,7 @@ import {
   MODEL_ONLY_WEIGHT, NOW_MAX_AGE_MIN, NOW_SHARD, fadeNow, type NowTemperature,
 } from './now-temperature';
 import { COMPARE_SHARD, type CompareScores } from './temperature-compare';
+import { rivalsShard, type RivalsWindow } from './verify';
 
 /**
  * Observación y predicción para una ubicación.
@@ -1124,6 +1125,11 @@ export async function temperatureCompare(): Promise<{ data: CompareScores; fetch
   const snap = await snapshot<CompareScores>(COMPARE_SHARD);
   if (!snap?.data?.scored?.length) return null;
   return { data: snap.data, fetchedAt: snap.fetchedAt };
+}
+
+/** La màxima i la mínima de la fitxa contra qui publica la seva predicció. Vegeu `rivalsWindow()`. */
+export async function rivalsScores(): Promise<RivalsWindow | null> {
+  return (await snapshot<RivalsWindow>(rivalsShard()).catch(() => null))?.data ?? null;
 }
 
 export async function freshness(): Promise<Array<

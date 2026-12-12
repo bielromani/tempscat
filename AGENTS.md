@@ -1994,3 +1994,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   185 estacions, deixant cada una fora, tardor i estiu: l'error a una hora, 1,31 → 1,14 i 1,30 →
   1,19 °C; a partir de sis, igual. La màxima i la mínima dels dies es mouen amb les seves hores.
   Sense cap estació a prop no es toca res. `npm run test:bias`.
+
+- **L'encert de la previsió és públic, i la finestra no es tria.** (11 de desembre de 2026.)
+  `/dades/encert` ensenya l'error de la màxima i la mínima de la fitxa, l'AEMET i yr.no a un, dos
+  i tres dies: els **últims trenta dies** i només els casos on hi ha totes les fonts
+  (`rivalsWindow()` a `verify.ts`). Ho fa `worker:verify` amb els mateixos fitxers que llegeix
+  per al biaix, i ho desa a `verify/rivals`. `Scores.duels` no servia: acumula des del 5 de
+  novembre i barreja els mètodes que la fitxa ha tingut. OpenWeather hi entra sola quan té el 80 %
+  dels dies, i una antelació, quan en té catorze. Google i el Meteocat, mai: són privats. Les
+  barres van per ordre d'error, també quan guanya un altre. Sense el fitxer, la secció no hi és.
