@@ -791,8 +791,7 @@ export default function RadarMap({
               <p className="radar-big tnum" aria-live="off">{f?.label}</p>
               <p className="mt-1 text-[12.5px] text-[var(--muted)]">
                 {f?.kind === 'nowcast'
-                  ? t(`previsió, ${((i - lastPast) * STEP_S) / 60} min després de l’última imatge`,
-                    `previsión, ${((i - lastPast) * STEP_S) / 60} min después de la última imagen`)
+                  ? t('previsió', 'previsión')
                   : i === lastPast ? t('l’última imatge', 'la última imagen') : t('observació', 'observación')}
               </p>
             </div>
