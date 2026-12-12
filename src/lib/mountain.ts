@@ -184,6 +184,7 @@ const FGC_ES: Record<string, string> = {
   'mig ennuvolat': 'Parcialmente nuboso',
   cobert: 'Cubierto',
   boira: 'Niebla',
+  'vent fort': 'Viento fuerte',
   nevant: 'Nevando',
   plovent: 'Lloviendo',
   'bona: entre 10 i 50 km': 'Buena: entre 10 y 50 km',
@@ -212,7 +213,11 @@ const FGC_ES: Record<string, string> = {
 
 export function fgcText(raw: string, lang: Lang = 'ca'): string {
   if (lang !== 'es') return raw;
-  return FGC_ES[raw.trim().toLowerCase()] ?? raw;
+  const key = raw.trim().toLowerCase();
+  if (FGC_ES[key]) return FGC_ES[key];
+  // «pols-dura»: dues paraules de la mateixa llista, juntes. Si en falta una, surt com ve.
+  const parts = key.split('-').map((p) => FGC_ES[p.trim()]);
+  return parts.length > 1 && parts.every(Boolean) ? parts.join('-') : raw;
 }
 
 /**

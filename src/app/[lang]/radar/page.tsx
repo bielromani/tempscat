@@ -228,8 +228,8 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={tr(lang,
-          `Radar de precipitació sobre Catalunya a ${hour(frame.local)}`,
-          `Radar de precipitación sobre Cataluña a las ${hour(frame.local)}`)}
+          `Radar de precipitació sobre Catalunya a ${hourSpoken(frame.local)}`,
+          `Radar de precipitación sobre Cataluña a ${hourSpoken(frame.local, 'es')}`)}
         className="min-h-0 w-full flex-1"
       >
         {nowcast ? (

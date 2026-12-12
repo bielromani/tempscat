@@ -753,7 +753,7 @@ export function dayNotes(hourly: HourlyPoint[], nowHour: string, today: string, 
    */
   // Sense l'hora en curs: aquella ja la diu el titular, amb la temperatura
   // corregida amb les estacions. Esterri d'Àneu deia «8,4°» a dalt i, a sota,
-  // «els 5 °C cap a les 20 h es notin com 1 °C» a les 20.36 h.
+  // «els 5 °C cap a les 20 h es notin com 1 °C» a les 20:36 h.
   const gaps = next24.slice(1)
     .map((h) => (h.apparent != null && h.temperature != null
       ? { h, gap: h.apparent - h.temperature, t: h.temperature } : null))

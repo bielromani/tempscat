@@ -1,6 +1,6 @@
 import Link from '@/components/Link';
 import { windCardinal } from '@/lib/variables';
-import { ago, deName, hour, num } from '@/lib/format';
+import { ago, deName, hour, hourSpoken, num } from '@/lib/format';
 import {
   beachWord, douglas, flagReasonText, flagStyle, parseJellyfish, sourceText, FLAG_CURRENT_HOURS, FLAG_SHOW_HOURS,
   type SeaNearby,
@@ -78,7 +78,7 @@ export async function SeaBlock({ sea, nom, lang: given }: { sea: SeaNearby; nom:
 
                 <p className="mt-2 text-[11px] text-[var(--muted)]">
                   {current
-                    ? t(`Parte de ${hour(local(b.at))}, ${ago(b.ageHours * 60)}`, `Parte de las ${hour(local(b.at))}, ${ago(b.ageHours * 60, lang)}`)
+                    ? t(`Comunicat de ${hourSpoken(local(b.at))}, ${ago(b.ageHours * 60)}`, `Parte de ${hourSpoken(local(b.at), 'es')}, ${ago(b.ageHours * 60, lang)}`)
                     : t(`Últim comunicat: ${hour(local(b.at))}, ${ago(b.ageHours * 60)}`, `Último parte: ${hour(local(b.at))}, ${ago(b.ageHours * 60, lang)}`)}
                 </p>
               </li>

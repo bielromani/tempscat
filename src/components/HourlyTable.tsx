@@ -1,7 +1,7 @@
 import { WeatherIcon } from './WeatherIcon';
 import { temperatureColor, temperatureInk, precipitationColor } from '@/lib/scales';
 import { msToKmh, windCardinal } from '@/lib/variables';
-import { codeLabel, weatherCode } from '@/lib/weather-codes';
+import { codeLabel, isWet, weatherCode } from '@/lib/weather-codes';
 import { tr, type Lang } from '@/lib/lang';
 import { dateLong, dateShort, hour as hourLabel, num, relativeDay } from '@/lib/format';
 import type { HourlyPoint } from '@/lib/weather';
@@ -128,13 +128,17 @@ export function HourlyTable({ hourly, hours = 48, today, rainWarnings = [], lang
                       {h.apparent != null ? `${h.apparent.toFixed(0)}°` : '—'}
                     </td>
                     <td className="tnum px-2 py-1.5">
-                      {h.precipitation ? (
+                      {h.precipitation && h.precipitation >= 0.05 ? (
                         <span
                           className="inline-block rounded px-1.5 py-0.5 text-xs font-medium"
                           style={{ background: precipitationColor(h.precipitation), color: 'oklch(20% 0.02 245)' }}
                         >
                           {num(h.precipitation, 1)}
                         </span>
+                      ) : h.precipitation || (h.precipitation === 0 && isWet(h.weatherCode)) ? (
+                        /* «Plugim» amb un guió als mil·límetres es llegia com una
+                           contradicció: en cau, però menys del que s'escriu. */
+                        <span className="text-xs text-[var(--muted)]">&lt;{num(0.1, 1)}</span>
                       ) : <span className="text-[var(--line)]">—</span>}
                     </td>
                     <td className="tnum px-2 py-1.5 text-[var(--ink-2)]">

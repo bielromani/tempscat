@@ -167,12 +167,17 @@ export function theHour(h: number, unit = true, lang: Lang = 'ca'): string {
   return `${hh === 1 ? 'la' : 'les'} ${hh}${unit ? ' h' : ''}`;
 }
 
-/** «les 8 h» / «les 8.30 h» / «la 1 h», como se escribe en catalán. */
+/**
+ * «les 8 h» / «les 8:30 h» / «la 1 h».
+ *
+ * Con dos puntos en los dos idiomas. En catalán valen los dos signos, y con el
+ * punto la misma ficha decía «les 17.54 h» en una frase y «17:54» en la tira.
+ */
 export function hourSpoken(iso: string, lang: Lang = 'ca'): string {
   const { hh, mm } = parse(iso);
   if (mm === 0) return theHour(hh, true, lang);
   const art = hh === 1 ? 'la' : lang === 'es' ? 'las' : 'les';
-  return `${art} ${hh}${lang === 'es' ? ':' : '.'}${String(mm).padStart(2, '0')} h`;
+  return `${art} ${hh}:${String(mm).padStart(2, '0')} h`;
 }
 
 // ── Fechas ──────────────────────────────────────────────────────────────────
