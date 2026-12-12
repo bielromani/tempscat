@@ -2,6 +2,7 @@
   "name": "meteo-cat",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "predev": "npm run data:maplibre-worker",
