@@ -1866,6 +1866,7 @@ a.tram-town:hover { text-decoration: underline; }
   background: var(--accent-soft); color: var(--ink); cursor: pointer;
 }
 .chips button[aria-pressed="true"] { background: var(--brand); border-color: transparent; color: white; font-weight: 600; }
+.chips a[aria-current="true"] { background: var(--brand); border-color: transparent; color: white; font-weight: 600; }
 .wb-preview { display: grid; gap: 12px; align-content: start; min-width: 0; order: -1; position: relative; }
 @media (min-width: 900px) {
   .wb-preview { order: 0; position: sticky; top: 16px; align-self: start; }
