@@ -1865,9 +1865,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   tolerància) **0,94 a 30 minuts, 0,85 a una hora, 0,71 a dues**, contra 0,86, 0,75 i 0,60 de
   no moure res. A Catalunya no s'ha pogut mesurar perquè no hi plovia: el worker **es puntua
   sol** a cada volta amb pluja —refà la previsió de fa dues hores i la compara amb el que ha
-  vingut— i ho acumula a `opera/encert.json`. Mentre `NOWCAST_PUBLIC` sigui fals, només es veu a
-  `/radar?futur=1`. Quan es publiqui, amb OPERA de més de 30 minuts el mapa torna sol al radar
-  de RainViewer, i els textos de la pàgina que diuen «dues últimes hores» s'han de canviar.
+  vingut— i ho acumula a `opera/encert.json`. **És pública des del 17 de desembre de 2026**
+  (`NOWCAST_PUBLIC`), després de 19 dies amb pluja a Catalunya: CSI 0,87, 0,75 i 0,55 a 30, 60
+  i 120 minuts, contra 0,82, 0,66 i 0,48 de no moure res. Perd els dies que la pluja gairebé
+  no es mou (10 i 11 de desembre). Amb OPERA de més de 30 minuts el mapa torna sol al radar
+  de RainViewer, sense previsió.
   El cel d'ara (`radar-now.ts`) segueix sortint de RainViewer: OPERA dona el màxim de la
   columna, i els llindars no són els mateixos.
 
@@ -1881,9 +1883,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   Les frases (`src/lib/rain-soon.ts`) miren la part d'un cercle que creix amb l'antelació.
   Calibrat amb 20 episodis d'Europa: «plourà», fins a 30 minuts, 94 % (81 % amb l'hora a ±15
   min); de 30 a 60, 81 % i 51 %; «és possible», 75, 63 i 51 % a 30, 60 i 120 minuts. Per això
-  l'hora només es diu fins a trenta minuts, i «plourà», fins a una hora. El worker les puntua
-  punt per punt a `opera/encert.json` (`phrases`, `caught`). **Abans de fer pública la previsió**
-  cal que el titular i aquesta targeta no es contradiguin: el cel d'ara surt de RainViewer.
+  l'hora només es diu fins a trenta minuts. El worker les puntua punt per punt a
+  `opera/encert.json` (`phrases`, `caught`), i amb la pluja de Catalunya (29 de novembre – 17
+  de desembre) «plourà» de 30 a 60 minuts va encertar només el **68 %** i «és possible»
+  d'una a dues hores, el **45 %**. Des que és pública, «plourà» arriba fins a 30 minuts i «és
+  possible», fins a una hora (`SURE_MAX`, `MAYBE_MAX`). I només anuncia una mica menys de la
+  meitat de la pluja que arriba: la que neix al lloc no la veu. Per això cap frase diu «no
+  plourà». El titular i la targeta surten del mateix radar (`operaVerdict` a `radar-now.ts`).
   El contorn s'arrodoneix a una graella i es clava a la vora de la finestra: sense això, la
   targeta pesava 34 kB en gzip; ara, uns 10.
 

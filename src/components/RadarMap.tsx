@@ -24,8 +24,8 @@ import { hour, placeName } from '@/lib/format';
 import { ATLAS_FRAMES, PAST_STEPS, STEP_S } from '@/lib/radar-grid';
 
 /**
- * El radar: la pluja de les dues últimes hores en un mapa que es mou, i la
- * temperatura i el vent a un clic.
+ * El radar: la pluja de les dues últimes hores i, amb OPERA, la previsió de les
+ * dues següents, en un mapa que es mou; i la temperatura i el vent a un clic.
  *
  * ## Una sola pàgina, des del 6 d'octubre de 2026
  *
@@ -791,8 +791,7 @@ export default function RadarMap({
               <p className="radar-big tnum" aria-live="off">{f?.label}</p>
               <p className="mt-1 text-[12.5px] text-[var(--muted)]">
                 {f?.kind === 'nowcast'
-                  ? t(`previsió, ${((i - lastPast) * STEP_S) / 60} min després de l’última imatge`,
-                    `previsión, ${((i - lastPast) * STEP_S) / 60} min después de la última imagen`)
+                  ? t('previsió', 'previsión')
                   : i === lastPast ? t('l’última imatge', 'la última imagen') : t('observació', 'observación')}
               </p>
             </div>

@@ -64,10 +64,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr(lang, 'Radar de pluja a Catalunya', 'Radar de lluvia en Cataluña'),
     description: tr(lang,
-      'On plou ara mateix a Catalunya: el radar de les dues últimes hores en un mapa '
+      'On plou ara mateix a Catalunya: el radar de les dues últimes hores i la previsió de les dues següents, en un mapa '
       + 'que es pot moure i ampliar, amb la temperatura de cada municipi, el vent '
       + 'previst i els avisos oficials. Cartografia de l’ICGC.',
-      'Dónde llueve ahora mismo en Cataluña: el radar de las dos últimas horas en un mapa '
+      'Dónde llueve ahora mismo en Cataluña: el radar de las dos últimas horas y la previsión de las dos siguientes, en un mapa '
       + 'que se puede mover y ampliar, con la temperatura de cada municipio, el viento '
       + 'previsto y los avisos oficiales. Cartografía del ICGC.'),
     alternates: alternatesFor('/radar'),
@@ -170,13 +170,13 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
   const nowcast = opera && (NOWCAST_PUBLIC || params.futur === '1') ? opera : null;
 
   /*
-   * Només passat i present.
+   * El futur és el mateix radar avançat (OPERA, `nowcast.ts`), no un model.
    *
    * Fins al 29 de setembre de 2026 la línia de temps seguia endavant amb la
    * predicció pintada com un camp. Es va treure: un model no es mou com un eco
    * de radar, i a la pantalla semblava que la pluja saltava d'un lloc a un
-   * altre en passar del present al futur. El que diu si plourà aquí és la
-   * predicció de cada fitxa, en hores i mil·límetres.
+   * altre en passar del present al futur. Sense OPERA recent, la barra torna a
+   * ser només passat i present.
    */
   const frames: RadarMapFrame[] = data.frames.map((f) => ({
     time: f.time, label: hour(f.local), kind: f.kind,
@@ -290,6 +290,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
             Imagen del radar del {dateLong(frame.local, lang)}, a{' '}
             <strong className="tnum">{hourSpoken(frame.local, lang)}</strong>
             {ageMin != null && <>, {ago(ageMin, lang)}</>}.
+            {nowcast && <>{' '}La barra sigue dos horas más: hacia dónde va la lluvia.</>}
             {' '}Puede mover el mapa y ampliarlo para ver dónde cae.
           </>
         ) : (
@@ -297,6 +298,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Params
             Imatge del radar de {dateLong(frame.local)}, a{' '}
             <strong className="tnum">{hourSpoken(frame.local)}</strong>
             {ageMin != null && <>, {ago(ageMin)}</>}.
+            {nowcast && <>{' '}La barra segueix dues hores més: cap on va la pluja.</>}
             {' '}Podeu moure el mapa i ampliar-lo per veure on cau.
           </>
         )}

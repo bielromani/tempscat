@@ -12,9 +12,17 @@
  *
  * ## Dues paraules i no un percentatge
  *
- * «Plourà» només es diu de la primera hora, i vol dir que, quan s'ha dit, ha
- * plogut quatre cops de cada cinc o més; «és possible», que la meitat o més. Un
- * percentatge exacte seria fer veure que se sap més del que se sap.
+ * «Plourà» només es diu de la primera mitja hora, i vol dir que, quan s'ha dit,
+ * ha plogut quatre cops de cada cinc o més; «és possible», que la meitat o més,
+ * i només fins a una hora. Un percentatge exacte seria fer veure que se sap més
+ * del que se sap.
+ *
+ * Mesurat amb la pluja de Catalunya del 29 de novembre al 17 de desembre de
+ * 2026: «plourà» fins a 30 minuts, 88 %; de 30 a 60, només 68 %. «És possible»
+ * a una hora, 60 %; d'una a dues, 45 %. Per això els dos topalls.
+ *
+ * No dir res no vol dir «no plourà»: la previsió només mou la pluja que ja hi
+ * és, i no veu la que encara ha de néixer.
  *
  * ## Restricció
  *
@@ -96,8 +104,10 @@ export interface SoonVerdict {
 /** Els llindars, en desenes del cercle. Mesurats: vegeu la capçalera. */
 export const SURE = 6;
 export const MAYBE = 3;
-/** Fins on es diu «plourà»: més enllà de l'hora s'encerta dues vegades de cada tres. */
-export const SURE_MAX = 12;
+/** Fins on es diu «plourà»: de 30 a 60 minuts s'encertava dues vegades de cada tres. */
+export const SURE_MAX = 6;
+/** Fins on es diu «és possible»: més enllà de l'hora plovia menys de la meitat de les vegades. */
+export const MAYBE_MAX = 12;
 /** Passos seguits que fan falta: un de sol és una vora que passa fregant. */
 const RUN = 2;
 /** Fins on es diu quan s'acaba: més lluny, un final és pura endevinalla. */
@@ -122,6 +132,7 @@ export function verdictOf(series: string): SoonVerdict | null {
    * encara que sigui un «segur»: la pluja comença per la vora i no pel mig.
    */
   const start = now ? 0 : maybe;
+  if (start > MAYBE_MAX) return null;
   const kind = now ? 'now' as const : sure > 0 && start <= SURE_MAX ? 'sure' as const : 'maybe' as const;
 
   let end: number | null = null;

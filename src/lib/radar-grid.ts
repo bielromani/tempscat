@@ -103,10 +103,12 @@ export function encodeMotion(v: number): number {
 
 /**
  * La previsió de dues hores, en públic o només amb `?futur=1`, al radar i a les
- * fitxes. Es queda amagada fins que s'hagi vist encertar amb pluja d'aquí: els
- * resultats són a `opera/encert.json` del magatzem (`radar-nowcast.ts`).
+ * fitxes. Pública des del 17 de desembre de 2026, després de veure-la encertar
+ * amb pluja d'aquí: els resultats són a `opera/encert.json` del magatzem
+ * (`radar-nowcast.ts`). Amb OPERA de més de `OPERA_MAX_AGE_MIN`, tot torna sol
+ * al radar de RainViewer.
  */
-export const NOWCAST_PUBLIC = false;
+export const NOWCAST_PUBLIC = true;
 
 export const OPERA_DIR = 'opera';
 export const OPERA_INDEX = `${OPERA_DIR}/index`;
