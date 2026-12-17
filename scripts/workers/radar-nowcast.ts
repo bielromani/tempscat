@@ -24,7 +24,7 @@
  * pot llegir, es llança: no és el mateix.
  *
  * Sortida: `opera/index.json`, `opera/{a,m,i}/<instant>`, `opera/encert.json`,
- * `opera/historia.bin`.
+ * `opera/historia.bin`, i el widget, `widget/radar.html`, quan canvia.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,7 +32,8 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { fetchWithRetry, throttledMap } from '../lib/http.ts';
 import { operaFrame } from '../lib/opera.ts';
-import { s3Config } from '../lib/s3.ts';
+import { putObject, s3Config, type S3Config } from '../lib/s3.ts';
+import { RADAR_WIDGET_KEY, RADAR_WIDGET_URL, radarWidgetHtml } from '../../src/lib/radar-widget.ts';
 import { s3Fetch } from '../../src/lib/s3-sign.ts';
 import {
   CACHE, markForPublish, publish, pullSnapshot, recordFreshness, reportFailure, syncState, writeSnapshot,
@@ -210,6 +211,21 @@ async function stillImage(f: Field): Promise<Buffer> {
     }
   }
   return sharp(px, { raw: { width: w, height: h, channels: 4 } }).png({ palette: true }).toBuffer();
+}
+
+/**
+ * El widget del radar (`src/lib/radar-widget.ts`): un HTML fix que es puja només
+ * quan canvia. Es compara amb **el publicat**, no amb el disc, que a Actions
+ * arrenca buit; la consulta del final se salta la memòria cau de Cloudflare.
+ * Si falla no passa res: el radar ja s'ha publicat i el widget d'abans funciona.
+ */
+async function publishWidget(cfg: S3Config): Promise<void> {
+  const map = JSON.parse(readFileSync(build('geo', 'comarques-map.json'), 'utf8'));
+  const html = radarWidgetHtml(map, VIEW, WORLD_PX);
+  const live = await fetch(`${RADAR_WIDGET_URL}?v=${Date.now()}`).then((r) => (r.ok ? r.text() : null)).catch(() => null);
+  if (live === html) return;
+  await putObject(cfg, RADAR_WIDGET_KEY, Buffer.from(html), { contentType: 'text/html; charset=utf-8', cacheSeconds: 300 });
+  console.log(`Widget del radar pujat: ${Math.round(html.length / 1024)} kB`);
 }
 
 async function main() {
@@ -400,6 +416,7 @@ async function main() {
   const cfg = s3Config();
   if (!pub.skipped && cfg) {
     console.log(`Publicat: ${pub.uploaded} fitxers · ${(pub.bytes / 1048576).toFixed(1)} MB`);
+    await publishWidget(cfg).catch((err) => console.warn(`El widget del radar no s'ha pogut pujar: ${String(err).slice(0, 200)}`));
     // El que ja no es pot estar mirant. Si no es pot esborrar no passa res: són uns quilobytes.
     for (const t of dead) {
       for (const key of [`a/${t}.webp`, `m/${t}.png`, `i/${t}.png`]) {

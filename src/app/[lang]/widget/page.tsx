@@ -9,6 +9,7 @@ import { absolute, alternatesFor, siteUrl } from '@/lib/site';
 import { piecesFor, widgetData, widgetTitle } from '@/lib/widget';
 import { PageHero } from '@/components/PageHero';
 import { WidgetBuilder } from '@/components/WidgetBuilder';
+import { RadarWidgetBlock, radarChoice } from '@/components/RadarWidgetBlock';
 import { JsonLd, breadcrumbLd, graph } from '@/components/JsonLd';
 
 /**
@@ -41,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const EXAMPLE = '/maresme/malgrat-de-mar';
 
 export default async function WidgetPage({ searchParams }: {
-  searchParams: Promise<{ lloc?: string; q?: string }>;
+  searchParams: Promise<{ lloc?: string; q?: string; radar?: string; apropa?: string; tema?: string }>;
 }) {
   const lang = await getLang();
   const t = (ca: string, es: string) => tr(lang, ca, es);
@@ -102,6 +103,8 @@ export default async function WidgetPage({ searchParams }: {
         available={available}
         lang={lang}
       />
+
+      <RadarWidgetBlock loc={loc} picked={!!picked} choice={radarChoice(sp)} lang={lang} />
 
       <JsonLd data={graph(breadcrumbLd(trail, lang))} />
     </article>

@@ -107,6 +107,7 @@ quién hiciera la cuenta. Fuera de ese caso, duplica antes que romper uno de los
 | `src/lib/clutter.ts` | Quins ecos del radar no són pluja: parcs eòlics i altres punts fixos |
 | `src/lib/civil-plans.ts` | Quins plans de Protecció Civil diuen alguna cosa del temps, i quins van a la fitxa |
 | `src/lib/daily-bias.ts` | La màxima i la mínima previstes, corregides amb l'error del model a les estacions |
+| `src/lib/radar-widget.ts` | El widget del radar: un HTML fix al magatzem que el worker puja i `/widget` enllaça |
 
 ## Dónde viven los datos vivos
 
@@ -2015,3 +2016,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   novembre i barreja els mètodes que la fitxa ha tingut. OpenWeather hi entra sola quan té el 80 %
   dels dies, i una antelació, quan en té catorze. Google i el Meteocat, mai: són privats. Les
   barres van per ordre d'error, també quan guanya un altre. Sense el fitxer, la secció no hi és.
+
+- **El widget del radar viu al magatzem, no a Vercel.** (17 de desembre de 2026.)
+  `https://dades.tempscat.cat/widget/radar.html` és un HTML fix (`src/lib/radar-widget.ts`)
+  que pregunta ell mateix per `opera/index.json` i ensenya `opera/i/<instant>.png`, i torna a
+  preguntar cada cinc minuts. Així una web amb molt de trànsit que el porti no gasta **cap**
+  petició de Vercel, i R2 no cobra la sortida. Les opcions van després de `#` —centre, zoom,
+  nom, tema, idioma—, que no arriba al servidor. `worker:nowcast` el torna a pujar només si
+  el publicat és diferent (comparant amb el que serveix `dades.tempscat.cat`, no amb el disc).
+  El configurador és a `/widget#radar`, sense JavaScript: cada tria és un enllaç. **No porta
+  el crèdit d'OPERA a posta**, ho va decidir l'usuari: el crèdit és a `/radar`, on porta. El
+  fons de fora de Catalunya és gris i no blau, per no pintar de mar l'Aragó i França.
+  El panell del navegador d'aquest entorn no pinta iframes d'un altre origen: el widget es
+  prova servint-lo des del mateix origen.
