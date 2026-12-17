@@ -67,17 +67,14 @@ function soonText(soon: NonNullable<Data['soon']>, lang: Lang): string {
       ? t(`Ara hi plou, i s'hauria d'aturar cap a ${hourSpoken(soon.endAt)}.`, `Ahora llueve, y debería parar hacia ${hourSpoken(soon.endAt, 'es')}.`)
       : t(`Ara hi plou${strong}.`, `Ahora llueve${strong}.`);
   }
+  // «Plourà» només arriba fins a mitja hora, i «és possible», fins a una: `rain-soon.ts`.
   if (soon.kind === 'sure') {
     const when = soon.inMin <= 3
       ? t("d'aquí a pocs minuts", 'en pocos minutos')
-      : soon.inMin <= 30
-        ? t(`d'aquí a uns ${soon.inMin} minuts, cap a ${hourSpoken(soon.startAt)}`, `en unos ${soon.inMin} minutos, hacia ${hourSpoken(soon.startAt, 'es')}`)
-        : t("abans d'una hora", 'antes de una hora');
+      : t(`d'aquí a uns ${soon.inMin} minuts, cap a ${hourSpoken(soon.startAt)}`, `en unos ${soon.inMin} minutos, hacia ${hourSpoken(soon.startAt, 'es')}`);
     return t(`Hi plourà ${when}${strong}.`, `Lloverá ${when}${strong}.`);
   }
-  return soon.inMin <= 60
-    ? t(`És possible que hi plogui abans d'una hora${strong}.`, `Es posible que llueva antes de una hora${strong}.`)
-    : t(`És possible que hi plogui d'aquí a una o dues hores${strong}.`, `Es posible que llueva en una o dos horas${strong}.`);
+  return t(`És possible que hi plogui abans d'una hora${strong}.`, `Es posible que llueva antes de una hora${strong}.`);
 }
 
 function nearText(d: Data, lang: Lang): string {

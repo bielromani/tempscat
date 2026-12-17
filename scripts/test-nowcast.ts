@@ -122,7 +122,9 @@ check(say('9999') === 'now/0/4/1', "plou, i es veu quan s'atura");
 check(say('9999000088') === 'now/0/-/1', 'si torna a ploure, no es diu cap final');
 check(say('0004789999', 3) === 'sure/3/10/3', '«plourà» comença per la vora i porta la intensitat');
 check(say('00044') === 'maybe/3/5/1', "amb la meitat del cercle, «és possible»");
-check(say('0'.repeat(13) + '999999') === 'maybe/13/-/1', "més enllà d'una hora no es diu mai «plourà»");
+check(say('0'.repeat(7) + '999999') === 'maybe/7/-/1', 'més enllà de mitja hora no es diu mai «plourà»');
+check(say('0'.repeat(6) + '999999') === 'sure/6/12/1', 'a mitja hora, encara sí');
+check(say('0'.repeat(13) + '999999') === 'res', "més enllà d'una hora no es diu res");
 const wetBlock = (x0: number): Field => {
   const f = { w: 100, h: 100, d: new Float32Array(10_000) };
   for (let y = 45; y < 56; y++) for (let x = x0; x < x0 + 10; x++) f.d[y * 100 + x] = 30;

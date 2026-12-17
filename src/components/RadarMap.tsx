@@ -24,8 +24,8 @@ import { hour, placeName } from '@/lib/format';
 import { ATLAS_FRAMES, PAST_STEPS, STEP_S } from '@/lib/radar-grid';
 
 /**
- * El radar: la pluja de les dues últimes hores en un mapa que es mou, i la
- * temperatura i el vent a un clic.
+ * El radar: la pluja de les dues últimes hores i, amb OPERA, la previsió de les
+ * dues següents, en un mapa que es mou; i la temperatura i el vent a un clic.
  *
  * ## Una sola pàgina, des del 6 d'octubre de 2026
  *
