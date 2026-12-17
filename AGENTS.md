@@ -2021,8 +2021,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   `https://dades.tempscat.cat/widget/radar.html` és un HTML fix (`src/lib/radar-widget.ts`)
   que pregunta ell mateix per `opera/index.json` i ensenya `opera/i/<instant>.png`, i torna a
   preguntar cada cinc minuts. Així una web amb molt de trànsit que el porti no gasta **cap**
-  petició de Vercel, i R2 no cobra la sortida. Les opcions van després de `#` —centre, zoom,
-  nom, tema, idioma—, que no arriba al servidor. `worker:nowcast` el torna a pujar només si
+  petició de Vercel, i R2 no cobra la sortida. Les opcions van després de `#` —el punt
+  marcat, tema i idioma—, que no arriba al servidor. **De zoom només n'hi ha un, i petit**
+  (`RADAR_WIDGET_ZONE_ZOOM`): ho va demanar l'usuari, perquè un radar serveix per veure si la
+  pluja s'acosta, i de massa a prop no es veu d'on ve. `worker:nowcast` el torna a pujar només si
   el publicat és diferent (comparant amb el que serveix `dades.tempscat.cat`, no amb el disc).
   El configurador és a `/widget#radar`, sense JavaScript: cada tria és un enllaç. **No porta
   el crèdit d'OPERA a posta**, ho va decidir l'usuari: el crèdit és a `/radar`, on porta. El

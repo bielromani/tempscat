@@ -16,7 +16,8 @@
  *
  * ## Les opcions van després de `#`
  *
- * `#l=/garrigues/l-albages&c=0.73,41.43&z=3&n=l'Albagés&tema=clar&lang=es`.
+ * `#l=/garrigues/l-albages&c=0.73,41.43&z=1&n=l'Albagés&tema=clar&lang=es`: `c` marca
+ * el punt, i `z=1` s'apropa a la seva zona.
  * Un fitxer fix no llegeix cap consulta, i el fragment, a més, no arriba mai al
  * servidor: totes les webs comparteixen la mateixa entrada de la memòria cau.
  * El que hi ve s'escriu amb `textContent` i `setAttribute`, mai com a HTML, i
@@ -41,16 +42,21 @@
 export const RADAR_WIDGET_KEY = 'widget/radar.html';
 /** L'adreça pública, que és la que va al codi que es copia. */
 export const RADAR_WIDGET_URL = `https://dades.tempscat.cat/${RADAR_WIDGET_KEY}`;
-/** Zooms que s'ofereixen al configurador: 1 és Catalunya sencera. */
-export const RADAR_WIDGET_ZOOMS = [1, 2, 3, 4] as const;
+/**
+ * Quant s'apropa «la zona»: prou per veure el poble, i prou ample per veure
+ * d'on ve la pluja, que és el que es mira en un radar. Més a prop no se
+ * n'ofereix: es veuria si plou, però no si s'hi acosta.
+ */
+export const RADAR_WIDGET_ZONE_ZOOM = 1.6;
 
 export interface RadarWidgetOptions {
   /** El camí de la fitxa, per obrir `/radar` centrat allà. */
   path?: string;
-  /** El centre, en graus. */
+  /** El punt que es marca, en graus. */
   lon?: number;
   lat?: number;
-  zoom?: number;
+  /** Si s'apropa a la zona del punt; si no, Catalunya sencera amb el punt marcat. */
+  zone?: boolean;
   /** El nom que es marca al mapa. */
   name?: string;
   theme?: 'fosc' | 'clar';
@@ -61,8 +67,9 @@ export interface RadarWidgetOptions {
 export function radarWidgetHash(o: RadarWidgetOptions): string {
   const p: string[] = [];
   if (o.path) p.push(`l=${encodeURIComponent(o.path)}`);
-  if (o.lon != null && o.lat != null && o.zoom && o.zoom > 1) {
-    p.push(`c=${o.lon.toFixed(3)},${o.lat.toFixed(3)}`, `z=${o.zoom}`);
+  if (o.lon != null && o.lat != null) {
+    p.push(`c=${o.lon.toFixed(3)},${o.lat.toFixed(3)}`);
+    if (o.zone) p.push('z=1');
     if (o.name) p.push(`n=${encodeURIComponent(o.name)}`);
   }
   if (o.theme === 'clar') p.push('tema=clar');
@@ -86,6 +93,13 @@ const CITIES: Array<[string, number, number]> = [
 ];
 
 const r = (v: number) => Math.round(v * 10) / 10;
+
+/**
+ * Marge al voltant de Catalunya, en unitats del mapa (uns 30 km). La pluja sol
+ * arribar de l'Aragó o del mar, i és el que es vol veure venir: tallant a la
+ * ratlla, no se'n veuria res fins que ja fos a dins.
+ */
+const MARGIN = 110;
 
 /**
  * L'HTML sencer. És determinista: amb el mateix mapa i la mateixa finestra surt
@@ -117,12 +131,12 @@ if(/^(\\/[a-z0-9-]+){2,3}$/.test(q.l||''))href+='?lloc='+q.l;
 var a=document.getElementById('a');a.setAttribute('href',href);
 a.setAttribute('title',es?'Abrir el radar en TempsCat':'Obre el radar a TempsCat');
 var svg=document.getElementById('m');
-var z=Math.min(4,Math.max(1,Number(q.z)||1)),c=(q.c||'').split(',').map(Number);
+var c=(q.c||'').split(',').map(Number);
 function merc(lon,lat){return[(lon*Math.PI/180-P.minX)*P.scale,(-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))-P.minY)*P.scale]}
 var k=1;
-if(z>1&&c.length===2&&c[0]>-1&&c[0]<4.5&&c[1]>39.8&&c[1]<43.6){
-var s=P.w/z,pt=merc(c[0],c[1]);k=1/z;
-svg.setAttribute('viewBox',(pt[0]-s/2)+' '+(pt[1]-s/2)+' '+s+' '+s);
+if(c.length===2&&c[0]>-1&&c[0]<4.5&&c[1]>39.8&&c[1]<43.6){
+var pt=merc(c[0],c[1]);
+if(q.z==='1'){var s=P.w/${RADAR_WIDGET_ZONE_ZOOM};k=1/${RADAR_WIDGET_ZONE_ZOOM};svg.setAttribute('viewBox',(pt[0]-s/2)+' '+(pt[1]-s/2)+' '+s+' '+s)}
 var g=document.getElementById('here');g.style.display='';
 g.querySelector('circle').setAttribute('cx',pt[0]);g.querySelector('circle').setAttribute('cy',pt[1]);
 var t=g.querySelector('text');t.setAttribute('x',pt[0]+12*k);t.setAttribute('y',pt[1]-12*k);t.textContent=(q.n||'').slice(0,60);
@@ -155,9 +169,9 @@ svg{display:block;width:100%;height:100%}
 .land{fill:var(--land)}
 .edge{fill:none;stroke:var(--line);stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .city circle,#here circle{fill:var(--dot)}
-.city text,#here text{fill:var(--ink);font-size:calc(30px * var(--k,1));font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:calc(6px * var(--k,1));stroke-linejoin:round}
+.city text,#here text{fill:var(--ink);font-size:calc(36px * var(--k,1));font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:calc(7px * var(--k,1));stroke-linejoin:round}
 #here circle{stroke:var(--bg);stroke-width:calc(3px * var(--k,1))}
-#here text{font-size:calc(34px * var(--k,1))}
+#here text{font-size:calc(40px * var(--k,1))}
 .top{position:absolute;left:10px;top:8px;right:10px;display:flex;gap:8px;align-items:baseline;text-shadow:0 0 4px var(--bg),0 0 8px var(--bg)}
 .top b{font-weight:700}
 #t{color:var(--muted);font-variant-numeric:tabular-nums}
@@ -165,7 +179,7 @@ svg{display:block;width:100%;height:100%}
 .brand b{color:#5fb3ff}.clar .brand b{color:#1f6fc4}
 </style></head>
 <body><a id="a" href="https://tempscat.cat/radar" target="_blank" rel="noopener">
-<svg id="m" viewBox="0 0 ${map.width} ${map.height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Radar">
+<svg id="m" viewBox="${-MARGIN} ${-MARGIN} ${map.width + 2 * MARGIN} ${map.height + 2 * MARGIN}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Radar">
 <path id="land" class="land" d="${land}"/>
 <image id="r" x="${r(ix)}" y="${r(iy)}" width="${r(iw)}" height="${r(ih)}" preserveAspectRatio="none"/>
 <use href="#land" class="edge"/>

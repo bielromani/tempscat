@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const EXAMPLE = '/maresme/malgrat-de-mar';
 
 export default async function WidgetPage({ searchParams }: {
-  searchParams: Promise<{ lloc?: string; q?: string; radar?: string; apropa?: string; tema?: string }>;
+  searchParams: Promise<{ lloc?: string; q?: string; radar?: string; tema?: string }>;
 }) {
   const lang = await getLang();
   const t = (ca: string, es: string) => tr(lang, ca, es);

@@ -15,20 +15,18 @@ import type { Location } from '@/lib/territory';
  * codi a un altre és només el fragment de després de `#`.
  */
 
-export type RadarZone = 'catalunya' | 'lloc';
+/** Catalunya sola, Catalunya amb el poble marcat, o la zona del poble. */
+export type RadarZone = 'catalunya' | 'marca' | 'zona';
 
 export interface RadarChoice {
   zone: RadarZone;
-  zoom: 2 | 3 | 4;
   theme: 'fosc' | 'clar';
 }
 
 /** De la consulta a la tria, amb els valors per defecte. El que no s'entén, es deixa al defecte. */
-export function radarChoice(sp: { radar?: string; apropa?: string; tema?: string }): RadarChoice {
-  const zoom = Number(sp.apropa);
+export function radarChoice(sp: { radar?: string; tema?: string }): RadarChoice {
   return {
-    zone: sp.radar === 'lloc' ? 'lloc' : 'catalunya',
-    zoom: zoom === 2 || zoom === 4 ? zoom : 3,
+    zone: sp.radar === 'marca' || sp.radar === 'zona' ? sp.radar : 'catalunya',
     theme: sp.tema === 'clar' ? 'clar' : 'fosc',
   };
 }
@@ -40,12 +38,12 @@ export function RadarWidgetBlock({ loc, picked, choice, lang }: {
 }) {
   const t = (ca: string, es: string) => tr(lang, ca, es);
   const name = placeName(loc.nom, lang);
-  const local = choice.zone === 'lloc' && loc.lat != null && loc.lon != null;
+  const local = choice.zone !== 'catalunya' && loc.lat != null && loc.lon != null;
   const src = RADAR_WIDGET_URL + radarWidgetHash({
     path: local ? loc.path : undefined,
     lon: local ? loc.lon! : undefined,
     lat: local ? loc.lat! : undefined,
-    zoom: local ? choice.zoom : 1,
+    zone: local && choice.zone === 'zona',
     name: local ? name : undefined,
     theme: choice.theme,
     lang,
@@ -62,8 +60,7 @@ export function RadarWidgetBlock({ loc, picked, choice, lang }: {
     const n = { ...choice, ...c };
     const q = new URLSearchParams();
     if (picked) q.set('lloc', loc.path);
-    if (n.zone === 'lloc') q.set('radar', 'lloc');
-    if (n.zone === 'lloc' && n.zoom !== 3) q.set('apropa', String(n.zoom));
+    if (n.zone !== 'catalunya') q.set('radar', n.zone);
     if (n.theme === 'clar') q.set('tema', 'clar');
     const s = q.toString();
     return `/widget${s ? `?${s}` : ''}#radar`;
@@ -87,21 +84,12 @@ export function RadarWidgetBlock({ loc, picked, choice, lang }: {
           <fieldset>
             <legend>{t('Què ensenya', 'Qué enseña')}</legend>
             <ul className="chips">
-              {chip(t('Catalunya sencera', 'Toda Cataluña'), !local, { zone: 'catalunya' })}
-              {loc.lat != null && chip(t(`Centrat a ${name}`, `Centrado en ${name}`), local, { zone: 'lloc' })}
+              {chip(t('Catalunya', 'Cataluña'), choice.zone === 'catalunya', { zone: 'catalunya' })}
+              {loc.lat != null && chip(t(`Catalunya, amb ${name} marcat`, `Cataluña, con ${name} marcado`), choice.zone === 'marca', { zone: 'marca' })}
+              {loc.lat != null && chip(t(`La zona de ${name}`, `La zona de ${name}`), choice.zone === 'zona', { zone: 'zona' })}
             </ul>
-            {!picked && <p className="wb-note">{t('Per centrar-lo al vostre poble, busqueu-lo a dalt.', 'Para centrarlo en su pueblo, búsquelo arriba.')}</p>}
+            {!picked && <p className="wb-note">{t('Per marcar-hi el vostre poble, busqueu-lo a dalt.', 'Para marcar su pueblo, búsquelo arriba.')}</p>}
           </fieldset>
-          {local && (
-            <fieldset>
-              <legend>{t('Com d’a prop', 'Cómo de cerca')}</legend>
-              <ul className="chips">
-                {chip(t('La zona', 'La zona'), choice.zoom === 2, { zoom: 2 })}
-                {chip(t('La comarca', 'La comarca'), choice.zoom === 3, { zoom: 3 })}
-                {chip(t('Més a prop', 'Más cerca'), choice.zoom === 4, { zoom: 4 })}
-              </ul>
-            </fieldset>
-          )}
           <fieldset>
             <legend>{t('Aspecte', 'Aspecto')}</legend>
             <ul className="chips">
