@@ -743,7 +743,7 @@ export function ClimateBlock({
         */}
         {withRose && history.rose && (
           <div className="card @3xl:col-span-2">
-            <Label icon="wind">{t("D'on ve el vent", 'De dónde viene el viento')}</Label>
+            <Label icon="wind">{t("D'on sol venir el vent", 'De dónde suele venir el viento')}</Label>
             <WindRose rose={history.rose} lang={lang} />
             {stationHref && (
               <p className="card-foot">

@@ -305,7 +305,7 @@ export default async function EstacioPage({ params }: { params: Params }) {
       />
 
       {history?.rose && (
-        <Section id="vent" title={tx("D'on ve el vent", 'De dónde viene el viento')}>
+        <Section id="vent" title={tx("D'on sol venir el vent", 'De dónde suele venir el viento')}>
           <div className="card">
             <WindRose rose={history.rose} lang={lang} />
           </div>
