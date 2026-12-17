@@ -14,6 +14,16 @@
  * és l'última imatge, i torna a preguntar cada cinc minuts. El worker del radar
  * només el torna a pujar quan el seu contingut canvia (`radar-nowcast.ts`).
  *
+ * ## L'hora que es mou
+ *
+ * Fa córrer l'última hora de radar, amb l'hora de cada imatge. No baixa dotze
+ * PNG: llegeix l'atles que ja fa servir `/radar` (`opera/a/<instant>.webp`, uns
+ * 200 kB amb les quaranta-nou imatges), en treu les tretze últimes observades i
+ * les pinta ell mateix amb la paleta del radar. Mentre no ho ha fet, i si
+ * alguna cosa falla, ensenya la imatge fixa (`opera/i/<instant>.png`). Amb
+ * «reduir el moviment» al sistema, només l'última. Amb la pestanya amagada,
+ * s'atura.
+ *
  * ## Les opcions van després de `#`
  *
  * `#l=/garrigues/l-albages&c=0.73,41.43&z=1&n=l'Albagés&tema=clar&lang=es`: `c` marca
@@ -87,6 +97,17 @@ interface MapData {
 /** El que el worker sap de la imatge: la finestra del radar en píxels de `WORLD_PX`. */
 interface View { x0: number; y0: number; w: number; h: number }
 
+/**
+ * L'atles del radar (`opera/a/<instant>.webp`): les imatges en files de `cols`,
+ * cada una de la mida de `View`, en gris (dBZ × `DBZ_SCALE`), i la de `now` és
+ * l'última observada. `lut` és el color de cada byte, quatre bytes per valor:
+ * el mateix `rainColor()` del radar, calculat pel worker.
+ */
+interface Atlas { cols: number; now: number; step: number; lut: Uint8Array }
+
+/** Imatges de passat que es fan córrer: una hora, de cinc en cinc minuts. */
+const LOOP = 12;
+
 /** Les quatre capitals, per orientar-se. */
 const CITIES: Array<[string, number, number]> = [
   ['Barcelona', 2.17, 41.39], ['Girona', 2.82, 41.98], ['Lleida', 0.62, 41.62], ['Tarragona', 1.25, 41.12],
@@ -105,7 +126,7 @@ const MARGIN = 110;
  * L'HTML sencer. És determinista: amb el mateix mapa i la mateixa finestra surt
  * byte a byte igual, i és el que permet no tornar-lo a pujar.
  */
-export function radarWidgetHtml(map: MapData, view: View, worldPx: number): string {
+export function radarWidgetHtml(map: MapData, view: View, worldPx: number, atlas: Atlas): string {
   const p = map.projection;
   const toMap = (mx: number, my: number): [number, number] => [(mx - p.minX) * p.scale, (my - p.minY) * p.scale];
   // Píxel del radar → radiants de Mercator (la mateixa regla que `tileToMap`).
@@ -146,16 +167,36 @@ svg.style.setProperty('--k',k);
 Array.prototype.forEach.call(svg.querySelectorAll('.city circle'),function(e){e.setAttribute('r',6*k)});
 document.querySelector('#here circle').setAttribute('r',9*k);
 document.getElementById('h').textContent=es?'Radar de lluvia':'Radar de pluja';
-var img=document.getElementById('r'),tm=document.getElementById('t'),last=0;
+var img=document.getElementById('r'),tm=document.getElementById('t'),bar=document.getElementById('bar'),last=0,age=0;
 var fmt=new Intl.DateTimeFormat(es?'es-ES':'ca-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'});
-function load(){fetch('/opera/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
-var time=j&&j.data&&j.data.time;if(!time)return;
-var age=Math.round((Date.now()/1000-time)/60);
-if(time!==last){last=time;img.setAttribute('href','/opera/i/'+time+'.png')}
-tm.textContent=fmt.format(new Date(time*1000))+' h'+(age>=30?(es?' · hace '+age+' min':' · fa '+age+' min'):'');
+var A=${JSON.stringify({ cols: atlas.cols, w: view.w, h: view.h, now: atlas.now, step: atlas.step, n: LOOP })};
+var L=atob('${btoa(String.fromCharCode(...atlas.lut))}'),LUT=new Uint8Array(1024);for(var i=0;i<1024;i++)LUT[i]=L.charCodeAt(i);
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still)bar.parentNode.style.display='none';
+var frames=[],j=0,timer=0;
+function label(t,end){tm.textContent=fmt.format(new Date(t*1000))+' h'+(end&&age>=30?(es?' · hace '+age+' min':' · fa '+age+' min'):'')}
+function show(n){var f=frames[n];img.setAttribute('href',f[0]);label(f[1],n===frames.length-1);bar.style.width=(frames.length>1?100*n/(frames.length-1):100)+'%'}
+function tick(){clearTimeout(timer);if(!frames.length||document.hidden)return;show(j);if(frames.length<2)return;var end=j===frames.length-1;j=end?0:j+1;timer=setTimeout(tick,end?2000:450)}
+/* Una imatge de l'atles, ampliada al doble sobre els dBZ —no sobre el color— i pintada. */
+function paint(src,k){var w=A.w,h=A.h,ox=(k%A.cols)*w,oy=Math.floor(k/A.cols)*h,d=src.getImageData(ox,oy,w,h).data;
+var W=w*2,H=h*2,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),o=g.createImageData(W,H),p=o.data;
+for(var y=0;y<H;y++){var sy=Math.max(0,(y+.5)/2-.5),y0=Math.min(h-1,Math.floor(sy)),y1=Math.min(h-1,y0+1),fy=sy-y0;
+for(var x=0;x<W;x++){var sx=Math.max(0,(x+.5)/2-.5),x0=Math.min(w-1,Math.floor(sx)),x1=Math.min(w-1,x0+1),fx=sx-x0;
+var v=(d[(y0*w+x0)*4]*(1-fx)+d[(y0*w+x1)*4]*fx)*(1-fy)+(d[(y1*w+x0)*4]*(1-fx)+d[(y1*w+x1)*4]*fx)*fy,b=Math.round(v)*4,q=(y*W+x)*4;
+p[q]=LUT[b];p[q+1]=LUT[b+1];p[q+2]=LUT[b+2];p[q+3]=LUT[b+3]}}
+g.putImageData(o,0,0);return c.toDataURL()}
+function animate(time){var a=new Image();a.onload=function(){try{
+var c=document.createElement('canvas');c.width=a.width;c.height=a.height;var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(a,0,0);
+var out=[];for(var n=still?A.n:0;n<=A.n;n++){var k=A.now-A.n+n;out.push([paint(g,k),time-(A.n-n)*A.step])}
+if(time!==last)return;frames=out;j=0;tick();
+}catch(e){}};a.src='/opera/a/'+time+'.webp'}
+function load(){fetch('/opera/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(x){
+var time=x&&x.data&&x.data.time;if(!time)return;
+age=Math.round((Date.now()/1000-time)/60);
+if(time!==last){last=time;if(!frames.length){img.setAttribute('href','/opera/i/'+time+'.png');label(time,true)}animate(time)}
 }).catch(function(){})}
 load();setInterval(load,300000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){load();tick()}});
 })();`;
 
   return `<!doctype html>
@@ -177,9 +218,11 @@ svg{display:block;width:100%;height:100%}
 #t{color:var(--muted);font-variant-numeric:tabular-nums}
 .brand{position:absolute;right:10px;bottom:8px;font-weight:600;text-shadow:0 0 4px var(--bg),0 0 8px var(--bg)}
 .brand b{color:#5fb3ff}.clar .brand b{color:#1f6fc4}
+.track{position:absolute;left:10px;bottom:12px;width:64px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--muted) 35%,transparent)}
+#bar{height:100%;width:100%;border-radius:2px;background:var(--ink)}
 </style></head>
 <body><a id="a" href="https://tempscat.cat/radar" target="_blank" rel="noopener">
-<svg id="m" viewBox="${-MARGIN} ${-MARGIN} ${map.width + 2 * MARGIN} ${map.height + 2 * MARGIN}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Radar">
+<svg id="m" viewBox="${-MARGIN} ${-MARGIN} ${map.width + 2 * MARGIN} ${map.height + 2 * MARGIN}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Radar">
 <path id="land" class="land" d="${land}"/>
 <image id="r" x="${r(ix)}" y="${r(iy)}" width="${r(iw)}" height="${r(ih)}" preserveAspectRatio="none"/>
 <use href="#land" class="edge"/>
@@ -187,6 +230,7 @@ ${cities}
 <g id="here" style="display:none"><circle cx="0" cy="0"/><text></text></g>
 </svg>
 <div class="top"><b id="h">Radar de pluja</b><span id="t"></span></div>
+<span class="track" aria-hidden="true"><span id="bar" style="display:block"></span></span>
 <span class="brand">Temps<b>Cat</b></span>
 </a>
 <script>${script}</script>

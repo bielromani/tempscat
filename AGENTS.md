@@ -2024,7 +2024,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   petició de Vercel, i R2 no cobra la sortida. Les opcions van després de `#` —el punt
   marcat, tema i idioma—, que no arriba al servidor. **De zoom només n'hi ha un, i petit**
   (`RADAR_WIDGET_ZONE_ZOOM`): ho va demanar l'usuari, perquè un radar serveix per veure si la
-  pluja s'acosta, i de massa a prop no es veu d'on ve. `worker:nowcast` el torna a pujar només si
+  pluja s'acosta, i de massa a prop no es veu d'on ve. **Fa córrer l'última hora** amb l'hora de
+  cada imatge: llegeix l'atles de `/radar` (`opera/a/<instant>.webp`, uns 200 kB amb tot) i el pinta
+  ell mateix amb la paleta que li passa el worker; no baixa dotze PNG. Amb «reduir el moviment»,
+  només l'última. El panell d'aquest entorn té el moviment reduït: per veure'l córrer, una còpia
+  amb `still=false`. `worker:nowcast` el torna a pujar només si
   el publicat és diferent (comparant amb el que serveix `dades.tempscat.cat`, no amb el disc).
   El configurador és a `/widget#radar`, sense JavaScript: cada tria és un enllaç. **No porta
   el crèdit d'OPERA a posta**, ho va decidir l'usuari: el crèdit és a `/radar`, on porta. El

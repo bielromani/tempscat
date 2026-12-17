@@ -74,8 +74,8 @@ export function RadarWidgetBlock({ loc, picked, choice, lang }: {
       <div className="card prose">
         <p>
           {t(
-            'L’última imatge del radar, que es renova sola cada cinc minuts. Qui la premi obre el radar de TempsCat, amb el recorregut de les dues últimes hores i la previsió de les dues següents.',
-            'La última imagen del radar, que se renueva sola cada cinco minutos. Quien la pulse abre el radar de TempsCat, con el recorrido de las dos últimas horas y la previsión de las dos siguientes.',
+            'L’última hora de radar en moviment, amb l’hora de cada imatge. Es renova sola cada cinc minuts, i qui la premi obre el radar de TempsCat, amb el recorregut de les dues últimes hores i la previsió de les dues següents.',
+            'La última hora de radar en movimiento, con la hora de cada imagen. Se renueva sola cada cinco minutos, y quien la pulse abre el radar de TempsCat, con el recorrido de las dos últimas horas y la previsión de las dos siguientes.',
           )}
         </p>
       </div>
