@@ -221,7 +221,10 @@ async function stillImage(f: Field): Promise<Buffer> {
  */
 async function publishWidget(cfg: S3Config): Promise<void> {
   const map = JSON.parse(readFileSync(build('geo', 'comarques-map.json'), 'utf8'));
-  const html = radarWidgetHtml(map, VIEW, WORLD_PX);
+  // El color de cada byte de l'atles, el mateix que pinta `/radar`.
+  const lut = new Uint8Array(1024);
+  for (let b = 1; b < 256; b++) lut.set(rainColor(b / DBZ_SCALE), b * 4);
+  const html = radarWidgetHtml(map, VIEW, WORLD_PX, { cols: ATLAS_COLS, now: PAST_STEPS, step: STEP_S, lut });
   const live = await fetch(`${RADAR_WIDGET_URL}?v=${Date.now()}`).then((r) => (r.ok ? r.text() : null)).catch(() => null);
   if (live === html) return;
   await putObject(cfg, RADAR_WIDGET_KEY, Buffer.from(html), { contentType: 'text/html; charset=utf-8', cacheSeconds: 300 });
