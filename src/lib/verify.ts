@@ -68,6 +68,14 @@ export interface Predicted {
   tMax: number | null;
   tMin: number | null;
   precip: number | null;
+  /**
+   * La nit que porta a la mínima, segons el mateix model: la nuvolositat
+   * mitjana (%) i el vent mitjà (m/s, com el desa la predicció) de les 21 h del
+   * dia abans a les 8 h. Només es desa per saber si l'error de la mínima depèn
+   * de la nit —una nit serena i encalmada es refreda molt més del que diu el
+   * model—. Absent en fitxers d'abans del 18 de desembre de 2026, i als rivals.
+   */
+  night?: { cloud: number | null; wind: number | null };
 }
 
 export interface Pending {

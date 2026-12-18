@@ -421,6 +421,7 @@ async function main() {
           tMax: d.tMax != null ? Math.round((d.tMax - drop) * 10) / 10 : null,
           tMin: d.tMin != null ? Math.round((d.tMin - drop) * 10) / 10 : null,
           precip: d.precipitation ?? null,
+          night: nightOf(hourly, target),
         };
       }
     }
@@ -644,6 +645,32 @@ async function dailyBias(
  * ha la fitxa i **almenys un** rival; l'emparellament fi —la mateixa estació i
  * el mateix dia a les dues bandes— el fa la puntuació (`Scores.duels`).
  */
+/**
+ * Com és la nit que porta a la mínima d'un dia: la nuvolositat i el vent
+ * mitjans de les 21 h del dia abans a les 8 h, hora local. És el que decideix
+ * quant es refreda el terra —amb cel serè i calma, molt més del que diu el
+ * model— i es desa per poder comprovar si la correcció de la mínima n'hauria
+ * de dependre. Amb menys de vuit hores, null: dues hores no són la nit.
+ */
+function nightOf(
+  hourly: ReadonlyArray<{ time: string; cloudCover: number | null; windSpeed: number | null }>,
+  target: string,
+): { cloud: number | null; wind: number | null } {
+  const eve = plusDays(target, -1);
+  const hours = hourly.filter((h) => {
+    const day = h.time.slice(0, 10);
+    const hh = Number(h.time.slice(11, 13));
+    return (day === eve && hh >= 21) || (day === target && hh <= 8);
+  });
+  const mean = (vs: Array<number | null>, digits: number) => {
+    const ok = vs.filter((v): v is number => v != null);
+    if (ok.length < 8) return null;
+    const f = 10 ** digits;
+    return Math.round((ok.reduce((a, b) => a + b, 0) / ok.length) * f) / f;
+  };
+  return { cloud: mean(hours.map((h) => h.cloudCover), 0), wind: mean(hours.map((h) => h.windSpeed), 1) };
+}
+
 async function captureHeadToHead(
   pairs: HeadToHead[],
   points: Map<string, ShardPoint>,
