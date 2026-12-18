@@ -1811,6 +1811,13 @@ cuota para exactamente la misma información.
   la del model. De passada, la captura dels models descarta els dies amb menys de 20 hores:
   AROME arriba a unes 42, i la «màxima» del segon dia, feta amb la matinada, sortia 6 °C
   baixa. `npm run test:bias`.
+  **La mínima a dos i tres dies** (18 de desembre de 2026): fins i tot corregida, surt uns
+  0,3–0,7 °C alta, perquè l'error del model és molt més gran les nits serenes i encalmades que les
+  tapades, i la correcció és una mitjana de trenta dies. Afinar-ne els paràmetres no ho arregla
+  —provat sense l'estació pròpia, del 25 de novembre al 16 de desembre: `BIAS_EPS` de 0 a 0,1,
+  25 o 40 km, 300 o 500 m, tot a menys de 0,015 °C—. Per això la captura desa ara, a cada model,
+  la nuvolositat i el vent de la nit (`night`, de les 21 a les 8 h): amb unes tres setmanes
+  es pot provar una correcció que en depengui.
 
 - **Les route handlers amb dades d'ara tampoc no poden ser ISR.** (13 de novembre de 2026.)
   `/api/ranquings` va tornar, a la primera petició, els extrems del **6 de novembre** el dia
